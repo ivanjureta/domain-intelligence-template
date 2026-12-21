@@ -4,7 +4,7 @@ The Domain Intelligence Framework (DIF) helps you, or an AI agent working for yo
 
 This document defines the core. The [agent instructions](AGENTS.md) give the procedure. The validator, [patterns.py](patterns.py), checks a domain file against the [schema](schemas/patterns.schema.json) and the rules below. The [cell culture media example](examples/cell-culture-media.json) is a complete domain in this format, with a [reading view](examples/cell-culture-media.md). The [improvement loop](LOOP.md) describes how to keep a built domain current and improve it through review.
 
-**Status.** Draft. The core comes from 2 builds: the [Decision Governance pattern catalogue](https://decisiongovernance.ivanjureta.com/patterns/) and 1 transfer test on the cell culture media market, done on December 20, 2026. No second agent or second reviewer has tested it, and it hasn't been compared with other methods. Earlier DIF records, such as the [0.1.0 exchange contract](https://domainintelligence.ivanjureta.com/revision-layer/), are now an [optional revision layer](https://domainintelligence.ivanjureta.com/revision-layer/).
+**Status.** Draft. The core comes from 3 domains: the [Decision Governance pattern catalogue](https://decisiongovernance.ivanjureta.com/patterns/), a transfer test on the [cell culture media market](examples/cell-culture-media.md) done on December 20, 2026, and the [AI model risk example](examples/ai-model-risk.md), which an agent built from the [agent instructions](AGENTS.md) on December 20 and 21, 2026. No second reviewer has tested it, and it hasn't been compared with other methods. Earlier DIF records, such as the [0.1.0 exchange contract](https://domainintelligence.ivanjureta.com/revision-layer/), are now an [optional revision layer](https://domainintelligence.ivanjureta.com/revision-layer/).
 
 ## 1. Elements
 
@@ -150,10 +150,10 @@ After the 4 stages, 2 commands from [the improvement loop](LOOP.md) take over. `
 
 ## 11. Where the core applies, and its limits
 
-- The core suits topics where research describes recurring problems and the practices used to deal with them. Decision governance and a regulated market are the 2 tested so far.
+- The core suits topics where research describes recurring problems and the practices used to deal with them. Decision governance, a regulated market and managing risk from AI models in organizations are the 3 tested so far.
 - The evidence grades are coarse. They separate kinds of evidence. They don't weigh study quality or effect size.
 - The validator checks structure, links and coverage. It can't tell whether a proposition reads its source correctly. Nor can it tell whether a proposition in `stated_by` really states the claim. A reviewer must check both against the sources.
-- The 4 stages were run once, by 1 agent. Whether they produce the same patterns when another agent runs them is untested.
+- The 4 stages have been run twice, on 2 topics, each time by 1 AI agent. Whether 2 agents given the same topic and research produce the same patterns is untested.
 
 ## 12. Relation to the revision layer
 

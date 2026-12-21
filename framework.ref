@@ -1,6 +1,6 @@
 {
   "repository": "Domain Intelligence Framework",
-  "commit": "0c4908af2ca1c59de5e7c08a5d7e8a4048e577fa",
+  "commit": "04db8c2a48e9c8ab7e026c3ab125857a5b05c80a",
   "dirty": false,
   "note": "DIF files in this template and their SHA-256. Other files belong to the domain owner.",
   "files": {
@@ -9,7 +9,7 @@
     ".gitignore": "d098da7d811f24fe1aadcccbd2e4a0c3caf7f46144563a260ca80f81e314058b",
     "AGENTS.md": "4e3f0dc055c4796304fe809ae0efbca2e67383279e3870dcd6d68e69dfff79df",
     "LOOP.md": "e3e9597a0cc3c332cccbfb15d4019c64f85978eed2e3363c5769ecd6254d57ff",
-    "PATTERNS.md": "001c0912366614ad04759f8fbef62d5ec0c1e3cb75692ebb4eb285f0d8b289dc",
+    "PATTERNS.md": "7b1979e7ab566c7130d86f00786dfc0e79693c25bf9fb2f1d607d5c08a311165",
     "examples/ai-model-risk.json": "2543a4036864a53a0478c19045dae0a0eed4d2d787371a5c506874adfd0cf64a",
     "examples/ai-model-risk.md": "cb03cfe597769a01663ec6d4290b120f60a519c9d2124b0b004b7a3aa5b4d010",
     "examples/cell-culture-media.json": "930a93a0c812c2ad116daa89134a66d92ee710f43a2f6e07f841e4b294eb0a32",
