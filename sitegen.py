@@ -86,9 +86,9 @@ def title_of(coll, x):
     if coll == 'rules':
         return 'Rule for ' + x['pattern']
     if coll == 'review':
-        return first_sentence(x['text'])
+        return shorten(x['text'], 80)
     if coll == 'cases':
-        return first_sentence(x['scenario'])
+        return shorten(x['scenario'], 80)
     return first_sentence(x['statement'])
 
 
@@ -275,7 +275,22 @@ class Site:
             weakest = min((i for i in x['rationale'] if i in self.grade), key=lambda i: P.GRADES.index(self.grade[i]), default=None)
             n.append(f"Evidence strength: {g}" + (f", set by its weakest claim, {weakest} ({self.grade[weakest]})." if weakest else '.'))
             if x['status'] != 'reviewed':
-                n.append(f"Status: {x['status']}. The domain owner has not reviewed this pattern.")
+                n.append(f"Status: {x['status']}. The domain owner has not reviewed this pattern." +
+                         (' Checked means only that the domain file passes the structure, link and stage checks.' if x['status'] == 'checked' else ''))
+            props = {q['id']: q for q in self.d['propositions']}
+            sources = {q['id']: q for q in self.d['sources']}
+            pp = P.support(self.d, x)[1]
+            loose = [i for i in pp if props.get(i, {}).get('locator_checked') is False]
+            if loose:
+                n.append('Rests in part on propositions whose passage could not be confirmed: ' + ', '.join(loose) + '.')
+            cur = sorted({props[i]['source'] for i in pp if i in props and props[i].get('source') in sources and
+                          sources[props[i]['source']].get('currency', {}).get('status', 'current') != 'current'})
+            if cur:
+                n.append('Rests in part on sources that are not current: ' +
+                         ', '.join(f"{i} ({sources[i]['currency']['status']})" for i in cur) + '.')
+            hyp = [q['id'] for q in x['competency_questions'] if any(props.get(i, {}).get('marker') == 'inferred' for i in q['propositions'])]
+            if hyp:
+                n.append('The expected answers to ' + ', '.join(hyp) + ' rest in part on inferred propositions, not on readings of sources.')
             if x['arrangement']['marker'] != 'read':
                 n.append(f"The arrangement is {x['arrangement']['marker']}: no source describes all of it.")
             if x.get('hypotheses'):
@@ -572,6 +587,11 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                     rows.append([link, html.escape(x['name']), self.pgrade[x['id']], x['arrangement']['marker'], x['status']])
                 elif coll == 'claims':
                     rows.append([link, html.escape(shorten(x['effect'])), self.grade[x['id']], ', '.join(x['evidence_types'])])
+                elif coll == 'sources':
+                    st = ', '.join(v for v in (x.get('status', 'used'), x.get('currency', {}).get('status'),
+                                               f"read: {x['access']}" if x.get('access') else None) if v)
+                    rows.append([link, self.html_text(title_of(coll, x)), html.escape(st)])
+                    continue
                 else:
                     st = x.get('status') or x.get('marker') or x.get('kind') or ''
                     if coll == 'propositions' and x.get('locator_checked') is False:
@@ -653,7 +673,8 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
 <p>An actual case is documented by a source. A hypothetical case was written to test the patterns. Neither proves a pattern.</p>
 <h2>Releases</h2>
 <p>A release freezes the domain under a version number. Released files never change. A release does not mean the patterns were reviewed.</p>'''
-        self.page('how-to-read/', 'How to read this domain', read)
+        self.page('how-to-read/', 'How to read this domain', read, md='how-to-read/index.md')
+        self.write('how-to-read/index.md', '# How to read this domain\n\n' + to_md(read))
         rows = []
         for r, b, rd in reversed(self.releases):
             v = r['version']
@@ -662,7 +683,8 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
         main = ('<p>A release freezes the domain file under a version number. The files of a release never change. '
                 'Item pages show the working file; each one says whether it has changed since the latest release.</p>' +
                 (table_html(['Version', 'Date', 'Summary', 'SHA-256', 'Data'], rows) if rows else '<p>No release yet.</p>'))
-        self.page('releases/', 'Releases', main)
+        self.page('releases/', 'Releases', main, md='releases/index.md')
+        self.write('releases/index.md', '# Releases\n\n' + to_md(main))
         skill = f'agents/{self.slug}-domain-skill.zip'
         main = f'''<p>An AI agent can use this domain in 3 ways. All 3 serve the same content.</p>
 <h2>Files an agent can fetch</h2>
@@ -678,7 +700,8 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
 <h2>An MCP server</h2>
 <p>Where this site's host runs functions, a read-only Model Context Protocol (MCP) server answers at <code>{self.url('mcp')}</code>, with the tools search, get_item, read_page, list_releases, explain_pattern and find_patterns. On a host that serves only static files, such as GitHub Pages, the server is not available; use the files or the skill.</p>
 <h2>Terms of use</h2><p>{html.escape(self.s['terms'])}</p>'''
-        self.page('agents/', 'For agents', main)
+        self.page('agents/', 'For agents', main, md='agents/index.md')
+        self.write('agents/index.md', '# For agents\n\n' + to_md(main))
         main = ('<form role="search" onsubmit="return false"><label for="q">Search this domain</label> '
                 '<input id="q" type="search" autocomplete="off"></form><ol id="results"></ol>'
                 f'<noscript><p>Search needs JavaScript. The <a href="{self.url("data/search.json")}">search records</a> list every item.</p></noscript>')
@@ -725,7 +748,7 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                  'Patterns are candidates unless their status is reviewed; each states its evidence strength.', '',
                  f'Terms: {self.s["terms"]}', '', '## Start here', '',
                  f"- [Home]({self.url('index.md')}): scope and the list of patterns",
-                 f"- [How to read this domain]({self.url('how-to-read/')}): markers, grades and status",
+                 f"- [How to read this domain]({self.url('how-to-read/index.md')}): markers, grades and status",
                  f"- [All patterns and definitions in 1 file]({self.url('llms-full.txt')})",
                  f"- [Identifiers and addresses]({self.url('data/index.json')})",
                  f"- [Search records]({self.url('data/search.json')})",
@@ -743,6 +766,10 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
             full += [f"- {c['id']} ({c['strength']}): {c['cause']}. Effect: {c['effect']}. Mechanism: {c['mechanism']}. Conditions: {c['conditions']}." for c in e['rationale']]
             if e['hypotheses']:
                 full += ['', 'Hypotheses, outside the rationale:'] + [f"- {c['id']}: {c['cause']}. Effect: {c['effect']}." for c in e['hypotheses']]
+            full += ['', 'Competency questions:'] + [f"- {q['id']}. {q['question']} Expected answer: {q['expected']}" +
+                                                     (f" ({', '.join(q['propositions'])})" if q['propositions'] else '') for q in p['competency_questions']]
+            if e['notes']:
+                full += ['', 'Notes:'] + [f'- {n}' for n in e['notes']]
             full += ['']
         if 'concepts' not in self.excluded:
             full += ['## Concepts', ''] + [f"- {c['id']} {c['term']}: {c['definition']}" for c in d['concepts']]
@@ -857,6 +884,19 @@ If the question falls outside the scope, say so. The scope is in the domain file
         self.mcp()
         self.check_links()
         return len([p for p in self.pages])
+
+
+def to_md(fragment):
+    """A plain Markdown copy of a short HTML fragment written by this module."""
+    t = re.sub(r'<h2>(.*?)</h2>', r'\n## \1\n\n', fragment)
+    t = re.sub(r'<li>(.*?)</li>', r'- \1\n', t)
+    t = re.sub(r'<a href="([^"]+)">(.*?)</a>', r'[\2](\1)', t)
+    t = re.sub(r'</?strong>', '**', t)
+    t = re.sub(r'</?code>', '`', t)
+    t = re.sub(r'</p>|</ul>|</tr>', '\n\n', t)
+    t = re.sub(r'</t[dh]>', ' | ', t)
+    t = html.unescape(re.sub(r'<[^>]+>', '', t))
+    return re.sub(r'\n{3,}', '\n\n', t).strip() + '\n'
 
 
 def table_html(head, rows):

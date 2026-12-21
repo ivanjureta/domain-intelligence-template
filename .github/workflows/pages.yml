@@ -19,15 +19,16 @@ jobs:
     outputs:
       publish: ${{ steps.gate.outputs.publish }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: gate
         name: Check whether the owner chose to publish
         run: |
           publish=$(python3 -c 'import json; print(str(json.load(open("site.json")).get("publish", False)).lower())')
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
           if [ "$publish" != "true" ]; then echo 'site.json has "publish": false, so the site is not deployed.' >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$publish" = "true" ]; then echo 'If the next step fails with "Get Pages site failed", open Settings, then Pages, and choose GitHub Actions as the source. Then run this workflow again.' >> "$GITHUB_STEP_SUMMARY"; fi
       - if: steps.gate.outputs.publish == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - if: steps.gate.outputs.publish == 'true'
