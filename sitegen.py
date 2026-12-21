@@ -904,10 +904,25 @@ def to_md(fragment):
 
 
 def table_html(head, rows):
-    return ('<div class="table"><table><thead><tr>' + ''.join(f'<th scope="col">{h}</th>' for h in head) + '</tr></thead><tbody>' +
-            ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows) + '</tbody></table></div>')
+    """A table in a scrolling region. Tables of WIDE_COLUMNS or more columns get a minimum width
+    per column on narrow screens, so they scroll sideways instead of breaking cell text into many
+    lines. The column with the most text gets a wider minimum. The region can take keyboard focus,
+    so it can be scrolled without a mouse."""
+    wide = len(head) >= WIDE_COLUMNS
+    text_col = None
+    if wide and rows:
+        lengths = [sum(len(re.sub('<[^>]+>', '', str(r[c]))) for r in rows) for c in range(len(head))]
+        text_col = max(range(len(head)), key=lengths.__getitem__)
+    cls = lambda c: ' class="text"' if c == text_col else ''
+    label = html.escape(re.sub('<[^>]+>', '', ', '.join(map(str, head))))
+    tclass = ' class="wide"' if wide else ''
+    return (f'<div class="table" role="region" tabindex="0" aria-label="Table: {label}">'
+            f'<table{tclass}><thead><tr>' +
+            ''.join(f'<th scope="col"{cls(c)}>{h}</th>' for c, h in enumerate(head)) + '</tr></thead><tbody>' +
+            ''.join('<tr>' + ''.join(f'<td{cls(c)}>{x}</td>' for c, x in enumerate(r)) + '</tr>' for r in rows) + '</tbody></table></div>')
 
 
+WIDE_COLUMNS = 4
 STOP = set('a an and are as at be by for from has have in is it its of on or that the their them they this to was were when which who with'.split())
 
 
