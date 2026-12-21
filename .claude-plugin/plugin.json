@@ -1,0 +1,12 @@
+{
+  "name": "domain-intelligence-framework",
+  "displayName": "Domain Intelligence Framework",
+  "description": "Build, check or improve a DIF domain: patterns with the concepts, propositions, causal claims, cases and rules behind them.",
+  "author": {
+    "name": "Ivan Jureta",
+    "url": "https://domainintelligence.ivanjureta.com/"
+  },
+  "homepage": "https://domainintelligence.ivanjureta.com/getting-started/",
+  "repository": "https://github.com/ivanjureta/domain-intelligence-template",
+  "skills": ["."]
+}

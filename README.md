@@ -8,6 +8,16 @@ Use this repository to build a domain with the Domain Intelligence Framework (DI
 2. Ask your AI agent, in the new repository: "Use DIF for [your topic]." The agent sets the topic, scope and identifier prefix in [patterns.json](patterns.json), then works through the 4 stages in AGENTS.md. It commits on a branch and opens a pull request.
 3. The workflow **Check domain** runs the checker on each pull request and shows its result. Review the pull request and merge it when you agree with it.
 
+## Use DIF in Claude Code without this repository
+
+This repository is also a Claude Code plugin that holds the DIF skill. To use DIF in any folder, run this once in Claude Code:
+
+```text
+/plugin install domain-intelligence-framework --marketplace ivanjureta/domain-intelligence-template
+```
+
+Then ask "Use DIF for [your topic]." To get a newer version, run `claude plugin update domain-intelligence-framework@domain-intelligence` in your shell. [SKILL.md](SKILL.md) is the skill, and `.claude-plugin/` holds the plugin's manifests. Leave them in place: they don't affect your domain.
+
 ## Publish the website
 
 The site is built from patterns.json by `python patterns.py site`. Nothing is published until you decide.

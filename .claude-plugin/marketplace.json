@@ -1,0 +1,15 @@
+{
+  "name": "domain-intelligence",
+  "description": "The Domain Intelligence Framework (DIF): build, check and improve a domain of patterns from research on a topic.",
+  "owner": {
+    "name": "Ivan Jureta",
+    "url": "https://domainintelligence.ivanjureta.com/"
+  },
+  "plugins": [
+    {
+      "name": "domain-intelligence-framework",
+      "source": "./",
+      "description": "Build, check or improve a DIF domain: patterns with the concepts, propositions, causal claims, cases and rules behind them."
+    }
+  ]
+}
