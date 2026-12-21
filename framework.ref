@@ -1,11 +1,11 @@
 {
   "repository": "Domain Intelligence Framework",
-  "commit": "7f0f4f42594ab40307275b2edb0005da3eb0f64f",
+  "commit": "43a854de580d2d96e6bf486e467e424548d43e13",
   "dirty": false,
   "note": "DIF files in this template and their SHA-256. Other files belong to the domain owner.",
   "files": {
     ".github/workflows/check.yml": "9efffe1b796dc1c42c25ba11fc1b2ae50e88bec0e5ed0c0daa0e30fa7690f9b5",
-    ".github/workflows/pages.yml": "18d5a114c4936fe3150b3706be2be337812bed18f49e4c49758da306c76bfb30",
+    ".github/workflows/pages.yml": "40eed95329bc4e1efd791910d8bafe3dbbe9ceffb9f03ffedc58b3cddaacc652",
     ".gitignore": "d098da7d811f24fe1aadcccbd2e4a0c3caf7f46144563a260ca80f81e314058b",
     "AGENTS.md": "4e3f0dc055c4796304fe809ae0efbca2e67383279e3870dcd6d68e69dfff79df",
     "LOOP.md": "e3e9597a0cc3c332cccbfb15d4019c64f85978eed2e3363c5769ecd6254d57ff",
@@ -19,7 +19,7 @@
     "requirements.txt": "4046ca1e3a64f4ea791fb4fb3d8566242086ff1c8e2431e2c349e1052ffc6ba0",
     "schemas/patterns.schema.json": "c5c3d6cdd52c29545db22b91813fa99bce8fe75807e49507a6cd006b85a344da",
     "schemas/site.schema.json": "baf4ec2ceed98cb4a9fbe92a129926ca2cfba6b8fc07c03b0e3b07e3618683f5",
-    "sitegen.py": "d3e4ab444d4344a79e772694d560253221879e0bcbfd7de3dd68585fd858f829",
+    "sitegen.py": "9bc8056c20a2acf5954de17eab04141e9f8a05ba882b4b8cd7e5b254cc46fa07",
     "sitekit/mcp.js": "cc55ec8def4d92074c093dd89f6d3590771c231523f8e4d44beaad666d23492f",
     "sitekit/search.js": "6339e6aecef81d7c0a8ff7a98281524bd7a30e4561854df6eb68231ab03aeeb1",
     "sitekit/style.css": "725fab304fc3ba11d1acb6d6f3994a459047f81c661cb6b40242c017a1abeaf7",

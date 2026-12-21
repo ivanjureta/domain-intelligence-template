@@ -741,21 +741,25 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
             }
         return out
 
+    def abs(self, path):
+        """An absolute address where the site's host is known, for files agents read outside a browser."""
+        return (self.s['base_url'].rstrip('/') if self.s.get('base_url') else '') + self.url(path)
+
     def agent_files(self, explain):
         d, t = self.d, self.d['topic']
         latest = self.latest[0]['version'] if self.latest else None
         lines = [f"# {self.s['title']}", '', f"> {t['name']}. A pattern-first domain built with the Domain Intelligence Framework (DIF). "
                  'Patterns are candidates unless their status is reviewed; each states its evidence strength.', '',
                  f'Terms: {self.s["terms"]}', '', '## Start here', '',
-                 f"- [Home]({self.url('index.md')}): scope and the list of patterns",
-                 f"- [How to read this domain]({self.url('how-to-read/index.md')}): markers, grades and status",
-                 f"- [All patterns and definitions in 1 file]({self.url('llms-full.txt')})",
-                 f"- [Identifiers and addresses]({self.url('data/index.json')})",
-                 f"- [Search records]({self.url('data/search.json')})",
-                 f"- [Releases]({self.url('data/releases/index.json')})" + (f', latest {latest}' if latest else ', none yet'),
+                 f"- [Home]({self.abs('index.md')}): scope and the list of patterns",
+                 f"- [How to read this domain]({self.abs('how-to-read/index.md')}): markers, grades and status",
+                 f"- [All patterns and definitions in 1 file]({self.abs('llms-full.txt')})",
+                 f"- [Identifiers and addresses]({self.abs('data/index.json')})",
+                 f"- [Search records]({self.abs('data/search.json')})",
+                 f"- [Releases]({self.abs('data/releases/index.json')})" + (f', latest {latest}' if latest else ', none yet'),
                  '', '## Collections', '']
-        lines += [f"- [{LABELS[c]}]({self.url(c + '/index.md')}): {len(get(d))} items" for c, _, _, get in COLLECTIONS if c not in self.excluded]
-        lines += ['', '## Patterns', ''] + [f"- [{p['id']}]({self.url(self.item_path(p['id']).rstrip('/') + '.md')}): {p['name']} ({self.pgrade[p['id']]}, {p['status']})" for p in d['patterns']]
+        lines += [f"- [{LABELS[c]}]({self.abs(c + '/index.md')}): {len(get(d))} items" for c, _, _, get in COLLECTIONS if c not in self.excluded]
+        lines += ['', '## Patterns', ''] + [f"- [{p['id']}]({self.abs(self.item_path(p['id']).rstrip('/') + '.md')}): {p['name']} ({self.pgrade[p['id']]}, {p['status']})" for p in d['patterns']]
         self.write('llms.txt', '\n'.join(lines) + '\n')
         full = [f"# {t['name']}", '', f'Terms: {self.s["terms"]}', '']
         for p in d['patterns']:
@@ -915,6 +919,8 @@ def cmd_site(args):
     domain = Path(args.file).resolve()
     folder = domain.parent
     settings = load_settings(args.settings or folder / 'site.json')
+    if args.base_url:
+        settings['base_url'] = args.base_url.rstrip('/')
     d = P.load(domain)
     r, _ = P.check(d)
     if r.errors:
@@ -940,6 +946,7 @@ def add_commands(sub):
     s.add_argument('--settings', help='site settings; default: site.json beside the domain file')
     s.add_argument('--out', help='output folder; default: site/ beside the domain file')
     s.add_argument('--base-path', help='path the site is served under, such as /my-domain/ on GitHub Pages; default: base_path in site.json, or /')
+    s.add_argument('--base-url', help='scheme and host the site is served from, such as https://owner.github.io; default: base_url in site.json')
     s.add_argument('--functions', help='folder for functions/mcp.js; default: functions/ beside the output folder')
     s.add_argument('--no-functions', action='store_true', help='do not write the MCP server')
     s.set_defaults(run=cmd_site)
