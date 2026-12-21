@@ -19,7 +19,7 @@ This skill carries the framework itself. Read the files in this order, when you 
 
 Some links in these files point to framework documents that are not in this skill, such as the roadmap or research reports. You don't need them to build a domain.
 
-[framework.ref](framework.ref) names the DIF version and commit this skill was built from. Record it in the domain's WORK.md, so a later reader knows which rules the domain was checked against.
+[framework.ref](framework.ref) names the DIF version and commit this skill was built from. `patterns.py init` copies it into a new domain and records it in WORK.md, so a later reader knows which rules the domain was checked against. If you build the domain by hand, record it in WORK.md yourself.
 
 ## What the user asks for
 
@@ -32,15 +32,16 @@ If the user gives only a topic, choose a narrow scope, say which one you chose a
 
 ## Run the checker where you can run code
 
-The checker, [patterns.py](patterns.py), and the loop tool, [loop.py](loop.py), need Python 3.10 or later and the jsonschema package. Find the folder this skill is in, here called `SKILL_DIR`. Then:
+The checker, [patterns.py](patterns.py), and the loop tool, [loop.py](loop.py), need Python 3.10 or later and the jsonschema package. Find the folder this skill is in, here called `SKILL_DIR`. Then follow step 3 of "Before you start" in [AGENTS.md](AGENTS.md#before-you-start), which gives the same commands:
 
 ```sh
-python -m pip install "jsonschema>=4.18,<5"   # skip if it is already installed
+python -m pip install -r SKILL_DIR/requirements.txt   # skip if jsonschema 4.18 or later is installed
 python SKILL_DIR/patterns.py init my-topic --topic "My topic" --prefix MT-
-python SKILL_DIR/patterns.py check my-topic/patterns.json
+cd my-topic
+python patterns.py check patterns.json
 ```
 
-`init` creates the domain folder with patterns.json, WORK.md, a README and copies of the core files, so later runs don't need this skill. It refuses to write into a folder that already exists. Never reinitialize or overwrite an existing domain: resume it instead.
+`init` creates the domain folder with patterns.json, WORK.md, a README, framework.ref and copies of the core files and the checker, so later runs don't need this skill. It refuses to write into a folder that already exists. Never reinitialize or overwrite an existing domain: resume it instead.
 
 Run `python patterns.py check patterns.json` after each stage, from inside the domain folder. Exit code 1 means errors, 2 means unmet stage checks (gaps) and 0 means it passes. Fix errors before you go on. Run `python patterns.py render patterns.json -o PATTERNS-VIEW.md` to give the user a readable copy.
 

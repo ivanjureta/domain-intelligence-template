@@ -658,17 +658,47 @@ def blank(topic, prefix):
             'review': {'open_questions': [], 'least_sure': []}}
 
 
+# The framework files init copies into a new domain.
+INIT_FILES = ('PATTERNS.md', 'AGENTS.md', 'LOOP.md', 'patterns.py', 'loop.py', 'schemas/patterns.schema.json', 'requirements.txt',
+              'sitegen.py', 'schemas/site.schema.json', 'sitekit/style.css', 'sitekit/search.js', 'sitekit/mcp.js')
+
+
+def framework_version():
+    """The DIF version and commit these files come from, as framework.ref beside this script or Git records it."""
+    ref = ROOT / 'framework.ref'
+    commit, dirty = None, False
+    if ref.is_file():
+        text = ref.read_text(encoding='utf-8')
+        try:
+            data = json.loads(text)
+            commit, dirty = data.get('commit'), bool(data.get('dirty'))
+        except ValueError:
+            m = re.search(r'\b[0-9a-f]{40}\b', text)
+            commit, dirty = (m.group(0) if m else None), 'uncommitted' in text
+    else:
+        try:
+            commit = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True, stderr=subprocess.DEVNULL).strip()
+            dirty = bool(subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain', '--', *INIT_FILES], text=True).strip())
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    core = blank('', '')['dif']
+    return f'DIF {core}, commit {commit or "unknown"}' + (' with uncommitted changes' if dirty else '')
+
+
 def cmd_init(args):
     folder = Path(args.folder).resolve()
     if not args.topic.strip():
         raise SystemExit('A topic is required')
     folder.mkdir(parents=True, exist_ok=False)
-    for name in ('PATTERNS.md', 'AGENTS.md', 'LOOP.md', 'patterns.py', 'loop.py', 'schemas/patterns.schema.json', 'requirements.txt',
-                 'sitegen.py', 'schemas/site.schema.json', 'sitekit/style.css', 'sitekit/search.js', 'sitekit/mcp.js'):
+    for name in INIT_FILES:
         (folder / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, folder / name)
     (folder / 'patterns.json').write_text(json.dumps(blank(args.topic, args.prefix), indent=2, ensure_ascii=False) + '\n')
-    (folder / 'WORK.md').write_text(f'# Work log: {args.topic}\n\nRecord each stage: what was done, the check result and the next step.\n')
+    version = framework_version()
+    (folder / 'framework.ref').write_text(version + '\n')
+    (folder / 'WORK.md').write_text(f'# Work log: {args.topic}\n\nBuilt with {version}, as [framework.ref](framework.ref) records. '
+                                    'The checker and core files in this folder come from that version.\n\n'
+                                    'Record each stage: what was done, the check result and the next step.\n')
     (folder / 'README.md').write_text(
         f'# {args.topic}\n\nA pattern-first domain built with the Domain Intelligence Framework (DIF). '
         'The data is in [patterns.json](patterns.json); [PATTERNS.md](PATTERNS.md) defines it and '

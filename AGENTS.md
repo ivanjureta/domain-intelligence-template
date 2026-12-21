@@ -11,17 +11,19 @@ Keep each domain in its own repository, outside the DIF repository.
 ## Before you start
 
 1. **Fix the scope.** Note the topic, what is in and out of scope and the period covered. If you're given only a topic, choose a narrow scope and mark it provisional in WORK.md, the domain's work log. Ask the user only when a missing choice would change the work materially, or when you need permission.
-2. **Look for an existing domain.** Search the authorized account and the workspace. If a domain exists, read its README.md, WORK.md and patterns.json, then resume at the stage it reached. Never reinitialize or replace an existing domain.
-3. **Create a new domain.** With a terminal and a pinned DIF checkout, run:
+2. **Look for an existing domain.** Search the workspace and any folders, repositories or files the user pointed you to. If a domain exists, read its README.md, WORK.md and patterns.json, then resume at the stage it reached. Never reinitialize or replace an existing domain.
+3. **Create a new domain.** Find the folder that holds the DIF files, here called DIF_DIR. It is the skill's folder, the unzipped starter archive, the folder you saved the files from the DIF website in, or a DIF checkout. Then run:
 
    ```sh
-   python patterns.py init ../capital-projects --topic "Municipal capital projects" --prefix MCP-
-   cd ../capital-projects
-   python -m venv .venv
-   .venv/bin/python -m pip install -r requirements.txt
+   python -m pip install -r DIF_DIR/requirements.txt   # skip if jsonschema 4.18 or later is installed
+   python DIF_DIR/patterns.py init my-topic --topic "Municipal capital projects" --prefix MCP-
+   cd my-topic
+   python patterns.py check patterns.json
    ```
 
-   This creates a local Git repository with patterns.json, WORK.md and copies of the core files. It creates no remote. With repository tools alone, copy [the blank template](templates/patterns.json) to patterns.json, and copy PATTERNS.md and this file.
+   This creates the domain folder with patterns.json, WORK.md, a README and copies of the core files and the checker, so later runs need only this folder. It also writes framework.ref, which names the DIF version and commit the domain was built with, and records it in WORK.md. It refuses to write into a folder that already exists. Where Git is available, the folder is a local Git repository with no remote. To keep packages apart from the rest of the system, create a virtual environment (`python -m venv .venv`) before you install them.
+
+   Without a terminal, copy [the blank template](templates/patterns.json) to patterns.json, and copy PATTERNS.md and this file. Record the DIF version and commit from framework.ref in WORK.md yourself.
 
    If the repository was made from the DIF domain template, patterns.json is already there and blank. Set the topic, the scope and the identifier prefix in it, then start stage 1.
 4. **Use research, not only primary records.** Build patterns from prior research on the topic: research articles, reviews, practitioner accounts and documented cases. If the user has research to hand, start from it.
