@@ -1,0 +1,2673 @@
+{
+ "dif": "0.2.0-draft",
+ "topic": {
+  "name": "Managing risk from AI models in organizations",
+  "prefix": "AIMR-",
+  "in_scope": [
+   "Organizations that use AI models, including machine learning and generative AI, to inform decisions or produce outputs, whether they build or buy the models",
+   "The arrangements they use to manage the risk: inventory, review before use, monitoring in use, human oversight, verification of outputs and accountability",
+   "Guidance from NIST, banking supervisors in the US and Canada, the US and Canadian federal governments and the EU AI Act, and research on how these arrangements work"
+  ],
+  "out_of_scope": [
+   "Safety practices of the developers of frontier models",
+   "Cybersecurity and privacy of AI systems",
+   "Bias and fairness testing (dropped in this run; see AIMR-PR8)",
+   "National AI policy and industrial strategy"
+  ],
+  "period": "2011 to 2026",
+  "evidence_types": [
+   {
+    "name": "regulatory-structural",
+    "counts_as": "experimental",
+    "definition": "The cause is a rule itself, for example that a waiver of a required practice must be signed by a named official. The rule is read directly, so the claim does not depend on observing behaviour. Follows the cell culture media example."
+   },
+   {
+    "name": "legal-ruling",
+    "counts_as": "observational",
+    "definition": "A court or tribunal decision that applies existing law to an organization's use of AI. It shows how the law was applied in 1 case; it is not a general rule."
+   },
+   {
+    "name": "guidance",
+    "counts_as": "theoretical",
+    "definition": "Frameworks, regulation, supervisory guidance and government policy that prescribe or require an arrangement. They show what is expected or required, not that the arrangement works. Added in loop cycle 1 (finding 4 of the first run)."
+   }
+  ],
+  "notes": "Second transfer test of the pattern-first core, run by an AI agent on December 20, 2026 following AGENTS.md as written. Scope chosen by the agent and provisional. Every pattern is a candidate.",
+  "watch": {
+   "interval_days": 90,
+   "note": "Added in loop cycle 1. Guidance in this field changes often: SR 26-2 replaced SR 11-7, and Regulation (EU) 2026/1744 moved the AI Act's high-risk dates.",
+   "searches": [
+    {
+     "query": "NIST AI Risk Management Framework revision",
+     "purpose": "Watch AIMR-S01 and AIMR-S02",
+     "last_run": "2026-12-21",
+     "result": "Draft update NIST SP 2400-101 ipd, December 9, 2026; recorded on AIMR-S01."
+    },
+    {
+     "query": "EU AI Act high-risk obligations application date digital omnibus",
+     "purpose": "Watch AIMR-S06",
+     "last_run": "2026-12-21",
+     "result": "Regulation (EU) 2026/1744 postpones the high-risk dates; recorded on AIMR-S06."
+    },
+    {
+     "query": "model risk management supervisory guidance AI banking",
+     "purpose": "Watch AIMR-S03, AIMR-S04, AIMR-S05",
+     "last_run": "2026-12-21",
+     "result": "No change since SR 26-2; OSFI E-23 effective May 1, 2027."
+    },
+    {
+     "query": "OMB memorandum federal agency use of AI",
+     "purpose": "Watch AIMR-S07",
+     "last_run": "2026-12-21",
+     "result": "M-25-21 reported in force; M-26-04 is about buying large language models."
+    },
+    {
+     "query": "Bank of England FCA survey artificial intelligence UK financial services",
+     "purpose": "Watch AIMR-S09",
+     "last_run": "2026-12-21",
+     "result": "2026 edition found and added as AIMR-S20."
+    },
+    {
+     "query": "experiment training reduces automation bias AI decision support",
+     "purpose": "Work on the hypothesis AIMR-CC10",
+     "last_run": "2026-12-21",
+     "result": "Added AIMR-S21 and AIMR-S22, and the claim AIMR-CC15."
+    },
+    {
+     "query": "audit report OR enforcement action AI model inventory validation findings",
+     "purpose": "Actual cases that report whether an arrangement was in place and the outcome"
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "AIMR-S01",
+   "citation": "NIST 2023",
+   "reference": "National Institute of Standards and Technology (NIST). 2023. Artificial Intelligence Risk Management Framework (AI RMF 1.0). NIST AI 100-1. January 2023.",
+   "type": "Voluntary framework",
+   "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "origin": "NIST",
+   "notes": "Read through a fetch tool that returns quoted passages; the last 7% of the text was not read.",
+   "evidence_type": "guidance",
+   "access": "passages",
+   "currency": {
+    "checked_on": "2026-12-21",
+    "status": "revision pending",
+    "note": "On December 9, 2026, NIST released an initial public draft of an update, NIST SP 2400-101 ipd, open for comment until February 8, 2027, according to the NIST AI RMF development page. AI 100-1 has not been withdrawn."
+   }
+  },
+  {
+   "id": "AIMR-S02",
+   "citation": "NIST 2024",
+   "reference": "National Institute of Standards and Technology (NIST). 2024. Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile. NIST AI 600-1. July 2024.",
+   "type": "Voluntary framework",
+   "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "origin": "NIST",
+   "notes": "Same origin as AIMR-S01. Page numbers in the extracted text did not match the printed layout, so locators give section and action identifiers. The last 17% of the text was not read.",
+   "evidence_type": "guidance",
+   "access": "passages"
+  },
+  {
+   "id": "AIMR-S03",
+   "citation": "Federal Reserve, OCC and FDIC 2026",
+   "reference": "Board of Governors of the Federal Reserve System, Office of the Comptroller of the Currency (OCC) and Federal Deposit Insurance Corporation (FDIC). 2026. Revised Guidance on Model Risk Management. SR 26-2, with attachment. April 17, 2026.",
+   "type": "Supervisory guidance",
+   "url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "origin": "US banking agencies",
+   "notes": "Supersedes SR 11-7 (AIMR-S04). Cover letter read at https://federalreserve.gov/supervisionreg/srletters/SR2602.htm.",
+   "evidence_type": "guidance",
+   "access": "passages",
+   "currency": {
+    "checked_on": "2026-12-21",
+    "status": "current",
+    "note": "The SR 26-2 page shows no later update than April 17, 2026. It supersedes SR 11-7 and SR 21-8."
+   }
+  },
+  {
+   "id": "AIMR-S04",
+   "citation": "Federal Reserve and OCC 2011",
+   "reference": "Board of Governors of the Federal Reserve System and Office of the Comptroller of the Currency (OCC). 2011. Supervisory Guidance on Model Risk Management. SR 11-7. April 4, 2011.",
+   "type": "Supervisory guidance (superseded)",
+   "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "origin": "US banking agencies",
+   "notes": "Superseded by SR 26-2 on April 17, 2026. Kept because it defined effective challenge, a term later guidance reuses.",
+   "evidence_type": "guidance",
+   "access": "passages",
+   "currency": {
+    "checked_on": "2026-12-21",
+    "status": "superseded",
+    "superseded_by": "AIMR-S03",
+    "note": "SR 26-2 supersedes and replaces SR 11-7 as of April 17, 2026."
+   }
+  },
+  {
+   "id": "AIMR-S05",
+   "citation": "OSFI 2025",
+   "reference": "Office of the Superintendent of Financial Institutions (OSFI). 2025. Guideline E-23: Model Risk Management (2027). September 11, 2025; effective May 1, 2027.",
+   "type": "Supervisory guideline",
+   "url": "https://www.osfi-bsif.gc.ca/en/print/pdf/node/1893",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "evidence_type": "guidance",
+   "access": "passages",
+   "currency": {
+    "checked_on": "2026-12-21",
+    "status": "not yet in force",
+    "in_force_from": "2027-05-01",
+    "note": "OSFI's letter on Guideline E-23 (2027) says it takes effect for all federally regulated financial institutions on May 1, 2027."
+   }
+  },
+  {
+   "id": "AIMR-S06",
+   "citation": "European Union 2024",
+   "reference": "European Union. 2024. Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). Official Journal of the European Union, L series, July 12, 2024.",
+   "type": "Regulation",
+   "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "notes": "Articles 14 and 26 read on the European Commission AI Act Service Desk; Article 26 at https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26. The Official Journal PDF could not be reached from the agent's network.",
+   "evidence_type": "guidance",
+   "access": "passages",
+   "currency": {
+    "checked_on": "2026-12-21",
+    "status": "not yet in force",
+    "in_force_from": "2027-12-02",
+    "note": "Regulation (EU) 2026/1744, in force since July 27, 2026, postpones the high-risk obligations, including articles 14 and 26: to December 2, 2027 for Annex III systems and August 2, 2028 for Annex I systems. Read on the artificialintelligenceact.eu explorer, not in the Official Journal."
+   }
+  },
+  {
+   "id": "AIMR-S07",
+   "citation": "OMB 2025",
+   "reference": "Office of Management and Budget (OMB). 2025. Accelerating Federal Use of AI through Innovation, Governance, and Public Trust. Memorandum M-25-21. April 3, 2025.",
+   "type": "Government policy",
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "evidence_type": "guidance",
+   "access": "passages",
+   "currency": {
+    "checked_on": "2026-12-21",
+    "status": "current",
+    "note": "A third-party summary dated December 8, 2026 reports M-25-21 still in force; M-26-04 (December 11, 2025) covers buying large language models and does not replace it. Not confirmed on whitehouse.gov."
+   }
+  },
+  {
+   "id": "AIMR-S08",
+   "citation": "GAO 2023",
+   "reference": "US Government Accountability Office (GAO). 2023. Artificial Intelligence: Agencies Have Begun Implementation but Need to Complete Key Requirements. GAO-24-105980. December 12, 2023.",
+   "type": "Audit report",
+   "url": "https://www.gao.gov/products/GAO-24-105980",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "notes": "Report PDF read at https://www.gao.gov/assets/d24105980.pdf; the last 17% of the text was not read.",
+   "evidence_type": "observational",
+   "access": "passages"
+  },
+  {
+   "id": "AIMR-S09",
+   "citation": "Bank of England and FCA 2024",
+   "reference": "Bank of England and Financial Conduct Authority (FCA). 2024. Artificial intelligence in UK financial services - 2024. November 21, 2024.",
+   "type": "Survey report",
+   "url": "https://www.bankofengland.co.uk/report/2024/artificial-intelligence-in-uk-financial-services-2024",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "notes": "Survey of 118 firms. Self-reported practice.",
+   "evidence_type": "observational",
+   "access": "passages",
+   "currency": {
+    "checked_on": "2026-12-21",
+    "status": "current",
+    "note": "A later edition, AIMR-S20 (October 2026), reports newer figures. The 2024 figures still describe 2024."
+   }
+  },
+  {
+   "id": "AIMR-S10",
+   "citation": "Treasury Board of Canada Secretariat 2025",
+   "reference": "Treasury Board of Canada Secretariat. 2025. Directive on Automated Decision-Making. Version modified June 24, 2025.",
+   "type": "Government policy",
+   "url": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "notes": "The table in Appendix C could not be parsed reliably; propositions from it are marked unconfirmed.",
+   "evidence_type": "guidance",
+   "access": "passages",
+   "currency": {
+    "checked_on": "2026-12-21",
+    "status": "current",
+    "note": "The directive page shows date modified June 24, 2025."
+   }
+  },
+  {
+   "id": "AIMR-S11",
+   "citation": "Wong et al. 2021",
+   "reference": "Wong A, Otles E, Donnelly JP, Krumm A, McCullough J, DeTroyer-Cooley O, Pestrue J, Phillips M, Konye J, Penoza C, Ghous M, Singh K. 2021. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. JAMA Internal Medicine 181(8): 1065-1070.",
+   "type": "Research article (retrospective cohort)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8218233",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "origin": "Michigan Medicine",
+   "evidence_type": "observational",
+   "access": "passages"
+  },
+  {
+   "id": "AIMR-S12",
+   "citation": "Finlayson et al. 2021",
+   "reference": "Finlayson SG, Subbaswamy A, Singh K, Bowers J, Kupke A, Zittrain J, Kohane IS, Saria S. 2021. The clinician and dataset shift in artificial intelligence. New England Journal of Medicine 385(3): 283-286.",
+   "type": "Research letter",
+   "url": "https://samfinlayson.com/assets/dataset_shift/Finlayson_Dataset_Shift_NEJM.pdf",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "notes": "Shares an author (Singh) with AIMR-S11 but reports a different event; recorded as a separate origin.",
+   "evidence_type": "observational",
+   "access": "passages"
+  },
+  {
+   "id": "AIMR-S13",
+   "citation": "Davis et al. 2017",
+   "reference": "Davis SE, Lasko TA, Chen G, Siew ED, Matheny ME. 2017. Calibration drift in regression and machine learning models for acute kidney injury. Journal of the American Medical Informatics Association 24(6): 1052-1061.",
+   "type": "Research article (observational, 9 years of hospital data)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6080675",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "evidence_type": "observational",
+   "access": "passages"
+  },
+  {
+   "id": "AIMR-S14",
+   "citation": "Green 2022",
+   "reference": "Green B. 2022. The flaws of policies requiring human oversight of government algorithms. Computer Law and Security Review 45: 105681.",
+   "type": "Research article (review and argument)",
+   "url": "https://arxiv.org/pdf/2109.05067",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "notes": "Read from the author's preprint; the last 17% of the text was not read.",
+   "evidence_type": "theoretical",
+   "access": "passages"
+  },
+  {
+   "id": "AIMR-S15",
+   "citation": "Vaccaro et al. 2024",
+   "reference": "Vaccaro M, Almaatouq A, Malone T. 2024. When combinations of humans and AI are useful: a systematic review and meta-analysis. Nature Human Behaviour 8(12): 2293-2303.",
+   "type": "Meta-analysis of experiments",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11659167/",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "evidence_type": "experimental",
+   "access": "passages"
+  },
+  {
+   "id": "AIMR-S16",
+   "citation": "Bucinca et al. 2021",
+   "reference": "Bucinca Z, Malaya MB, Gajos KZ. 2021. To trust or to think: cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. Proceedings of the ACM on Human-Computer Interaction 5(CSCW1): Article 188.",
+   "type": "Research article (experiment)",
+   "url": "https://arxiv.org/pdf/2102.09692.pdf",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "evidence_type": "experimental",
+   "access": "passages"
+  },
+  {
+   "id": "AIMR-S17",
+   "citation": "Dell'Acqua et al. 2023",
+   "reference": "Dell'Acqua F, McFowland E, Mollick ER, Lifshitz-Assaf H, Kellogg K, Rajendran S, Krayer L, Candelon F, Lakhani KR. 2023. Navigating the jagged technological frontier: field experimental evidence of the effects of AI on knowledge worker productivity and quality. Harvard Business School Working Paper 24-013.",
+   "type": "Working paper (field experiment)",
+   "url": "https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": true,
+    "note": "2 co-authors work at Boston Consulting Group, whose consultants were the participants and which sells AI advisory services. Counts towards evidence strength; the interest is noted."
+   },
+   "evidence_type": "experimental",
+   "access": "passages"
+  },
+  {
+   "id": "AIMR-S18",
+   "citation": "Moffatt v. Air Canada 2024",
+   "reference": "Moffatt v. Air Canada, 2024 BCCRT 149. Civil Resolution Tribunal of British Columbia. February 14, 2024.",
+   "type": "Tribunal decision",
+   "url": "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "evidence_type": "legal-ruling",
+   "access": "passages"
+  },
+  {
+   "id": "AIMR-S19",
+   "citation": "Mata v. Avianca 2023",
+   "reference": "Mata v. Avianca, Inc., No. 1:22-cv-01461 (PKC), Opinion and Order on Sanctions. US District Court for the Southern District of New York. June 22, 2023.",
+   "type": "Court decision",
+   "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "evidence_type": "legal-ruling",
+   "access": "passages"
+  },
+  {
+   "id": "AIMR-S20",
+   "citation": "Bank of England and FCA 2026",
+   "reference": "Bank of England and Financial Conduct Authority (FCA). 2026. Artificial intelligence in UK financial services - 2026. October 26, 2026.",
+   "type": "Survey report",
+   "url": "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services-2026",
+   "opened_on": "2026-12-21",
+   "interest": {
+    "interested": false
+   },
+   "origin": "Bank of England and FCA surveys",
+   "evidence_type": "observational",
+   "access": "passages",
+   "currency": {
+    "checked_on": "2026-12-21",
+    "status": "current"
+   },
+   "notes": "Found by source watching: the next edition of AIMR-S09. 196 respondents. Self-reported practice."
+  },
+  {
+   "id": "AIMR-S21",
+   "citation": "Bahner, Elepfandt and Manzey 2008",
+   "reference": "Bahner, J. Elin, Markus F. Elepfandt and Dietrich Manzey. 2008. Misuse of Diagnostic Aids in Process Control: The Effects of Automation Misses on Complacency and Automation Bias. Proceedings of the Human Factors and Ergonomics Society 52nd Annual Meeting.",
+   "type": "Conference paper (experiment)",
+   "url": "https://core.ac.uk/download/187203048.pdf",
+   "opened_on": "2026-12-21",
+   "interest": {
+    "interested": false
+   },
+   "evidence_type": "experimental",
+   "access": "passages",
+   "currency": {
+    "checked_on": "2026-12-21",
+    "status": "current"
+   },
+   "notes": "Found while working on AIMR-CC10. 23 engineering students in a simulated process control task: one group experienced 2 automation misses in training, the other was only told misses could occur."
+  },
+  {
+   "id": "AIMR-S22",
+   "citation": "Qazi et al. 2025",
+   "reference": "Qazi, Ihsan Ayyub, Ayesha Ali, Asad Ullah Khawaja, Muhammad Junaid Akhtar, Ali Zafar Sheikh and Muhammad Hamad Alizai. 2025. Automation Bias in Large Language Model Assisted Diagnostic Reasoning Among AI-Trained Physicians. medRxiv preprint, August 26, 2025.",
+   "type": "Preprint (randomized trial)",
+   "url": "https://www.medrxiv.org/content/10.1101/2025.08.23.25334280v1",
+   "opened_on": "2026-12-21",
+   "interest": {
+    "interested": false
+   },
+   "evidence_type": "experimental",
+   "access": "passages",
+   "currency": {
+    "checked_on": "2026-12-21",
+    "status": "current",
+    "note": "Preprint; not yet peer reviewed as far as the posting shows."
+   },
+   "notes": "Found while working on AIMR-CC10. 44 physicians who had completed a 20-hour AI literacy programme, randomized 1:1 to error-free or partly erroneous LLM recommendations."
+  },
+  {
+   "id": "AIMR-S23",
+   "citation": "ISO and IEC 2023",
+   "reference": "International Organization for Standardization (ISO) and International Electrotechnical Commission (IEC). 2023. ISO/IEC 42001:2023 Information technology - Artificial intelligence - Management system. Preview pages.",
+   "type": "Standard (preview)",
+   "url": "https://webstore.ansi.org/preview-pages/iso/preview_iso%2Biec%2B42001-2023.pdf",
+   "opened_on": "2026-12-20",
+   "interest": {
+    "interested": false
+   },
+   "access": "preview",
+   "status": "dropped",
+   "dropped_reason": "Only the scope and table of contents are public, which is not enough to support a proposition. Opened in the first run and recorded here in loop cycle 1 (finding 6 of the first run)."
+  }
+ ],
+ "problems": [
+  {
+   "id": "AIMR-PR1",
+   "status": "active",
+   "statement": "Organizations do not have a complete and accurate record of the AI they use. Records miss or misstate uses, and much AI arrives through third parties rather than through the organization's own development projects.",
+   "faced_by": [
+    "risk management function",
+    "senior management",
+    "chief AI officer"
+   ],
+   "recurs_because": "AI arrives inside purchased software and general-purpose tools, which no development project records.",
+   "sources": [
+    {
+     "source": "AIMR-S08",
+     "locator": "pp. 22-24"
+    },
+    {
+     "source": "AIMR-S09",
+     "locator": "key findings"
+    },
+    {
+     "source": "AIMR-S02",
+     "locator": "GOVERN 1.6, action GV-1.6-002"
+    }
+   ]
+  },
+  {
+   "id": "AIMR-PR2",
+   "status": "active",
+   "statement": "A deployer of a third-party model cannot see its code, data or method, so it cannot validate the model the usual way, and the performance the vendor reports may not hold in the deployer's setting.",
+   "faced_by": [
+    "deployer",
+    "model validator"
+   ],
+   "sources": [
+    {
+     "source": "AIMR-S03",
+     "locator": "pp. 11-12"
+    },
+    {
+     "source": "AIMR-S01",
+     "locator": "s. 1.2.1, p. 5"
+    },
+    {
+     "source": "AIMR-S02",
+     "locator": "s. 2.12"
+    },
+    {
+     "source": "AIMR-S09",
+     "locator": "key findings"
+    },
+    {
+     "source": "AIMR-S11",
+     "locator": "Results; Discussion"
+    },
+    {
+     "source": "AIMR-S07",
+     "locator": "s. 4(b)(i), p. 15"
+    }
+   ]
+  },
+  {
+   "id": "AIMR-PR3",
+   "status": "active",
+   "statement": "A model that performed well when it was built performs worse in use, because the data it meets in use differ from the data it was built on, and the change is not noticed in time.",
+   "faced_by": [
+    "model owner",
+    "model user"
+   ],
+   "sources": [
+    {
+     "source": "AIMR-S13",
+     "locator": "Abstract; Results"
+    },
+    {
+     "source": "AIMR-S12",
+     "locator": "p. 283"
+    },
+    {
+     "source": "AIMR-S01",
+     "locator": "s. 1.2.1, p. 6"
+    },
+    {
+     "source": "AIMR-S05",
+     "locator": "s. D.2"
+    }
+   ]
+  },
+  {
+   "id": "AIMR-PR4",
+   "status": "active",
+   "statement": "Assessments of a model by the people who built or sell it can overstate its performance or miss its limits.",
+   "faced_by": [
+    "deployer",
+    "senior management"
+   ],
+   "sources": [
+    {
+     "source": "AIMR-S11",
+     "locator": "Results; Discussion"
+    },
+    {
+     "source": "AIMR-S03",
+     "locator": "p. 5"
+    },
+    {
+     "source": "AIMR-S05",
+     "locator": "s. D.2"
+    }
+   ]
+  },
+  {
+   "id": "AIMR-PR5",
+   "status": "active",
+   "statement": "People asked to oversee an AI system defer to its outputs and fail to catch its errors, so a human review step does not work as the safeguard it is meant to be.",
+   "faced_by": [
+    "operator",
+    "reviewer",
+    "organization relying on human oversight"
+   ],
+   "sources": [
+    {
+     "source": "AIMR-S06",
+     "locator": "art. 14(4)(b)"
+    },
+    {
+     "source": "AIMR-S02",
+     "locator": "s. 2.7"
+    },
+    {
+     "source": "AIMR-S14",
+     "locator": "s. 4.1"
+    },
+    {
+     "source": "AIMR-S15",
+     "locator": "Results"
+    },
+    {
+     "source": "AIMR-S16",
+     "locator": "Abstract"
+    },
+    {
+     "source": "AIMR-S17",
+     "locator": "p. 14"
+    }
+   ]
+  },
+  {
+   "id": "AIMR-PR6",
+   "status": "active",
+   "statement": "Generative AI produces false content that is presented confidently, and organizations pass it to customers or courts as their own statements.",
+   "faced_by": [
+    "organization",
+    "professional using generative AI",
+    "customer"
+   ],
+   "sources": [
+    {
+     "source": "AIMR-S02",
+     "locator": "s. 2.2"
+    },
+    {
+     "source": "AIMR-S18",
+     "locator": "paras. 15, 27-28"
+    },
+    {
+     "source": "AIMR-S19",
+     "locator": "pp. 1, 6, 15-16"
+    }
+   ]
+  },
+  {
+   "id": "AIMR-PR7",
+   "status": "active",
+   "statement": "Responsibility for harm from an AI system drifts away from those who chose to deploy it, towards frontline operators or towards the tool itself.",
+   "faced_by": [
+    "senior management",
+    "frontline operator",
+    "affected person"
+   ],
+   "sources": [
+    {
+     "source": "AIMR-S14",
+     "locator": "s. 4.2.2"
+    },
+    {
+     "source": "AIMR-S18",
+     "locator": "para. 27"
+    }
+   ]
+  },
+  {
+   "id": "AIMR-PR8",
+   "status": "dropped",
+   "faced_by": [
+    "affected person",
+    "deployer"
+   ],
+   "statement": "AI models produce outcomes that disadvantage protected groups.",
+   "sources": [
+    {
+     "source": "AIMR-S10",
+     "locator": "s. 6.3.1"
+    }
+   ],
+   "dropped_reason": "Widely studied, but this run opened only 1 source that bears on it, and that source states a testing requirement rather than describing the problem. Reopen with research that documents biased outcomes of deployed models."
+  },
+  {
+   "id": "AIMR-PR9",
+   "status": "dropped",
+   "faced_by": [
+    "board of directors"
+   ],
+   "statement": "Boards and senior managers lack the expertise to oversee AI risk.",
+   "sources": [],
+   "dropped_reason": "Often asserted, but no source opened in this run documents it."
+  }
+ ],
+ "patterns": [
+  {
+   "id": "AIMR-P1",
+   "problem": "AIMR-PR1",
+   "name": "Keep an AI inventory that covers bought and embedded AI",
+   "scenario": "An organization uses AI models it built, AI inside software it bought, and generative AI tools its staff use, and it assigns reviews and monitoring from a list of models.",
+   "arrangement": {
+    "marker": "read",
+    "propositions": [
+     "AIMR-PP01",
+     "AIMR-PP08",
+     "AIMR-PP22",
+     "AIMR-PP30"
+    ],
+    "text": "The organization keeps an inventory of AI systems that includes models under development, in use and recently retired, models from third parties, and generative AI systems with their underlying foundation models and versions (read). It defines in policy which generative AI embedded in application software is exempt (read). It refreshes the inventory at least once a year (read)."
+   },
+   "requirement": "Every AI use found in procurement, licence and tool access records has an inventory entry with an owner, a purpose and a risk rating; generative AI entries name the foundation model and version; the inventory was reviewed in the last 12 months.",
+   "forces": [
+    "A broad inventory catches more uses but costs more to build and floods reviewers with low-risk tools.",
+    "A materiality threshold focuses effort but lets uses that are wrongly rated as low risk go unreviewed."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "Which uses are an inventory most likely to miss?",
+     "expected": "Uses that arrive through third parties, such as AI inside purchased application software, and generative AI tools; about a third of AI use cases in UK financial firms are third-party implementations.",
+     "propositions": [
+      "AIMR-PP36",
+      "AIMR-PP66"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "What happens to oversight when the inventory is wrong?",
+     "expected": "Oversight and management of AI rest on faulty data.",
+     "propositions": [
+      "AIMR-PP35"
+     ]
+    }
+   ],
+   "rationale": [
+    "AIMR-CC1"
+   ],
+   "status": "checked",
+   "hypotheses": [
+    "AIMR-CC2"
+   ],
+   "concepts": [
+    "AIMR-K03",
+    "AIMR-K01"
+   ]
+  },
+  {
+   "id": "AIMR-P2",
+   "problem": "AIMR-PR2",
+   "name": "Test a vendor model on your own data and keep the right to do so",
+   "scenario": "An organization is about to rely on a model built by a vendor for a decision that matters, and the vendor will not share its code, data or method.",
+   "arrangement": {
+    "marker": "read",
+    "propositions": [
+     "AIMR-PP24",
+     "AIMR-PP20",
+     "AIMR-PP14",
+     "AIMR-PP39",
+     "AIMR-PP31",
+     "AIMR-PP12"
+    ],
+    "text": "The organization rates the vendor model on its own, applying the same review principles as to in-house models (read). It keeps, by contract, the right to access, test and monitor the system (read). Where it cannot get the code, model or data, it tests by other means, such as querying the vendor's service (read)."
+   },
+   "requirement": "Each third-party model in a material use has a contract term giving the right to access, test and monitor it, and a record, dated before go-live, of a test on the organization's own data or of the alternative method used.",
+   "forces": [
+    "Local testing finds performance gaps but delays adoption and needs data the organization may not have labelled.",
+    "Strong access terms protect the deployer but vendors resist them to protect their methods."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "Can a deployer rely on the performance figures a vendor publishes?",
+     "expected": "Not without its own test: an external validation of a widely used proprietary sepsis model found an AUC of 0.63 against 0.76 to 0.83 reported by its developer.",
+     "propositions": [
+      "AIMR-PP42"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "What can a deployer do when the vendor will not share code or data?",
+     "expected": "Test by other means, such as querying the vendor's service, and keep by contract the right to access, test and monitor the system.",
+     "propositions": [
+      "AIMR-PP31",
+      "AIMR-PP39"
+     ]
+    }
+   ],
+   "rationale": [
+    "AIMR-CC3",
+    "AIMR-CC4"
+   ],
+   "status": "checked",
+   "concepts": [
+    "AIMR-K01"
+   ]
+  },
+  {
+   "id": "AIMR-P3",
+   "problem": "AIMR-PR3",
+   "name": "Compare model outputs with outcomes in use, with a threshold that triggers a pause",
+   "scenario": "A model is in use on data that can change, such as patient mix, customer behaviour or economic conditions.",
+   "arrangement": {
+    "marker": "read",
+    "propositions": [
+     "AIMR-PP16",
+     "AIMR-PP25",
+     "AIMR-PP47",
+     "AIMR-PP29",
+     "AIMR-PP06"
+    ],
+    "text": "The model owner runs ongoing monitoring and outcomes analysis that compares outputs with real-world outcomes (read). Monitoring addresses the elevated potential for drift in AI models (read). Users can report concerns easily, and the organization has protocols for monitoring and updating (read). When the system presents a risk, the deployer suspends its use (read)."
+   },
+   "requirement": "Each model in use has a monitoring plan with a measure of calibration, a measure of discrimination and a measure of output volume against outcomes, a threshold for each, and a named person with authority to pause the model; every threshold breach has a recorded response.",
+   "forces": [
+    "Tight thresholds catch drift early but cause false alarms and alert fatigue.",
+    "Pausing a model stops harm from its errors but removes whatever benefit it gave."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "Is checking discrimination enough to detect a model going wrong in use?",
+     "expected": "No. In 9 years of hospital data, discrimination held while calibration declined as models increasingly overpredicted risk.",
+     "propositions": [
+      "AIMR-PP48"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "What did a hospital do when a sepsis model began alerting spuriously after the pandemic changed its patients?",
+     "expected": "It deactivated the model in April 2020.",
+     "propositions": [
+      "AIMR-PP46"
+     ]
+    }
+   ],
+   "rationale": [
+    "AIMR-CC5",
+    "AIMR-CC6"
+   ],
+   "status": "checked",
+   "concepts": [
+    "AIMR-K05",
+    "AIMR-K06"
+   ]
+  },
+  {
+   "id": "AIMR-P4",
+   "problem": "AIMR-PR4",
+   "name": "Have someone independent of development review a model before use",
+   "scenario": "A model is ready for use and its developer, or its vendor, has tested it.",
+   "arrangement": {
+    "marker": "read",
+    "propositions": [
+     "AIMR-PP23",
+     "AIMR-PP15",
+     "AIMR-PP40",
+     "AIMR-PP04"
+    ],
+    "text": "A reviewer independent of model development, internal or an objective third party, reviews the model before use (read). The reviewer has the expertise and independence to challenge it (read). In the Government of Canada, higher-impact systems get a peer review by 1 or 2 qualified experts (read)."
+   },
+   "requirement": "A review record exists, dated before go-live, by a person outside the development team and outside the vendor, with findings and the owner's response to each.",
+   "forces": [
+    "Independent review finds limits but adds time and needs scarce expertise.",
+    "A reviewer close enough to understand the model may be too close to challenge it."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "What does independent review add to a developer's own testing?",
+     "expected": "Critical analysis by objective, informed parties that can identify model limitations and produce changes; an external validation found a sepsis model performed substantially worse than its developer reported.",
+     "propositions": [
+      "AIMR-PP19",
+      "AIMR-PP42"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "Who may perform the review under OSFI's guideline?",
+     "expected": "Internal reviewers or objective third parties, provided the review is independent from model development.",
+     "propositions": [
+      "AIMR-PP23"
+     ]
+    }
+   ],
+   "rationale": [
+    "AIMR-CC7"
+   ],
+   "status": "checked",
+   "concepts": [
+    "AIMR-K04"
+   ]
+  },
+  {
+   "id": "AIMR-P5",
+   "problem": "AIMR-PR5",
+   "name": "Show that human oversight works before relying on it",
+   "scenario": "An organization plans to rely on people reviewing AI outputs as a safeguard against the AI's errors.",
+   "arrangement": {
+    "marker": "partly inferred",
+    "propositions": [
+     "AIMR-PP52",
+     "AIMR-PP28",
+     "AIMR-PP56"
+    ],
+    "text": "Before relying on human oversight, the organization justifies in writing that it works, with empirical evidence, and assumes it does not work until shown otherwise (read, proposed by a researcher). It assigns oversight to people with the competence, training and authority to override (read). It designs the review so that the person forms a judgement before accepting the AI output (inferred from experiments, not from documented practice)."
+   },
+   "requirement": "Where human review is a stated control, a test of reviewers' error detection in the same setting exists; reviewers are trained and authorized to override; the review design is recorded.",
+   "forces": [
+    "Designs that make people think for themselves reduce over-reliance but are the designs people like least.",
+    "Testing oversight before use delays deployment and may show the system should not be used at all."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "Does adding a person to review an AI's outputs reliably improve results?",
+     "expected": "No. Across 106 experiments, human and AI combinations performed worse on average than the better of the two alone, and worst in decision tasks where the AI was more accurate than the person.",
+     "propositions": [
+      "AIMR-PP53",
+      "AIMR-PP54"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "Do explanations of AI outputs reduce over-reliance?",
+     "expected": "The evidence says no: explanations alone did not reduce over-reliance, and explanation was not a significant moderator in the meta-analysis.",
+     "propositions": [
+      "AIMR-PP58",
+      "AIMR-PP55"
+     ]
+    }
+   ],
+   "rationale": [
+    "AIMR-CC8",
+    "AIMR-CC9",
+    "AIMR-CC15"
+   ],
+   "status": "checked",
+   "concepts": [
+    "AIMR-K07",
+    "AIMR-K08",
+    "AIMR-K11"
+   ]
+  },
+  {
+   "id": "AIMR-P6",
+   "problem": "AIMR-PR6",
+   "name": "Verify generative AI output before it goes to customers, courts or the public",
+   "scenario": "Staff or a customer-facing system use generative AI to produce text that the organization will present as its own statement.",
+   "arrangement": {
+    "marker": "partly inferred",
+    "propositions": [
+     "AIMR-PP63",
+     "AIMR-PP65"
+    ],
+    "text": "The organization treats generative AI output as its own representation and takes reasonable care that it is accurate (read, as a legal duty). Professionals who file AI-assisted work check its accuracy, in their gatekeeping role (read, as a legal duty). A named person verifies the output before release (inferred: the sources state the duty, not the practice used to meet it)."
+   },
+   "requirement": "Every generative AI output released outside the organization has a verification record by a named person, or comes from a system whose outputs are limited to verified content.",
+   "forces": [
+    "Verification catches false content but removes much of the time generative AI saves.",
+    "Limiting a customer system to verified content makes it reliable but less able to answer new questions."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "Can an organization avoid liability by saying its chatbot gave the wrong answer?",
+     "expected": "No. The tribunal held that the airline is responsible for all the information on its website, chatbot included.",
+     "propositions": [
+      "AIMR-PP62"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "Is it improper for a lawyer to use a generative AI tool for a court filing?",
+     "expected": "No, but existing rules impose a gatekeeping role on attorneys to ensure the accuracy of their filings.",
+     "propositions": [
+      "AIMR-PP65"
+     ]
+    }
+   ],
+   "rationale": [
+    "AIMR-CC11",
+    "AIMR-CC12"
+   ],
+   "status": "checked",
+   "limited_by": [
+    "AIMR-CC8"
+   ],
+   "concepts": [
+    "AIMR-K09"
+   ]
+  },
+  {
+   "id": "AIMR-P7",
+   "problem": "AIMR-PR7",
+   "name": "Name a senior official accountable for each high-impact AI use, with authority to stop it",
+   "scenario": "An organization uses AI whose outputs are a principal basis for decisions with significant effects on people or on the organization.",
+   "arrangement": {
+    "marker": "read",
+    "propositions": [
+     "AIMR-PP05",
+     "AIMR-PP33",
+     "AIMR-PP29",
+     "AIMR-PP37"
+    ],
+    "text": "Executive leadership takes responsibility for decisions about AI risk (read). In US federal agencies, a chief AI officer decides on any waiver of the minimum practices for high-impact AI and cannot delegate that decision; a use that fails the practices must be discontinued (read). Deployers in the EU suspend a high-risk system that presents a risk (read). Most surveyed UK financial firms report an accountable person for their AI framework (read)."
+   },
+   "requirement": "Each high-impact AI use has a named senior accountable official; every waiver of a required practice is signed by that official; the official has authority to suspend the use.",
+   "forces": [
+    "Senior accountability keeps decisions with those who chose to deploy, but senior officials have little time to understand each system.",
+    "Authority to stop a use makes risk controls credible but makes operators reluctant to report problems that could stop a valued system."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "Who decides whether a US federal agency may use a high-impact AI system that does not meet the minimum practices?",
+     "expected": "The chief AI officer, by a written, system-specific waiver; the decision cannot be delegated down.",
+     "propositions": [
+      "AIMR-PP33"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "What does requiring human oversight by frontline staff do to accountability?",
+     "expected": "It can shift accountability from agency leaders and vendors to frontline operators.",
+     "propositions": [
+      "AIMR-PP51"
+     ]
+    }
+   ],
+   "rationale": [
+    "AIMR-CC14",
+    "AIMR-CC13"
+   ],
+   "status": "checked",
+   "concepts": [
+    "AIMR-K10"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "AIMR-K01",
+   "term": "Model",
+   "source": "AIMR-S05",
+   "locator": "s. A.4",
+   "wording": "source",
+   "definition": "An application of theoretical, empirical, judgmental assumptions or statistical techniques, including AI and machine learning methods, that turns input data into estimates or outputs.",
+   "near_misses": [
+    "AI system (NIST): the wider system around a model",
+    "Model under SR 26-2: excludes generative and agentic AI"
+   ]
+  },
+  {
+   "id": "AIMR-K02",
+   "term": "Model risk",
+   "source": "AIMR-S03",
+   "locator": "p. 3",
+   "wording": "source",
+   "definition": "The potential for adverse financial consequences associated with models.",
+   "near_misses": [
+    "SR 11-7: adverse consequences from decisions based on incorrect or misused model outputs, not only financial ones"
+   ]
+  },
+  {
+   "id": "AIMR-K03",
+   "term": "Model inventory",
+   "source": "AIMR-S05",
+   "locator": "ss. C.1, C.2",
+   "wording": "source",
+   "definition": "A comprehensive, accurate and current list of the models whose inherent risk is non-negligible, each with a model risk rating.",
+   "near_misses": [
+    "AI use case inventory (OMB): lists uses, not models",
+    "Software asset register"
+   ]
+  },
+  {
+   "id": "AIMR-K04",
+   "term": "Effective challenge",
+   "source": "AIMR-S04",
+   "locator": "Model Risk Management section",
+   "wording": "source",
+   "definition": "Critical analysis by objective, informed parties that can identify model limitations and produce appropriate changes.",
+   "near_misses": [
+    "Model review (OSFI)",
+    "Peer review (Treasury Board of Canada Secretariat): consultation with qualified experts",
+    "Developer testing"
+   ]
+  },
+  {
+   "id": "AIMR-K05",
+   "term": "Outcomes analysis",
+   "source": "AIMR-S03",
+   "locator": "p. 9",
+   "wording": "source",
+   "definition": "A comparison of model outputs with the corresponding real-world outcomes, to assess performance in use; part of ongoing monitoring.",
+   "near_misses": [
+    "Back-testing on historical data",
+    "Pre-deployment testing"
+   ]
+  },
+  {
+   "id": "AIMR-K06",
+   "term": "Dataset shift",
+   "source": "AIMR-S12",
+   "locator": "p. 283",
+   "wording": "source",
+   "definition": "Underperformance of a machine-learning system caused by a mismatch between the data it was built with and the data it meets in use.",
+   "near_misses": [
+    "Model drift (OSFI)",
+    "Calibration drift (Davis et al. 2017): one effect of shift"
+   ]
+  },
+  {
+   "id": "AIMR-K07",
+   "term": "Automation bias",
+   "source": "AIMR-S02",
+   "locator": "s. 2.7",
+   "wording": "source",
+   "definition": "Excessive deference to automated systems.",
+   "near_misses": [
+    "Over-reliance (Bucinca et al. 2021): accepting an AI suggestion when it is wrong",
+    "Trust"
+   ]
+  },
+  {
+   "id": "AIMR-K08",
+   "term": "Cognitive forcing",
+   "source": "AIMR-S16",
+   "locator": "Abstract",
+   "wording": "source",
+   "definition": "Interventions at the moment of decision that prompt the person to think analytically rather than accept an AI suggestion.",
+   "near_misses": [
+    "Explanation of the AI output",
+    "Training"
+   ]
+  },
+  {
+   "id": "AIMR-K09",
+   "term": "Confabulation",
+   "source": "AIMR-S02",
+   "locator": "s. 2.2",
+   "wording": "source",
+   "definition": "Generation and confident presentation of erroneous or false content in response to prompts; colloquially, hallucination.",
+   "near_misses": [
+    "Error in a predictive model",
+    "Disinformation: false content made on purpose"
+   ]
+  },
+  {
+   "id": "AIMR-K10",
+   "term": "High-impact AI",
+   "source": "AIMR-S07",
+   "locator": "Appendix s. 5, p. 19",
+   "wording": "source",
+   "definition": "AI whose output serves as a principal basis for decisions or actions with a legal, material, binding or significant effect on rights or safety.",
+   "near_misses": [
+    "High-risk AI system (EU AI Act): defined by listed uses",
+    "Material model (SR 26-2): defined by purpose and exposure"
+   ]
+  },
+  {
+   "id": "AIMR-K11",
+   "term": "Human oversight",
+   "source": "AIMR-S06",
+   "locator": "arts. 14(4), 26(2)",
+   "wording": "source",
+   "definition": "Oversight by natural persons with the competence, training and authority to understand a system's limits, stay aware of automation bias, interpret its output, decide not to use or to override it, and stop it.",
+   "near_misses": [
+    "Human in the loop: a person in the process, without the abilities listed",
+    "Institutional oversight (Green 2022): review of whether to adopt the system"
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "from": "AIMR-K06",
+   "type": "causes",
+   "to": "AIMR-K02"
+  },
+  {
+   "from": "AIMR-K09",
+   "type": "causes",
+   "to": "AIMR-K02",
+   "note": "For generative AI outside SR 26-2's scope, the risk is not model risk in the supervisory sense."
+  },
+  {
+   "from": "AIMR-K07",
+   "type": "constrains",
+   "to": "AIMR-K11"
+  },
+  {
+   "from": "AIMR-K08",
+   "type": "constrains",
+   "to": "AIMR-K07"
+  },
+  {
+   "from": "AIMR-K03",
+   "type": "sets condition for",
+   "to": "AIMR-K04"
+  },
+  {
+   "from": "AIMR-K05",
+   "type": "measured by",
+   "to": "AIMR-K06",
+   "note": "Shift is detected through outcomes analysis."
+  }
+ ],
+ "propositions": [
+  {
+   "id": "AIMR-PP01",
+   "statement": "GOVERN 1.6: \"Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.\"",
+   "marker": "read",
+   "source": "AIMR-S01",
+   "locator": "Table 1, GOVERN 1.6, p. 22",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP02",
+   "statement": "\"Risk can emerge both from third-party data, software or hardware itself and how it is used.\"",
+   "marker": "read",
+   "source": "AIMR-S01",
+   "locator": "s. 1.2.1, p. 5",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP03",
+   "statement": "Risks measured in controlled settings \"may differ from risks that emerge in operational, real-world settings.\"",
+   "marker": "read",
+   "source": "AIMR-S01",
+   "locator": "s. 1.2.1, p. 6",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP04",
+   "statement": "\"Processes for independent review can improve the effectiveness of testing\", and independent assessors are involved in regular assessments (MEASURE 1.3).",
+   "marker": "read",
+   "source": "AIMR-S01",
+   "locator": "s. 5.3, p. 28; MEASURE 1.3, p. 29",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP05",
+   "statement": "GOVERN 2.3: \"Executive leadership of the organization takes responsibility for decisions about risks\" associated with AI system development and deployment.",
+   "marker": "read",
+   "source": "AIMR-S01",
+   "locator": "Table 1, GOVERN 2.3, p. 23",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP06",
+   "statement": "MANAGE 4.1: \"Post-deployment AI system monitoring plans are implemented.\"",
+   "marker": "read",
+   "source": "AIMR-S01",
+   "locator": "MANAGE 4.1, p. 32",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP07",
+   "statement": "The framework \"is intended to be voluntary, rights-preserving, non-sector-specific, and use-case agnostic.\"",
+   "marker": "read",
+   "source": "AIMR-S01",
+   "locator": "Executive summary, p. 2",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP08",
+   "statement": "Suggested actions for GOVERN 1.6: enumerate generative AI systems for the AI system inventory; define in policy any inventory exemptions for generative AI embedded in application software; record underlying foundation models, their versions and access modes.",
+   "marker": "read",
+   "source": "AIMR-S02",
+   "locator": "GOVERN 1.6, actions GV-1.6-001 to GV-1.6-003",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP09",
+   "statement": "Third-party components that are \"improperly obtained or not properly vetted\" lead to \"diminished transparency or accountability for downstream users\", and it may be difficult to attribute a system's behaviour to any one source.",
+   "marker": "read",
+   "source": "AIMR-S02",
+   "locator": "s. 2.12",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP10",
+   "statement": "\"Humans may over-rely on GAI systems or may unjustifiably perceive GAI content to be of higher quality\"; this is \"an example of automation bias, or excessive deference to automated systems.\"",
+   "marker": "read",
+   "source": "AIMR-S02",
+   "locator": "s. 2.7",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP11",
+   "statement": "Confabulation: generative AI may \"generate and confidently present erroneous or false content in response to prompts\", colloquially called hallucinations or fabrications.",
+   "marker": "read",
+   "source": "AIMR-S02",
+   "locator": "s. 2.2",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP12",
+   "statement": "Suggested actions for GOVERN 6.1: contracts and service level agreements that specify content ownership and related terms, a use-case based supplier risk assessment, and due diligence updated for generative AI procurement.",
+   "marker": "read",
+   "source": "AIMR-S02",
+   "locator": "GOVERN 6.1, actions GV-6.1-004, GV-6.1-005, GV-6.1-009",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP13",
+   "statement": "\"Generative AI and agentic AI models are novel and rapidly evolving. As such, they are not within the scope of this guidance\", which applies to traditional statistical and quantitative models.",
+   "marker": "read",
+   "source": "AIMR-S03",
+   "locator": "p. 3, n. 3",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP14",
+   "statement": "For vendor models \"the principles of model risk management remain applicable\", although banking organizations \"may not receive from the vendor the underlying code, data, or methodology.\"",
+   "marker": "read",
+   "source": "AIMR-S03",
+   "locator": "pp. 11-12",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP15",
+   "statement": "Effective challenge is \"the critical analysis conducted by objective experts who evaluate model risk\", with \"sufficient independence to maintain objectivity.\"",
+   "marker": "read",
+   "source": "AIMR-S03",
+   "locator": "p. 5",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP16",
+   "statement": "Ongoing monitoring evaluates \"the extent to which a model is performing as expected\"; outcomes analysis \"compares model outputs to corresponding real-world outcomes.\"",
+   "marker": "read",
+   "source": "AIMR-S03",
+   "locator": "p. 9",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP17",
+   "statement": "\"Model purpose, together with model exposure, determines model materiality\", and organizations \"may deem certain models immaterial.\"",
+   "marker": "read",
+   "source": "AIMR-S03",
+   "locator": "p. 4",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP18",
+   "statement": "\"An effective model inventory includes sufficient information to understand model risks.\"",
+   "marker": "read",
+   "source": "AIMR-S03",
+   "locator": "p. 11",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP19",
+   "statement": "Effective challenge is \"critical analysis by objective, informed parties that can identify model limitations and produce appropriate changes.\"",
+   "marker": "read",
+   "source": "AIMR-S04",
+   "locator": "Model Risk Management section",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP20",
+   "statement": "Validation applies \"equally to models developed in-house and to those purchased from or developed by vendors or consultants.\"",
+   "marker": "read",
+   "source": "AIMR-S04",
+   "locator": "Model Validation section",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP21",
+   "statement": "A model is \"an application of theoretical, empirical, judgmental assumptions or statistical techniques, including AI/ML methods\".",
+   "marker": "read",
+   "source": "AIMR-S05",
+   "locator": "s. A.4",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP22",
+   "statement": "Institutions keep \"a comprehensive inventory of models whose inherent risk is determined to be non-negligible\", \"accurate, evergreen, and subject to robust controls\", and each model is assigned a model risk rating.",
+   "marker": "read",
+   "source": "AIMR-S05",
+   "locator": "ss. C.1, C.2",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP23",
+   "statement": "\"The model review process should be independent from model development\"; institutions can use internal reviewers or objective third parties.",
+   "marker": "read",
+   "source": "AIMR-S05",
+   "locator": "s. D.2",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP24",
+   "statement": "The framework covers models or data from third-party vendors, and \"externally developed models should be assessed for model risk ratings on a standalone basis.\"",
+   "marker": "read",
+   "source": "AIMR-S05",
+   "locator": "ss. B.2, C.2",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP25",
+   "statement": "Monitoring should address \"the elevated potential for model drift\"; decommissioning includes retaining the retired model as a benchmark or fallback.",
+   "marker": "read",
+   "source": "AIMR-S05",
+   "locator": "s. D.2",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP26",
+   "statement": "Senior management defines and applies the roles, accountabilities and expectations for model risk management; \"institutions are accountable for their use of models.\"",
+   "marker": "read",
+   "source": "AIMR-S05",
+   "locator": "ss. B, B.1",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP27",
+   "statement": "High-risk AI systems are provided so that people overseeing them can \"remain aware of the possible tendency of automatically relying or over-relying on the output\" (automation bias) and can decide not to use, override or reverse the output.",
+   "marker": "read",
+   "source": "AIMR-S06",
+   "locator": "art. 14(4)(b), (d)",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP28",
+   "statement": "\"Deployers shall assign human oversight to natural persons who have the necessary competence, training and authority.\"",
+   "marker": "read",
+   "source": "AIMR-S06",
+   "locator": "art. 26(2)",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP29",
+   "statement": "Deployers monitor the operation of a high-risk system and, if they have reason to consider it presents a risk, inform the provider and the market surveillance authority and \"shall suspend the use of that system.\"",
+   "marker": "read",
+   "source": "AIMR-S06",
+   "locator": "art. 26(5)",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP30",
+   "statement": "Each agency \"must inventory its AI use cases at least annually\", submit it to OMB and post a public version.",
+   "marker": "read",
+   "source": "AIMR-S07",
+   "locator": "Appendix s. 3(b)(v), p. 12",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP31",
+   "statement": "Agencies must develop pre-deployment testing; where they lack access to source code, models or data, they use alternative methods, such as querying the vendor's service.",
+   "marker": "read",
+   "source": "AIMR-S07",
+   "locator": "Appendix s. 4(b)(i), p. 15",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP32",
+   "statement": "Agencies must ensure \"sufficient and periodic training, assessment, and oversight for operators of AI\" and \"human oversight, intervention, and accountability suitable for high-impact use cases.\"",
+   "marker": "read",
+   "source": "AIMR-S07",
+   "locator": "Appendix s. 4(b)(iv)-(v), p. 17",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP33",
+   "statement": "A high-impact use that does not meet the minimum practices must be safely discontinued; only the chief AI officer may waive a practice, by a written system-specific determination, and \"the CAIO's responsibility under this paragraph shall not be delegated.\"",
+   "marker": "read",
+   "source": "AIMR-S07",
+   "locator": "Appendix s. 4(a)(i)-(iii), p. 15",
+   "locator_checked": true,
+   "evidence_type": "regulatory-structural"
+  },
+  {
+   "id": "AIMR-PP34",
+   "statement": "GAO found \"instances of incomplete and inaccurate data\" in agencies' AI use case inventories: 15 of 20 agencies had gaps, 9 included research uses that should have been excluded, and 2 included uses later found not to be AI.",
+   "marker": "read",
+   "source": "AIMR-S08",
+   "locator": "Highlights; pp. 22-23",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP35",
+   "statement": "\"Without an accurate inventory, the government's implementation, oversight, and management of AI can be based on faulty data.\"",
+   "marker": "read",
+   "source": "AIMR-S08",
+   "locator": "p. 24",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP36",
+   "statement": "\"A third of all AI use cases are third-party implementations\", and \"46% of respondent firms reported having only 'partial understanding' of the AI technologies they use\", largely because of third-party models.",
+   "marker": "read",
+   "source": "AIMR-S09",
+   "locator": "Key findings",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP37",
+   "statement": "84% of firms reported having an accountable person for their AI framework, and 72% said executive leadership were accountable for AI use cases.",
+   "marker": "read",
+   "source": "AIMR-S09",
+   "locator": "Governance and accountability",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP38",
+   "statement": "55% of AI use cases have some degree of automated decision-making; 2% are fully autonomous.",
+   "marker": "read",
+   "source": "AIMR-S09",
+   "locator": "Key findings",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP39",
+   "statement": "Where a system is proprietary, the department \"retains the right to access, test and monitor the automated decision system\".",
+   "marker": "read",
+   "source": "AIMR-S10",
+   "locator": "s. 6.2.6.1",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP40",
+   "statement": "Systems at impact levels II and III need consultation with at least 1 qualified expert as peer review, and level IV with at least 2; level I needs none.",
+   "marker": "read",
+   "source": "AIMR-S10",
+   "locator": "s. 6.3.7; Appendix C",
+   "locator_checked": false,
+   "notes": "The Appendix C table could not be parsed reliably."
+  },
+  {
+   "id": "AIMR-PP41",
+   "statement": "Departments monitor \"the outcomes of the automated decision system to safeguard against unintentional or unfair outcomes\".",
+   "marker": "read",
+   "source": "AIMR-S10",
+   "locator": "s. 6.3.2",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP42",
+   "statement": "In 38,455 hospitalizations at Michigan Medicine (2018-2019), the Epic Sepsis Model had an AUC of 0.63, \"substantially worse\" than the 0.76 to 0.83 reported in its developer's documentation.",
+   "marker": "read",
+   "source": "AIMR-S11",
+   "locator": "Results; Discussion",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP43",
+   "statement": "At the alert threshold, the model missed 67% of patients with sepsis and alerted on 18% of hospitalizations, creating \"a large burden of alert fatigue.\"",
+   "marker": "read",
+   "source": "AIMR-S11",
+   "locator": "Results",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP44",
+   "statement": "The model is proprietary, so little performance information is public; no independent validation had been published before this study, and the model is used at hundreds of US hospitals.",
+   "marker": "read",
+   "source": "AIMR-S11",
+   "locator": "Introduction; Discussion",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP45",
+   "statement": "Dataset shift occurs when a machine-learning system underperforms because of a mismatch between the data it was built with and the data it meets in use.",
+   "marker": "read",
+   "source": "AIMR-S12",
+   "locator": "p. 283",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP46",
+   "statement": "The University of Michigan Hospital's sepsis model \"had to be deactivated because of spurious alerting\" in April 2020, after pandemic-related changes in its patients.",
+   "marker": "read",
+   "source": "AIMR-S12",
+   "locator": "Letter text",
+   "locator_checked": false,
+   "notes": "The page of the passage was not shown in the text as opened."
+  },
+  {
+   "id": "AIMR-PP47",
+   "statement": "\"AI governance teams must be sure that it is easy for clinicians to report concerns\" and must \"establish AI monitoring and updating protocols that integrate technical solutions and clinical voices.\"",
+   "marker": "read",
+   "source": "AIMR-S12",
+   "locator": "Letter text",
+   "locator_checked": false,
+   "notes": "The page of the passage was not shown in the text as opened."
+  },
+  {
+   "id": "AIMR-PP48",
+   "statement": "Over 9 years of Veterans Affairs admissions, \"discrimination was maintained for all models\", but \"calibration declined as all models increasingly overpredicted risk.\"",
+   "marker": "read",
+   "source": "AIMR-S13",
+   "locator": "Abstract; Results",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP49",
+   "statement": "Drift differed by method: overprediction grew for regression models while random forest and neural network models stayed better calibrated; \"model updating protocols should be tailored\" to these differences.",
+   "marker": "read",
+   "source": "AIMR-S13",
+   "locator": "Abstract; Results; Conclusions",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP50",
+   "statement": "\"The vast majority of research suggests that people are unable to provide reliable oversight of algorithms\"; people are \"bad at judging the quality of algorithmic outputs.\"",
+   "marker": "read",
+   "source": "AIMR-S14",
+   "locator": "ss. 4.1, 4.1.2",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP51",
+   "statement": "Human oversight policies give \"a false sense of security that even flawed algorithms are safe to use\" and shift accountability from agency leaders and vendors to frontline operators.",
+   "marker": "read",
+   "source": "AIMR-S14",
+   "locator": "ss. 4.2.1, 4.2.2",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP52",
+   "statement": "Agencies should justify in writing that using an algorithm is appropriate and back any proposed human oversight with empirical evidence; \"the default assumption should be that human oversight is likely to be ineffective, unless proven otherwise.\"",
+   "marker": "read",
+   "source": "AIMR-S14",
+   "locator": "ss. 5.2, 5.3",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP53",
+   "statement": "Across 106 experiments and 370 effect sizes, \"human-AI combinations performed significantly worse than the best of humans or AI alone\" (g = -0.23), and worse still in decision tasks (g = -0.27).",
+   "marker": "read",
+   "source": "AIMR-S15",
+   "locator": "Results",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP54",
+   "statement": "When the AI alone outperformed the human, the combination lost performance relative to the AI alone (g = -0.54); when the human alone outperformed the AI, the combination gained (g = 0.46).",
+   "marker": "read",
+   "source": "AIMR-S15",
+   "locator": "Results",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP55",
+   "statement": "Explanations and confidence displays were not significant moderators of human-AI synergy.",
+   "marker": "read",
+   "source": "AIMR-S15",
+   "locator": "Results",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP56",
+   "statement": "In an experiment with 199 participants, \"cognitive forcing significantly reduced overreliance compared to the simple explainable AI approaches.\"",
+   "marker": "read",
+   "source": "AIMR-S16",
+   "locator": "Abstract; s. 6",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP57",
+   "statement": "\"People assigned the least favorable subjective ratings to the designs that reduced the overreliance the most\", and the interventions benefited people higher in need for cognition more.",
+   "marker": "read",
+   "source": "AIMR-S16",
+   "locator": "Abstract; ss. 5, 6",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP58",
+   "statement": "\"Adding explanations to the AI decisions does not appear to reduce the overreliance.\"",
+   "marker": "read",
+   "source": "AIMR-S16",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP59",
+   "statement": "In a preregistered experiment with 758 consultants, those using GPT-4 on a task outside the AI's capability frontier were \"19 percentage points less likely to produce correct solutions compared to those without AI\"; inside the frontier they completed 12.2% more tasks at more than 40% higher quality.",
+   "marker": "read",
+   "source": "AIMR-S17",
+   "locator": "pp. 2, 11-14",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP60",
+   "statement": "It can be hard for professionals to grasp where the boundary of the AI's capability frontier lies.",
+   "marker": "read",
+   "source": "AIMR-S17",
+   "locator": "p. 4",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP61",
+   "statement": "Air Canada's chatbot told the customer he could apply for a bereavement fare \"within 90 days of the date your ticket was issued\"; the tribunal found Air Canada \"did not take reasonable care to ensure its chatbot was accurate.\"",
+   "marker": "read",
+   "source": "AIMR-S18",
+   "locator": "paras. 15, 28",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP62",
+   "statement": "Air Canada argued it could not be held liable for information provided by its agents, servants or representatives, including the chatbot; the tribunal held that \"it is responsible for all the information on its website.\"",
+   "marker": "read",
+   "source": "AIMR-S18",
+   "locator": "para. 27",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP63",
+   "statement": "The standard of care \"requires a company to take reasonable care to ensure their representations are accurate\"; Air Canada was ordered to pay $812.02.",
+   "marker": "read",
+   "source": "AIMR-S18",
+   "locator": "paras. 26, 40, 44",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP64",
+   "statement": "The lawyers \"submitted non-existent judicial opinions with fake quotes and citations\" generated by ChatGPT.",
+   "marker": "read",
+   "source": "AIMR-S19",
+   "locator": "pp. 1, 6, 15-16",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP65",
+   "statement": "\"There is nothing inherently improper about using a reliable artificial intelligence tool for assistance\", but \"existing rules impose a gatekeeping role on attorneys to ensure the accuracy of their filings\"; the court imposed a $5,000 penalty.",
+   "marker": "read",
+   "source": "AIMR-S19",
+   "locator": "pp. 1, 34",
+   "locator_checked": true
+  },
+  {
+   "id": "AIMR-PP66",
+   "statement": "The AI uses most likely to be missing from an inventory are those that arrive through third parties or as general-purpose generative AI tools, because no development project creates a record of them.",
+   "marker": "inferred",
+   "derived_from": [
+    "AIMR-PP34",
+    "AIMR-PP36",
+    "AIMR-PP08"
+   ]
+  },
+  {
+   "id": "AIMR-PP67",
+   "statement": "A deployer that relies on a vendor's reported performance without its own test can put into use a model that performs much worse in its own setting.",
+   "marker": "inferred",
+   "derived_from": [
+    "AIMR-PP42",
+    "AIMR-PP44",
+    "AIMR-PP14"
+   ]
+  },
+  {
+   "id": "AIMR-PP68",
+   "statement": "Monitoring that tracks only discrimination would miss calibration drift; monitoring needs calibration, discrimination and output volume.",
+   "marker": "inferred",
+   "derived_from": [
+    "AIMR-PP48",
+    "AIMR-PP46",
+    "AIMR-PP43"
+   ]
+  },
+  {
+   "id": "AIMR-PP69",
+   "statement": "Adding a human reviewer to an AI that is more accurate than the reviewer can lower accuracy, so human review is not a safeguard by default.",
+   "marker": "inferred",
+   "derived_from": [
+    "AIMR-PP50",
+    "AIMR-PP53",
+    "AIMR-PP54"
+   ]
+  },
+  {
+   "id": "AIMR-PP70",
+   "statement": "An organization cannot shift liability for false AI output onto the tool that produced it.",
+   "marker": "inferred",
+   "derived_from": [
+    "AIMR-PP61",
+    "AIMR-PP62",
+    "AIMR-PP63",
+    "AIMR-PP65"
+   ]
+  },
+  {
+   "id": "AIMR-PP71",
+   "statement": "In US banking supervision, generative and agentic AI fall outside the model risk guidance from April 2026, while OSFI's guideline includes AI and machine learning methods; arrangements for generative AI in US banks rest on general frameworks such as NIST's rather than on supervisory expectations.",
+   "marker": "inferred",
+   "derived_from": [
+    "AIMR-PP13",
+    "AIMR-PP21",
+    "AIMR-PP07"
+   ]
+  },
+  {
+   "id": "AIMR-PP72",
+   "statement": "\"Third-party implementations accounted for 39% of reported AI systems in 2026, compared to 33% in 2024 and 17% in 2022.\"",
+   "marker": "read",
+   "source": "AIMR-S20",
+   "locator": "s. 4.1"
+  },
+  {
+   "id": "AIMR-PP73",
+   "statement": "\"Relatively few respondents (24%) reported having deep knowledge of third-party AI systems\"; for third-party systems, respondents most often relied on assurance by the vendor and contractual arrangements (81%).",
+   "marker": "read",
+   "source": "AIMR-S20",
+   "locator": "s. 7.3"
+  },
+  {
+   "id": "AIMR-PP74",
+   "statement": "\"The most common governance challenges concerned oversight of third-party AI systems.\"",
+   "marker": "read",
+   "source": "AIMR-S20",
+   "locator": "s. 7.5"
+  },
+  {
+   "id": "AIMR-PP75",
+   "statement": "\"The experience of misses reduced complacency towards the alarm function of the decision aid\" in a simulated process control task.",
+   "marker": "read",
+   "source": "AIMR-S21",
+   "locator": "Abstract"
+  },
+  {
+   "id": "AIMR-PP76",
+   "statement": "Experiencing misses in training \"did neither affect complacency towards the aid's diagnostic function nor commission errors.\"",
+   "marker": "read",
+   "source": "AIMR-S21",
+   "locator": "Abstract"
+  },
+  {
+   "id": "AIMR-PP77",
+   "statement": "Physicians who had completed a 20-hour AI literacy programme, including strategies for critically evaluating AI output, reached 73.3% diagnostic reasoning accuracy with partly erroneous LLM recommendations against 84.9% with error-free ones; \"erroneous LLM recommendations significantly degrade physicians' diagnostic performance by inducing automation bias.\"",
+   "marker": "read",
+   "source": "AIMR-S22",
+   "locator": "Abstract, Results and Conclusions"
+  }
+ ],
+ "causal_claims": [
+  {
+   "id": "AIMR-CC1",
+   "cause": "An AI use is missing from, or wrongly recorded in, the inventory",
+   "effect": "Oversight and management of AI rest on faulty data, and the use escapes rating, review and monitoring",
+   "mechanism": "Risk ratings, reviews and monitoring are assigned from the inventory, so what it omits is not assigned",
+   "conditions": "Organizations that assign model risk management from an inventory, as banking guidance and OMB require",
+   "evidence_types": [
+    "theoretical"
+   ],
+   "stated_by": [
+    "AIMR-PP35"
+   ],
+   "propositions": [
+    "AIMR-PP34",
+    "AIMR-PP22",
+    "AIMR-PP18",
+    "AIMR-PP01"
+   ]
+  },
+  {
+   "id": "AIMR-CC2",
+   "cause": "AI arrives inside purchased software or as general-purpose generative AI tools",
+   "effect": "The inventory misses it",
+   "mechanism": "No development project creates a record, and procurement may not identify the AI component",
+   "conditions": "Organizations that build their inventory from development projects",
+   "evidence_types": [
+    "theoretical"
+   ],
+   "stated_by": [],
+   "propositions": [
+    "AIMR-PP66",
+    "AIMR-PP36",
+    "AIMR-PP08",
+    "AIMR-PP72",
+    "AIMR-PP73"
+   ],
+   "notes": "Hypothesis: no opened source states that third-party or embedded AI is what inventories miss. GAO documents incomplete inventories but not which kinds of use are missing. Loop cycle 1 (2026-12-21): the 2026 survey (AIMR-S20) reports a larger third-party share and little deep knowledge of third-party systems, but it does not state that inventories miss them, so the claim stays a hypothesis."
+  },
+  {
+   "id": "AIMR-CC3",
+   "cause": "A proprietary model is used in a setting other than the one its developer tested it in",
+   "effect": "Its performance in that setting is worse than the developer reported",
+   "mechanism": "The developer tested on other populations and data, and a proprietary model leaves little room for outside validation, so a gap goes unseen until someone tests locally",
+   "conditions": "Proprietary models used across many sites with differing populations",
+   "evidence_types": [
+    "observational"
+   ],
+   "stated_by": [
+    "AIMR-PP42",
+    "AIMR-PP44"
+   ],
+   "propositions": [
+    "AIMR-PP67",
+    "AIMR-PP14",
+    "AIMR-PP09"
+   ],
+   "notes": "Narrowed on 2026-12-20 after review: the sources show a gap between reported and local performance, not that the deployer skipped a local test. That a deployer which skips local testing will miss the gap is in AIMR-PP67, inferred."
+  },
+  {
+   "id": "AIMR-CC4",
+   "cause": "The deployer has no access to a vendor model's code, data or method",
+   "effect": "It cannot apply standard validation and must use alternative methods",
+   "mechanism": "Standard validation examines the model's design and data; without them only outputs can be tested",
+   "conditions": "Third-party and foundation models supplied as services",
+   "evidence_types": [
+    "theoretical"
+   ],
+   "stated_by": [
+    "AIMR-PP14",
+    "AIMR-PP31"
+   ],
+   "propositions": [
+    "AIMR-PP02",
+    "AIMR-PP09",
+    "AIMR-PP36",
+    "AIMR-PP73"
+   ]
+  },
+  {
+   "id": "AIMR-CC5",
+   "cause": "The data a model meets in use differ from the data it was built on",
+   "effect": "Its performance declines, often in calibration before discrimination",
+   "mechanism": "Dataset shift: the relationship the model learned no longer matches the population it scores",
+   "conditions": "Models in use for months or years, or through a sudden change in the population, such as a pandemic",
+   "evidence_types": [
+    "observational"
+   ],
+   "stated_by": [
+    "AIMR-PP45",
+    "AIMR-PP48",
+    "AIMR-PP46"
+   ],
+   "propositions": [
+    "AIMR-PP49",
+    "AIMR-PP03",
+    "AIMR-PP25"
+   ]
+  },
+  {
+   "id": "AIMR-CC6",
+   "cause": "Output volume and outcomes are monitored, with a way for users to report concerns",
+   "effect": "A degrading model is detected and paused before more harm is done",
+   "mechanism": "A spike in alerts or a gap between outputs and outcomes signals shift, and someone with authority acts on it",
+   "conditions": "A model whose outputs and outcomes can be observed within weeks",
+   "evidence_types": [
+    "observational"
+   ],
+   "stated_by": [
+    "AIMR-PP46"
+   ],
+   "propositions": [
+    "AIMR-PP47",
+    "AIMR-PP16",
+    "AIMR-PP29"
+   ]
+  },
+  {
+   "id": "AIMR-CC7",
+   "cause": "A party independent of the model's development reviews it",
+   "effect": "Limits the developer's testing missed are found and changes follow",
+   "mechanism": "Objective, informed critics have no stake in the model's use and test it on other data",
+   "conditions": "Material models, reviewers with the needed expertise",
+   "evidence_types": [
+    "observational",
+    "theoretical"
+   ],
+   "stated_by": [
+    "AIMR-PP19",
+    "AIMR-PP42"
+   ],
+   "propositions": [
+    "AIMR-PP15",
+    "AIMR-PP23",
+    "AIMR-PP04"
+   ],
+   "notes": "AIMR-PP19 is guidance (theoretical); AIMR-PP42 is 1 external validation (observational). The validator counts both origins towards a moderate grade."
+  },
+  {
+   "id": "AIMR-CC8",
+   "cause": "People review AI outputs as a safeguard",
+   "effect": "They over-rely on the outputs and miss errors; the combination often performs worse than the AI alone when the AI is the more accurate",
+   "mechanism": "Automation bias: deference to the automated output replaces independent judgement",
+   "conditions": "Decision tasks, especially where the AI is more accurate than the reviewer or the task is outside its capability frontier",
+   "evidence_types": [
+    "experimental"
+   ],
+   "stated_by": [
+    "AIMR-PP53",
+    "AIMR-PP54"
+   ],
+   "propositions": [
+    "AIMR-PP50",
+    "AIMR-PP59",
+    "AIMR-PP10",
+    "AIMR-PP27"
+   ]
+  },
+  {
+   "id": "AIMR-CC9",
+   "cause": "The review is designed so the person engages analytically before accepting the AI's output (cognitive forcing)",
+   "effect": "Over-reliance falls compared with showing the output with an explanation",
+   "mechanism": "The design interrupts the heuristic of accepting the suggestion",
+   "conditions": "Tested in an online experiment; not tested in organizational settings",
+   "evidence_types": [
+    "experimental"
+   ],
+   "stated_by": [
+    "AIMR-PP56"
+   ],
+   "propositions": [
+    "AIMR-PP58",
+    "AIMR-PP55"
+   ],
+   "limited_by": [
+    "AIMR-PP57"
+   ]
+  },
+  {
+   "id": "AIMR-CC10",
+   "cause": "Operators of AI are trained and periodically assessed",
+   "effect": "Their oversight catches more AI errors",
+   "mechanism": "Training teaches the system's limits and the signs of error",
+   "conditions": "High-impact uses where operators review outputs",
+   "evidence_types": [
+    "theoretical"
+   ],
+   "stated_by": [],
+   "propositions": [
+    "AIMR-PP32",
+    "AIMR-PP28"
+   ],
+   "notes": "Hypothesis: OMB and the AI Act require training but no opened source states that it improves oversight. Loop cycle 1 (2026-12-21): no opened source states it as written. AIMR-CC15 records the narrower claim that 1 experiment states, and AIMR-PP77 shows that AI literacy training did not prevent automation bias. Removed from AIMR-P5 by the owner on 2026-12-21; AIMR-CC15 takes its place."
+  },
+  {
+   "id": "AIMR-CC11",
+   "cause": "Generative AI produces text for others",
+   "effect": "The text includes false content presented confidently",
+   "mechanism": "Confabulation: the model generates plausible text without checking it against facts",
+   "conditions": "Generative AI without retrieval from verified sources or output checking",
+   "evidence_types": [
+    "legal-ruling",
+    "theoretical"
+   ],
+   "stated_by": [
+    "AIMR-PP11",
+    "AIMR-PP64",
+    "AIMR-PP61"
+   ],
+   "propositions": []
+  },
+  {
+   "id": "AIMR-CC12",
+   "cause": "An organization releases generative AI output without checking it",
+   "effect": "The organization is held liable or sanctioned for the false content",
+   "mechanism": "The law treats the output as the organization's own representation or filing",
+   "conditions": "Negligent misrepresentation in British Columbia; court filing rules in US federal courts",
+   "evidence_types": [
+    "legal-ruling"
+   ],
+   "stated_by": [
+    "AIMR-PP62",
+    "AIMR-PP63",
+    "AIMR-PP65"
+   ],
+   "propositions": [
+    "AIMR-PP70"
+   ]
+  },
+  {
+   "id": "AIMR-CC13",
+   "cause": "Oversight of an AI system is placed on frontline operators",
+   "effect": "Accountability shifts away from those who chose to deploy the system and from its vendor, while harms persist",
+   "mechanism": "Operators become the visible decision-makers and the deployment decision escapes scrutiny",
+   "conditions": "Government algorithms with human-in-the-loop requirements",
+   "evidence_types": [
+    "theoretical"
+   ],
+   "stated_by": [
+    "AIMR-PP51"
+   ],
+   "propositions": [
+    "AIMR-PP62"
+   ]
+  },
+  {
+   "id": "AIMR-CC14",
+   "cause": "A rule requires that any waiver of a required practice be signed by a named senior official, who cannot delegate it, and that a failing use be discontinued",
+   "effect": "The decision to continue a high-impact use that fails the practices rests with that official",
+   "mechanism": "The rule assigns the decision; no one else has authority to make it",
+   "conditions": "US federal agencies under M-25-21",
+   "evidence_types": [
+    "regulatory-structural"
+   ],
+   "stated_by": [
+    "AIMR-PP33"
+   ],
+   "propositions": [
+    "AIMR-PP05",
+    "AIMR-PP26",
+    "AIMR-PP29"
+   ]
+  },
+  {
+   "id": "AIMR-CC15",
+   "cause": "Operators experience automation failures during training, rather than only being told that failures can occur",
+   "effect": "They are less complacent towards the function that failed: they check its output more",
+   "mechanism": "Experiencing a failure lowers trust in the failing function, so operators verify it instead of accepting it",
+   "conditions": "Shown in 1 laboratory experiment with students on a simulated process control task, for the alarm function only. Not shown for diagnostic advice or for commission errors, and not shown for AI literacy training of physicians.",
+   "evidence_types": [
+    "experimental"
+   ],
+   "stated_by": [
+    "AIMR-PP75"
+   ],
+   "propositions": [],
+   "limited_by": [
+    "AIMR-PP76",
+    "AIMR-PP77"
+   ],
+   "notes": "Added in loop cycle 1 while working on the hypothesis AIMR-CC10. Placed in the rationale of AIMR-P5 in place of AIMR-CC10 by the owner on 2026-12-21."
+  }
+ ],
+ "pattern_relationships": [
+  {
+   "id": "AIMR-REL1",
+   "from": "AIMR-P2",
+   "type": "requires",
+   "to": "AIMR-P1",
+   "marker": "inferred",
+   "derivation": "Under AIMR-CC1 a use missing from the inventory escapes review, so a vendor model that is not inventoried is never tested locally. The gap between reported and local performance that AIMR-CC3 describes then goes unseen.",
+   "claims": [
+    "AIMR-CC1",
+    "AIMR-CC3"
+   ],
+   "cases": [
+    "AIMR-C4"
+   ]
+  },
+  {
+   "id": "AIMR-REL2",
+   "from": "AIMR-P3",
+   "type": "composes with",
+   "to": "AIMR-P4",
+   "marker": "inferred",
+   "derivation": "Review before use (AIMR-CC7) finds limits on the data available then; it cannot see the later shift that AIMR-CC5 describes. Monitoring (AIMR-CC6) covers what the review cannot, and the review gives monitoring its baseline.",
+   "claims": [
+    "AIMR-CC5",
+    "AIMR-CC6",
+    "AIMR-CC7"
+   ],
+   "cases": [
+    "AIMR-C1",
+    "AIMR-C4"
+   ]
+  },
+  {
+   "id": "AIMR-REL3",
+   "from": "AIMR-P6",
+   "type": "requires",
+   "to": "AIMR-P5",
+   "marker": "inferred",
+   "derivation": "Verifying generative AI output is a human review. Under AIMR-CC8 reviewers over-rely on AI outputs, so verification works only if it is designed and tested as AIMR-P5 requires; otherwise the false content of AIMR-CC11 passes the check.",
+   "claims": [
+    "AIMR-CC8",
+    "AIMR-CC11"
+   ],
+   "cases": [
+    "AIMR-C5"
+   ]
+  },
+  {
+   "id": "AIMR-REL4",
+   "from": "AIMR-P3",
+   "type": "requires",
+   "to": "AIMR-P7",
+   "marker": "inferred",
+   "derivation": "A monitoring threshold leads to a pause (AIMR-CC6) only if someone has authority to stop the use; AIMR-CC14 places that authority with a named official.",
+   "claims": [
+    "AIMR-CC6",
+    "AIMR-CC14"
+   ],
+   "cases": [
+    "AIMR-C4"
+   ]
+  },
+  {
+   "id": "AIMR-REL5",
+   "from": "AIMR-P5",
+   "type": "conflicts with",
+   "to": "AIMR-P7",
+   "marker": "inferred",
+   "actor": "frontline operator",
+   "derivation": "Relying on human oversight places the visible decision with frontline operators (AIMR-CC13), which works against keeping accountability with the senior official (AIMR-CC14). AIMR-P5 softens the conflict by making the deploying organization show that oversight works.",
+   "claims": [
+    "AIMR-CC13",
+    "AIMR-CC14"
+   ],
+   "cases": [
+    "AIMR-C5"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "AIMR-C1",
+   "kind": "actual",
+   "scenario": "Epic Sepsis Model at Michigan Medicine, 2018 to 2020: a proprietary vendor model in use at hundreds of US hospitals, validated externally by the hospital's own researchers and later deactivated after spurious alerting during the COVID-19 pandemic.",
+   "propositions": [
+    "AIMR-PP42",
+    "AIMR-PP43",
+    "AIMR-PP44",
+    "AIMR-PP46"
+   ],
+   "patterns": [
+    {
+     "pattern": "AIMR-P2",
+     "arrangement": "unknown",
+     "score": "not scored"
+    },
+    {
+     "pattern": "AIMR-P3",
+     "arrangement": "unknown",
+     "score": "not scored"
+    },
+    {
+     "pattern": "AIMR-P4",
+     "arrangement": "unknown",
+     "score": "not scored"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "AIMR-CC3",
+     "result": "supports"
+    },
+    {
+     "claim": "AIMR-CC5",
+     "result": "supports"
+    },
+    {
+     "claim": "AIMR-CC6",
+     "result": "supports"
+    },
+    {
+     "claim": "AIMR-CC7",
+     "result": "supports"
+    }
+   ],
+   "expected": "Under AIMR-CC3, local performance falls short of the developer's figures; under AIMR-CC5, a change in patients degrades the model; under AIMR-CC6, the change is noticed and the model paused.",
+   "observed": "Local AUC 0.63 against 0.76 to 0.83 reported; 67% of sepsis cases missed; alerts on 18% of hospitalizations. Deactivated in April 2020 because of spurious alerting.",
+   "notes": "The sources do not say whether the hospital tested the model before relying on it, had a monitoring plan, or had an independent review before go-live, so no pattern is scored. The external validation is independent of the developer but came after deployment."
+  },
+  {
+   "id": "AIMR-C2",
+   "kind": "actual",
+   "scenario": "Moffatt v. Air Canada, 2024: the airline's website chatbot gave a customer wrong information about bereavement fares.",
+   "propositions": [
+    "AIMR-PP61",
+    "AIMR-PP62",
+    "AIMR-PP63"
+   ],
+   "patterns": [
+    {
+     "pattern": "AIMR-P6",
+     "arrangement": "absent",
+     "score": "supports"
+    },
+    {
+     "pattern": "AIMR-P7",
+     "arrangement": "unknown",
+     "score": "not scored"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "AIMR-CC11",
+     "result": "supports"
+    },
+    {
+     "claim": "AIMR-CC12",
+     "result": "supports"
+    }
+   ],
+   "expected": "Without verification, the chatbot gives false information (AIMR-CC11) and the airline is held liable (AIMR-CC12).",
+   "observed": "The tribunal found the airline did not take reasonable care that its chatbot was accurate, rejected its argument that it was not liable for the chatbot, and ordered it to pay $812.02.",
+   "notes": "The arrangement is recorded absent because the tribunal found no reasonable care for accuracy. The airline's argument is an instance of AIMR-PR7, but the decision does not say who was accountable for the chatbot internally."
+  },
+  {
+   "id": "AIMR-C3",
+   "kind": "actual",
+   "scenario": "Mata v. Avianca, 2023: lawyers filed a brief citing court opinions that ChatGPT had invented.",
+   "propositions": [
+    "AIMR-PP64",
+    "AIMR-PP65"
+   ],
+   "patterns": [
+    {
+     "pattern": "AIMR-P6",
+     "arrangement": "absent",
+     "score": "supports"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "AIMR-CC11",
+     "result": "supports"
+    },
+    {
+     "claim": "AIMR-CC12",
+     "result": "supports"
+    }
+   ],
+   "expected": "Unverified output includes invented citations (AIMR-CC11) and the court sanctions the filers (AIMR-CC12).",
+   "observed": "The court found the opinions did not exist and imposed a $5,000 penalty."
+  },
+  {
+   "id": "AIMR-C4",
+   "kind": "hypothetical",
+   "scenario": "A Canadian bank, subject to OSFI's Guideline E-23 from May 2027, buys a loan-origination platform with a machine learning credit model built in. The model is entered in the inventory, tested on 2 years of the bank's own applications under a contract term giving test rights, reviewed by the model validation team, and monitored monthly against defaults, with a threshold on calibration. A named executive can suspend the model.",
+   "patterns": [
+    {
+     "pattern": "AIMR-P1",
+     "arrangement": "stipulated",
+     "score": "not scored"
+    },
+    {
+     "pattern": "AIMR-P2",
+     "arrangement": "stipulated",
+     "score": "not scored"
+    },
+    {
+     "pattern": "AIMR-P3",
+     "arrangement": "stipulated",
+     "score": "not scored"
+    },
+    {
+     "pattern": "AIMR-P4",
+     "arrangement": "stipulated",
+     "score": "not scored"
+    },
+    {
+     "pattern": "AIMR-P7",
+     "arrangement": "stipulated",
+     "score": "not scored"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "AIMR-CC1",
+     "result": "passes"
+    },
+    {
+     "claim": "AIMR-CC3",
+     "result": "passes"
+    },
+    {
+     "claim": "AIMR-CC6",
+     "result": "passes"
+    },
+    {
+     "claim": "AIMR-CC14",
+     "result": "passes"
+    }
+   ],
+   "expected": "Because the model is inventoried, it is tested locally (AIMR-REL1). The local test sets the monitoring baseline (AIMR-REL2). When rising unemployment shifts the applicant pool and calibration crosses the threshold, the executive suspends the model (AIMR-REL4).",
+   "notes": "Hypothetical. Does not test whether the arrangements reduce credit losses."
+  },
+  {
+   "id": "AIMR-C5",
+   "kind": "hypothetical",
+   "scenario": "A federal agency uses generative AI to draft letters to benefit applicants. Caseworkers review each draft before it is sent. Before launch, the agency tests whether caseworkers catch planted errors, and redesigns the review so caseworkers check eligibility facts before reading the draft. A chief AI officer is accountable for the use.",
+   "patterns": [
+    {
+     "pattern": "AIMR-P5",
+     "arrangement": "stipulated",
+     "score": "not scored"
+    },
+    {
+     "pattern": "AIMR-P6",
+     "arrangement": "stipulated",
+     "score": "not scored"
+    },
+    {
+     "pattern": "AIMR-P7",
+     "arrangement": "stipulated",
+     "score": "not scored"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "AIMR-CC8",
+     "result": "passes"
+    },
+    {
+     "claim": "AIMR-CC11",
+     "result": "passes"
+    },
+    {
+     "claim": "AIMR-CC13",
+     "result": "passes"
+    }
+   ],
+   "expected": "The test shows caseworkers miss planted errors when they read the draft first (AIMR-CC8), so verification (AIMR-P6) is redesigned as AIMR-P5 requires (AIMR-REL3). Because the officer stays accountable, caseworkers do not carry the deployment decision alone (AIMR-REL5).",
+   "notes": "Hypothetical."
+  }
+ ],
+ "reasoning_tool": {
+  "rules": [
+   {
+    "id": "AIMR-T1",
+    "pattern": "AIMR-P1",
+    "rule": "Every AI use found in procurement records, software licences and generative AI tool access records has an inventory entry with an owner, a purpose and a risk rating; generative AI entries name the foundation model and version; the inventory was reviewed in the last 12 months. Otherwise flag.",
+    "inputs": [
+     "Inventory",
+     "Procurement and licence records",
+     "Generative AI tool access records"
+    ]
+   },
+   {
+    "id": "AIMR-T2",
+    "pattern": "AIMR-P2",
+    "rule": "Each third-party model in a material use has a contract term giving the right to access, test and monitor it, and a test record on the organization's data, or of an alternative method, dated before go-live. Otherwise flag.",
+    "inputs": [
+     "Inventory with materiality",
+     "Contracts",
+     "Test records with dates",
+     "Go-live dates"
+    ]
+   },
+   {
+    "id": "AIMR-T3",
+    "pattern": "AIMR-P3",
+    "rule": "Each model in use has a monitoring plan with calibration, discrimination and output volume measures against outcomes, a threshold for each and a named person who can pause it; each recorded threshold breach has a response. Otherwise flag.",
+    "inputs": [
+     "Monitoring plans",
+     "Monitoring results",
+     "Breach and response log"
+    ]
+   },
+   {
+    "id": "AIMR-T4",
+    "pattern": "AIMR-P4",
+    "rule": "Each model in use has a review record dated before go-live by a person outside its development team and outside its vendor, with findings and a response to each. Otherwise flag.",
+    "inputs": [
+     "Review records",
+     "Development team lists",
+     "Go-live dates"
+    ]
+   },
+   {
+    "id": "AIMR-T5",
+    "pattern": "AIMR-P5",
+    "rule": "Where human review is stated as a control, a test of reviewers' error detection in the same setting exists, reviewers have training records and override authority, and the review design is recorded. Otherwise flag.",
+    "inputs": [
+     "Control descriptions",
+     "Oversight test results",
+     "Training records",
+     "Delegations of authority"
+    ]
+   },
+   {
+    "id": "AIMR-T6",
+    "pattern": "AIMR-P6",
+    "rule": "Every generative AI output released outside the organization has a verification record by a named person, or comes from a system limited to verified content. Otherwise flag.",
+    "inputs": [
+     "Release log of external communications and filings",
+     "Verification records",
+     "System configuration"
+    ]
+   },
+   {
+    "id": "AIMR-T7",
+    "pattern": "AIMR-P7",
+    "rule": "Each high-impact AI use has a named senior accountable official with authority to suspend it, and every waiver of a required practice is signed by that official. Otherwise flag.",
+    "inputs": [
+     "Inventory with impact level",
+     "Accountability register",
+     "Waivers"
+    ]
+   }
+  ],
+  "excluded": [],
+  "limits": "A pass on rules AIMR-T1 to AIMR-T7 says the records show the arrangements in place. It does not say the arrangements reduce harm, which is what the causal claims assert. AIMR-T5 checks that oversight was tested, not that it works: that is a causal question for the test itself."
+ },
+ "review": {
+  "open_questions": [
+   "Every source was read through a fetch tool that returns quoted passages, not the full document. Quotes and locators should be checked against the originals before any pattern is reviewed.",
+   "Accepted ruling AIMR-R5: the arrangements for generative and agentic AI are still to be split from those for predictive models."
+  ],
+  "least_sure": [
+   "AIMR-PP40"
+  ],
+  "rulings": [
+   {
+    "id": "AIMR-R1",
+    "status": "accepted",
+    "proposed_on": "2026-12-21",
+    "text": "Answers open question 1. Only the propositions that state a claim count towards the number of independent sources. Supporting propositions do not.",
+    "rule": {
+     "kind": "count-stated-by-only"
+    },
+    "affects": [
+     "AIMR-CC3",
+     "AIMR-CC6",
+     "AIMR-CC7"
+    ],
+    "from_queue_item": "question 1",
+    "decided": {
+     "by": "Ivan Jureta",
+     "on": "2026-12-21"
+    }
+   },
+   {
+    "id": "AIMR-R2",
+    "status": "accepted",
+    "proposed_on": "2026-12-21",
+    "text": "Answers open question 1 the stricter way, and gap 2 of the first run. Each proposition brings the evidence type of its own reading or source. Guidance counts as theoretical, so it never makes a claim moderate or strong.",
+    "rule": {
+     "kind": "count-only-evidence-sources"
+    },
+    "affects": [
+     "AIMR-CC3",
+     "AIMR-CC6",
+     "AIMR-CC7"
+    ],
+    "from_queue_item": "question 1",
+    "decided": {
+     "by": "Ivan Jureta",
+     "on": "2026-12-21"
+    }
+   },
+   {
+    "id": "AIMR-R3",
+    "status": "accepted",
+    "proposed_on": "2026-12-21",
+    "text": "Answers open question 2. A claim resting on regulatory-structural evidence is graded no higher than moderate: the rule shows who decides, not that failing systems are stopped.",
+    "rule": {
+     "kind": "cap-evidence-type",
+     "type": "regulatory-structural",
+     "grade": "moderate"
+    },
+    "affects": [
+     "AIMR-CC14"
+    ],
+    "from_queue_item": "question 2",
+    "decided": {
+     "by": "Ivan Jureta",
+     "on": "2026-12-21"
+    }
+   },
+   {
+    "id": "AIMR-R4",
+    "status": "accepted",
+    "proposed_on": "2026-12-21",
+    "text": "Answers open question 3. Accept legal-ruling as an evidence type that counts as observational. No checker rule: accepting it keeps the domain as it is; rejecting it means re-grading AIMR-CC11 and AIMR-CC12 by hand.",
+    "affects": [
+     "AIMR-CC11",
+     "AIMR-CC12",
+     "AIMR-P6"
+    ],
+    "from_queue_item": "question 3",
+    "decided": {
+     "by": "Ivan Jureta",
+     "on": "2026-12-21"
+    }
+   },
+   {
+    "id": "AIMR-R5",
+    "status": "accepted",
+    "proposed_on": "2026-12-21",
+    "text": "Answers open question 4. Split the arrangements for generative and agentic AI from those for predictive models, since SR 26-2 excludes them and OSFI includes them. No checker rule: it is a change to the domain's scope.",
+    "affects": [
+     "AIMR-P2",
+     "AIMR-P3",
+     "AIMR-P4"
+    ],
+    "from_queue_item": "question 4",
+    "decided": {
+     "by": "Ivan Jureta",
+     "on": "2026-12-21",
+     "note": "Accepted. The split is not yet made; it is the first item for the next cycle."
+    }
+   },
+   {
+    "id": "AIMR-R6",
+    "status": "rejected",
+    "proposed_on": "2026-12-21",
+    "text": "Answers open question 6. No pattern can be marked reviewed while a proposition it rests on was read only in passages, from an abstract or a preview, or has an unconfirmed locator.",
+    "rule": {
+     "kind": "review-needs-full-text"
+    },
+    "affects": [
+     "AIMR-P1",
+     "AIMR-P2",
+     "AIMR-P3",
+     "AIMR-P4",
+     "AIMR-P5",
+     "AIMR-P6",
+     "AIMR-P7"
+    ],
+    "from_queue_item": "question 6",
+    "decided": {
+     "by": "Ivan Jureta",
+     "on": "2026-12-21"
+    }
+   },
+   {
+    "id": "AIMR-R7",
+    "status": "rejected",
+    "proposed_on": "2026-12-21",
+    "text": "Answers gap 12 of the first run. A pattern relationship counts as exercised only when an actual case applies both patterns; a hypothetical case written by the agent does not close the stage 4 gap.",
+    "rule": {
+     "kind": "relationships-need-actual-case"
+    },
+    "affects": [
+     "AIMR-REL1",
+     "AIMR-REL3",
+     "AIMR-REL4",
+     "AIMR-REL5"
+    ],
+    "decided": {
+     "by": "Ivan Jureta",
+     "on": "2026-12-21"
+    }
+   },
+   {
+    "id": "AIMR-R8",
+    "status": "rejected",
+    "proposed_on": "2026-12-21",
+    "text": "Propositions read from a superseded source do not count towards a grade. AIMR-S04 (SR 11-7) is superseded by AIMR-S03 (SR 26-2).",
+    "rule": {
+     "kind": "superseded-sources-do-not-count"
+    },
+    "affects": [
+     "AIMR-S04",
+     "AIMR-CC7"
+    ],
+    "decided": {
+     "by": "Ivan Jureta",
+     "on": "2026-12-21"
+    }
+   }
+  ],
+  "decisions": [
+   {
+    "on": "2026-12-21",
+    "by": "Ivan Jureta",
+    "decision": "Accepted AIMR-R1 and AIMR-R2: only stating propositions count, each with the evidence type of its own reading or source. Accepted AIMR-R3: regulatory-structural evidence gives at most moderate.",
+    "affects": [
+     "AIMR-R1",
+     "AIMR-R2",
+     "AIMR-R3",
+     "AIMR-CC3",
+     "AIMR-CC6",
+     "AIMR-CC7",
+     "AIMR-CC14"
+    ]
+   },
+   {
+    "on": "2026-12-21",
+    "by": "Ivan Jureta",
+    "decision": "Accepted AIMR-R4 (legal-ruling counts as observational) and AIMR-R5 (split generative and agentic AI from predictive models). Rejected AIMR-R6, AIMR-R7 and AIMR-R8.",
+    "affects": [
+     "AIMR-R4",
+     "AIMR-R5",
+     "AIMR-R6",
+     "AIMR-R7",
+     "AIMR-R8"
+    ]
+   },
+   {
+    "on": "2026-12-21",
+    "by": "Ivan Jureta",
+    "decision": "AIMR-CC15 replaces the hypothesis AIMR-CC10 beside AIMR-P5 and enters its rationale.",
+    "affects": [
+     "AIMR-P5",
+     "AIMR-CC15",
+     "AIMR-CC10"
+    ]
+   },
+   {
+    "on": "2026-12-21",
+    "by": "Ivan Jureta",
+    "decision": "The definition of cognitive forcing in AIMR-K08 may come from the abstract for now. Keep AIMR-REL5.",
+    "affects": [
+     "AIMR-K08",
+     "AIMR-REL5"
+    ]
+   }
+  ]
+ }
+}

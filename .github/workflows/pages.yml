@@ -1,0 +1,54 @@
+# Builds the domain's website and deploys it with GitHub Pages.
+# It deploys only when site.json has "publish": true, so nothing is published until the owner decides.
+# Before the first deployment, set Settings > Pages > Source to GitHub Actions.
+name: Publish site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.gate.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        name: Check whether the owner chose to publish
+        run: |
+          publish=$(python3 -c 'import json; print(str(json.load(open("site.json")).get("publish", False)).lower())')
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          if [ "$publish" != "true" ]; then echo 'site.json has "publish": false, so the site is not deployed.' >> "$GITHUB_STEP_SUMMARY"; fi
+      - if: steps.gate.outputs.publish == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.gate.outputs.publish == 'true'
+        id: pages
+        uses: actions/configure-pages@v5
+      - if: steps.gate.outputs.publish == 'true'
+        name: Build the site
+        run: |
+          python -m pip install -r requirements.txt
+          python patterns.py site patterns.json --out site --no-functions --base-path "${{ steps.pages.outputs.base_path }}/"
+      - if: steps.gate.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

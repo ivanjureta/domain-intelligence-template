@@ -1,0 +1,31 @@
+{
+  "dif": "0.2.0-draft",
+  "topic": {
+    "name": "Topic name",
+    "in_scope": [
+      "To be stated in stage 1"
+    ],
+    "out_of_scope": [
+      "To be stated in stage 1"
+    ],
+    "prefix": "ABC-",
+    "period": "Years covered"
+  },
+  "sources": [],
+  "problems": [],
+  "patterns": [],
+  "concepts": [],
+  "relationships": [],
+  "propositions": [],
+  "causal_claims": [],
+  "pattern_relationships": [],
+  "cases": [],
+  "reasoning_tool": {
+    "rules": [],
+    "excluded": []
+  },
+  "review": {
+    "open_questions": [],
+    "least_sure": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://domainintelligence.ivanjureta.com/data/0.2.0/site.schema.json",
+  "title": "Site settings of a DIF domain (draft, PF07)",
+  "description": "Settings that patterns.py site and patterns.py release read, beside patterns.json. See specification/domain-sites/README.md.",
+  "type": "object",
+  "required": ["title", "owner", "terms"],
+  "additionalProperties": false,
+  "properties": {
+    "title": {"type": "string", "minLength": 1, "description": "Site title, shown in the header."},
+    "description": {"type": "string", "description": "1 or 2 sentences for the home page."},
+    "owner": {"type": "string", "minLength": 1, "description": "Who owns the domain and decides its review."},
+    "contact": {"type": "string", "description": "How to reach the owner, such as an email address or a web address."},
+    "terms": {"type": "string", "description": "Terms of use, shown on every page and in the agent files. The site is not built while this is empty."},
+    "publish": {"type": "boolean", "default": false, "description": "The template's Pages workflow deploys the site only when this is true. Set it when the owner decides to publish."},
+    "base_url": {"type": "string", "pattern": "^https://[^/]+/?$", "description": "Scheme and host the site is served from, such as https://owner.github.io. Needed for the sitemap and absolute addresses."},
+    "base_path": {"type": "string", "pattern": "^/([^/]+/)*$", "default": "/", "description": "Path the site is served under, such as /my-domain/ for a GitHub Pages site of a repository. --base-path overrides it."},
+    "exclude": {
+      "type": "array", "uniqueItems": true,
+      "items": {"enum": ["problems", "concepts", "claims", "propositions", "sources", "pattern-relationships", "cases", "rules", "review"]},
+      "description": "Collections to leave out of the site. Everything else in patterns.json is published."
+    },
+    "releases": {
+      "type": "array",
+      "description": "Written by patterns.py release. Each release's files are in releases/VERSION/ and their checksums in releases.lock.json.",
+      "items": {
+        "type": "object", "required": ["version", "date", "summary"], "additionalProperties": false,
+        "properties": {
+          "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+          "date": {"type": "string", "format": "date"},
+          "summary": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

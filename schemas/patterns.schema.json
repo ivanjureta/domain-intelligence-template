@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://domainintelligence.ivanjureta.com/schemas/patterns.schema.json",
+  "title": "DIF pattern-first domain, draft 0.2.0",
+  "description": "A topic organised into sources, problems, patterns, concepts, propositions, causal claims, pattern relationships, cases and a reasoning tool. See PATTERNS.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dif", "topic", "sources", "problems", "patterns", "concepts", "relationships",
+               "propositions", "causal_claims", "pattern_relationships", "cases", "reasoning_tool", "review"],
+  "properties": {
+    "dif": {"const": "0.2.0-draft"},
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "in_scope", "out_of_scope", "prefix"],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "in_scope": {"$ref": "#/$defs/texts"},
+        "out_of_scope": {"$ref": "#/$defs/texts"},
+        "period": {"type": "string"},
+        "prefix": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*-$"},
+        "evidence_types": {
+          "description": "Evidence types this domain adds to the base types (experimental, observational, theoretical) and the core types (guidance, legal-ruling, regulatory-structural). Each counts as one of the base types when evidence strength is graded. A core type may be restated with a domain definition but must keep its base type.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "counts_as", "definition"],
+            "properties": {
+              "name": {"type": "string", "pattern": "^[a-z][a-z-]*$"},
+              "counts_as": {"enum": ["experimental", "observational", "theoretical"]},
+              "definition": {"$ref": "#/$defs/text"}
+            }
+          }
+        },
+        "notes": {"type": "string"},
+        "watch": {"type": "object", "additionalProperties": false, "required": ["interval_days", "searches"], "description": "Source watching: how often to check that sources are current and which searches find new material.", "properties": {"interval_days": {"type": "integer", "minimum": 1}, "searches": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["query"], "properties": {"query": {"$ref": "#/$defs/text"}, "purpose": {"type": "string"}, "last_run": {"$ref": "#/$defs/date"}, "result": {"type": "string"}}}}, "note": {"type": "string"}}}
+      }
+    },
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "problems": {"type": "array", "items": {"$ref": "#/$defs/problem"}},
+    "patterns": {"type": "array", "items": {"$ref": "#/$defs/pattern"}},
+    "concepts": {"type": "array", "items": {"$ref": "#/$defs/concept"}},
+    "relationships": {"type": "array", "items": {"$ref": "#/$defs/relationship"}},
+    "propositions": {"type": "array", "items": {"$ref": "#/$defs/proposition"}},
+    "causal_claims": {"type": "array", "items": {"$ref": "#/$defs/causal_claim"}},
+    "pattern_relationships": {"type": "array", "items": {"$ref": "#/$defs/pattern_relationship"}},
+    "cases": {"type": "array", "items": {"$ref": "#/$defs/case"}},
+    "reasoning_tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rules", "excluded"],
+      "properties": {
+        "rules": {"type": "array", "items": {"$ref": "#/$defs/rule"}},
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["pattern", "reason"],
+            "properties": {"pattern": {"$ref": "#/$defs/id"}, "reason": {"$ref": "#/$defs/text"}}
+          }
+        },
+        "limits": {"type": "string"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["open_questions", "least_sure"],
+      "properties": {
+        "open_questions": {"$ref": "#/$defs/texts"},
+        "least_sure": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["on", "by", "decision"],
+            "properties": {
+              "on": {"$ref": "#/$defs/date"},
+              "by": {"$ref": "#/$defs/text"},
+              "decision": {"$ref": "#/$defs/text"},
+              "affects": {"type": "array", "items": {"$ref": "#/$defs/id"}}
+            }
+          }
+        },
+        "rulings": {"type": "array", "items": {"$ref": "#/$defs/ruling"}}
+      }
+    },
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*-[A-Z]+[0-9]+$"},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "texts": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "status": {"enum": ["candidate", "checked", "reviewed"]},
+    "review_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by", "on"],
+      "properties": {
+        "by": {"$ref": "#/$defs/text"},
+        "on": {"$ref": "#/$defs/date"},
+        "note": {"type": "string"},
+        "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{12}$", "description": "From python patterns.py fingerprint. If the pattern, its causal claims or their stating propositions change, the fingerprint no longer matches and the pattern needs review again."}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "citation", "type", "opened_on", "interest"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "citation": {"$ref": "#/$defs/text"},
+        "reference": {"type": "string", "description": "Full entry for the reference list."},
+        "type": {"$ref": "#/$defs/text"},
+        "url": {"type": "string"},
+        "opened_on": {"$ref": "#/$defs/date"},
+        "origin": {"type": "string", "description": "Sources with the same origin count as one source when independence is assessed. Defaults to the source id."},
+        "interest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["interested"],
+          "properties": {
+            "interested": {"type": "boolean", "description": "True when the author sells, promotes or otherwise gains from the arrangement described. Recorded for readers; it does not lower evidence strength."},
+            "note": {"type": "string"}
+          }
+        },
+        "evidence_type": {"type": "string", "description": "The kind of evidence this source provides: a base type, a core type (guidance, legal-ruling, regulatory-structural) or a type declared in topic.evidence_types. Each proposition read from this source brings this type to the grade, unless the proposition sets its own. A source with none counts towards no grade."},
+        "access": {"enum": ["full text", "passages", "abstract", "preview"], "description": "How much of the source was read. passages: only quoted passages returned by a fetch tool."},
+        "currency": {"type": "object", "additionalProperties": false, "required": ["checked_on", "status"], "description": "Whether the source is still current, from the last source watch.", "properties": {"checked_on": {"$ref": "#/$defs/date"}, "status": {"enum": ["current", "superseded", "not yet in force", "withdrawn", "revision pending"]}, "superseded_by": {"type": "string", "description": "A source id, or a citation when the successor is not yet a source."}, "in_force_from": {"$ref": "#/$defs/date"}, "note": {"type": "string"}}},
+        "status": {"enum": ["used", "dropped"], "description": "dropped: opened but not used, with dropped_reason. Defaults to used."},
+        "dropped_reason": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "locator"],
+      "properties": {"source": {"$ref": "#/$defs/id"}, "locator": {"$ref": "#/$defs/text"}}
+    },
+    "problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement", "faced_by", "sources", "status"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "statement": {"$ref": "#/$defs/text"},
+        "faced_by": {"$ref": "#/$defs/texts"},
+        "recurs_because": {"type": "string"},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/source_ref"}},
+        "status": {"enum": ["active", "dropped"]},
+        "dropped_reason": {"type": "string"}
+      }
+    },
+    "pattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "problem", "scenario", "arrangement", "requirement", "forces",
+                   "competency_questions", "rationale", "status"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/text"},
+        "problem": {"$ref": "#/$defs/id"},
+        "scenario": {"$ref": "#/$defs/text"},
+        "arrangement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "marker", "propositions"],
+          "properties": {
+            "text": {"$ref": "#/$defs/text"},
+            "marker": {"enum": ["read", "partly inferred", "inferred"], "description": "Evidence for the arrangement, recorded apart from the evidence for the problem."},
+            "propositions": {"$ref": "#/$defs/ids"}
+          }
+        },
+        "requirement": {"$ref": "#/$defs/text"},
+        "forces": {"$ref": "#/$defs/texts"},
+        "competency_questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "question", "expected", "propositions"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^Q[0-9]+$"},
+              "question": {"$ref": "#/$defs/text"},
+              "expected": {"$ref": "#/$defs/text"},
+              "propositions": {"$ref": "#/$defs/ids"}
+            }
+          }
+        },
+        "rationale": {"$ref": "#/$defs/ids"},
+        "limited_by": {"$ref": "#/$defs/ids"},
+        "hypotheses": {"$ref": "#/$defs/ids"},
+        "concepts": {"$ref": "#/$defs/ids"},
+        "status": {"$ref": "#/$defs/status"},
+        "review": {"$ref": "#/$defs/review_record"},
+        "notes": {"type": "string"}
+      }
+    },
+    "concept": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "term", "definition", "near_misses", "source", "locator", "wording"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "term": {"$ref": "#/$defs/text"},
+        "definition": {"$ref": "#/$defs/text"},
+        "near_misses": {"$ref": "#/$defs/texts"},
+        "source": {"$ref": "#/$defs/id"},
+        "locator": {"$ref": "#/$defs/text"},
+        "wording": {"enum": ["source", "coined"], "description": "source: the term is the source's own wording. coined: no source uses the term; give coined_reason."},
+        "coined_reason": {"type": "string"}
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "type", "to"],
+      "properties": {
+        "from": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["is a kind of", "is part of", "causes", "constrains", "measured by", "alternative to", "sets condition for"]},
+        "to": {"$ref": "#/$defs/id"},
+        "note": {"type": "string"}
+      }
+    },
+    "proposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement", "marker"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "statement": {"$ref": "#/$defs/text"},
+        "marker": {"enum": ["read", "inferred"]},
+        "source": {"$ref": "#/$defs/id"},
+        "locator": {"type": "string"},
+        "evidence_type": {"type": "string", "description": "The kind of evidence this reading provides, when it differs from its source's evidence_type, such as a rule read directly from a policy document."},
+        "locator_checked": {"type": "boolean", "description": "False when the passage could not be confirmed in the source as opened, for example because text extraction lost a table column."},
+        "derived_from": {"$ref": "#/$defs/ids"},
+        "notes": {"type": "string"}
+      }
+    },
+    "causal_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "cause", "effect", "mechanism", "conditions", "evidence_types", "stated_by", "propositions"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "cause": {"$ref": "#/$defs/text"},
+        "effect": {"$ref": "#/$defs/text"},
+        "mechanism": {"$ref": "#/$defs/text"},
+        "conditions": {"$ref": "#/$defs/text"},
+        "evidence_types": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+        "stated_by": {"$ref": "#/$defs/ids", "description": "Read propositions whose source states the cause and effect. Empty means the claim is a hypothesis."},
+        "propositions": {"$ref": "#/$defs/ids", "description": "Other propositions that support the claim."},
+        "limited_by": {"$ref": "#/$defs/ids", "description": "Unresolved propositions that limit the claim. Each lowers its strength by one grade."},
+        "notes": {"type": "string"}
+      }
+    },
+    "pattern_relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "from", "type", "to", "derivation", "claims", "cases"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "from": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["requires", "conflicts with", "refines", "composes with", "creates the problem of"]},
+        "to": {"$ref": "#/$defs/id"},
+        "actor": {"type": "string", "description": "Whose interest the relationship concerns, when it holds between actors rather than within one."},
+        "derivation": {"$ref": "#/$defs/text"},
+        "claims": {"$ref": "#/$defs/ids"},
+        "cases": {"$ref": "#/$defs/ids"},
+        "marker": {"enum": ["read", "inferred", "hypothetical"]}
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "scenario", "patterns", "claims", "expected"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["actual", "hypothetical"]},
+        "scenario": {"$ref": "#/$defs/text"},
+        "propositions": {"$ref": "#/$defs/ids"},
+        "patterns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["pattern", "arrangement", "score"],
+            "properties": {
+              "pattern": {"$ref": "#/$defs/id"},
+              "arrangement": {"enum": ["present", "absent", "unknown", "stipulated"]},
+              "score": {"enum": ["supports", "contradicts", "partial", "not scored"]},
+              "resolved_by": {"$ref": "#/$defs/id", "description": "An accepted ruling that resolves a contradiction, for example by narrowing the conditions of the claim. A resolved contradiction no longer lowers the grade."}
+            }
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["claim", "result"],
+            "properties": {
+              "claim": {"$ref": "#/$defs/id"},
+              "result": {"enum": ["supports", "contradicts", "partial", "passes", "fails"]},
+              "resolved_by": {"$ref": "#/$defs/id", "description": "An accepted ruling that resolves a contradiction, for example by narrowing the conditions of the claim. A resolved contradiction no longer lowers the grade."}
+            }
+          }
+        },
+        "expected": {"$ref": "#/$defs/text"},
+        "observed": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "pattern", "rule", "inputs"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "pattern": {"$ref": "#/$defs/id"},
+        "rule": {"$ref": "#/$defs/text"},
+        "inputs": {"$ref": "#/$defs/texts"},
+        "pass_means": {"type": "string"},
+        "fail_means": {"type": "string"}
+      }
+    },
+    "ruling": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A reviewer's ruling. When accepted, its rule changes what the checker does. See LOOP.md.",
+      "required": ["id", "status", "proposed_on", "text", "affects"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "status": {"enum": ["proposed", "accepted", "rejected"]},
+        "proposed_on": {"$ref": "#/$defs/date"},
+        "text": {"$ref": "#/$defs/text"},
+        "rule": {"type": "object", "required": ["kind"], "description": "The checker rule this ruling becomes when accepted. Leave out when the ruling cannot be checked; the checker then lists it as applied by hand.", "properties": {"kind": {"enum": ["count-stated-by-only", "count-only-evidence-sources", "cap-evidence-type", "superseded-sources-do-not-count", "relationships-need-actual-case", "review-needs-full-text", "min-problem-sources", "source-check-interval"]}, "type": {"type": "string"}, "grade": {"enum": ["weak", "moderate"]}, "count": {"type": "integer", "minimum": 2}, "days": {"type": "integer", "minimum": 1}}, "additionalProperties": false},
+        "affects": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "decided": {"$ref": "#/$defs/review_record"},
+        "from_queue_item": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "repository": "Domain Intelligence Framework",
+  "commit": "6ad6cae98da7b043b0059ac56b595ece691ed8cf",
+  "dirty": false,
+  "note": "DIF files in this template and their SHA-256. Other files belong to the domain owner.",
+  "files": {
+    ".github/workflows/check.yml": "3c5e05c3837bde207330d1e08124edc272a1fdb4bb94fd2d93708f1c86bc525d",
+    ".github/workflows/pages.yml": "52e4e02e50576aee6cb70df8fd9528fdae6325d409e62e9531fb52a8be35b89c",
+    ".gitignore": "d098da7d811f24fe1aadcccbd2e4a0c3caf7f46144563a260ca80f81e314058b",
+    "AGENTS.md": "4e3f0dc055c4796304fe809ae0efbca2e67383279e3870dcd6d68e69dfff79df",
+    "LOOP.md": "e3e9597a0cc3c332cccbfb15d4019c64f85978eed2e3363c5769ecd6254d57ff",
+    "PATTERNS.md": "001c0912366614ad04759f8fbef62d5ec0c1e3cb75692ebb4eb285f0d8b289dc",
+    "examples/ai-model-risk.json": "2543a4036864a53a0478c19045dae0a0eed4d2d787371a5c506874adfd0cf64a",
+    "examples/ai-model-risk.md": "cb03cfe597769a01663ec6d4290b120f60a519c9d2124b0b004b7a3aa5b4d010",
+    "examples/cell-culture-media.json": "930a93a0c812c2ad116daa89134a66d92ee710f43a2f6e07f841e4b294eb0a32",
+    "examples/cell-culture-media.md": "4d75f31e008b4b9501cc5f605408688be691c790537639fc4fb8a6ee996deec2",
+    "loop.py": "01cb34c3410402dcfd808f85aa7f1b411d9cce9945686ce8349b79d8fb54a81f",
+    "patterns.py": "d712f480a7962631d87e7ad43726ab93ccc2e9db123b60addc9dfda548985441",
+    "requirements.txt": "4046ca1e3a64f4ea791fb4fb3d8566242086ff1c8e2431e2c349e1052ffc6ba0",
+    "schemas/patterns.schema.json": "c5c3d6cdd52c29545db22b91813fa99bce8fe75807e49507a6cd006b85a344da",
+    "schemas/site.schema.json": "baf4ec2ceed98cb4a9fbe92a129926ca2cfba6b8fc07c03b0e3b07e3618683f5",
+    "sitegen.py": "3361440a1926f227f6dc99a83b9c9fbe26f0d9357b15bda7865fd59dfebc5f4e",
+    "sitekit/mcp.js": "cc55ec8def4d92074c093dd89f6d3590771c231523f8e4d44beaad666d23492f",
+    "sitekit/search.js": "6339e6aecef81d7c0a8ff7a98281524bd7a30e4561854df6eb68231ab03aeeb1",
+    "sitekit/style.css": "725fab304fc3ba11d1acb6d6f3994a459047f81c661cb6b40242c017a1abeaf7",
+    "templates/patterns.json": "893133e456a24c3b362c3f4ddb14cda3cce7971c13cd0a75bf22ff60be19d609"
+  }
+}

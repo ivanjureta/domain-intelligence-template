@@ -1,0 +1,1391 @@
+{
+  "dif": "0.2.0-draft",
+  "topic": {
+    "name": "Cell culture media market",
+    "prefix": "CCM-",
+    "in_scope": [
+      "Cell culture media bought to make therapeutic proteins, mainly monoclonal antibodies made in Chinese hamster ovary (CHO) cells",
+      "Buyers (biologics developers and contract manufacturers) and media suppliers",
+      "The regulators whose rules shape their choices"
+    ],
+    "out_of_scope": [
+      "Research-use media",
+      "Cell and gene therapy media",
+      "Prices and market shares"
+    ],
+    "period": "2004 to 2025",
+    "evidence_types": [
+      {
+        "name": "regulatory-structural",
+        "counts_as": "experimental",
+        "definition": "The cause is a rule itself, for example that a change to a filed process requires a regulatory submission. The rule is read directly, so the claim does not depend on observing behaviour."
+      }
+    ],
+    "notes": "Worked example from the pattern-first transfer test of 20 December 2026. Every pattern is a candidate."
+  },
+  "sources": [
+    {
+      "id": "CCM-S01",
+      "citation": "FDA 2021",
+      "reference": "US Food and Drug Administration (FDA). 2021. Chemistry, Manufacturing, and Controls Changes to an Approved Application: Certain Biological Products. Guidance for industry, June 2021.",
+      "type": "Regulatory guidance",
+      "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/Chemistry_Manufacturing_Controls_Changes_Application_Final_06-16-2021.pdf",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": false
+      },
+      "evidence_type": "guidance"
+    },
+    {
+      "id": "CCM-S02",
+      "citation": "ICH 2004",
+      "reference": "International Council for Harmonisation (ICH). 2004. Q5E: Comparability of Biotechnological/Biological Products Subject to Changes in Their Manufacturing Process.",
+      "type": "Regulatory guidance",
+      "url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-q-5-e-comparability-biotechnological/biological-products-step-5_en.pdf",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": false
+      },
+      "evidence_type": "guidance"
+    },
+    {
+      "id": "CCM-S03",
+      "citation": "Barone et al. 2020",
+      "reference": "Barone, P. W., et al. 2020. \"Viral contamination in biologic manufacture and implications for emerging therapies.\" Nature Biotechnology 38 (5): 563 to 572.",
+      "type": "Peer-reviewed article (industry consortium data)",
+      "url": "https://dspace.mit.edu/bitstream/1721.1/131201/2/NatureBiotech.pdf",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": false
+      },
+      "evidence_type": "observational"
+    },
+    {
+      "id": "CCM-S04",
+      "citation": "Genzyme 2010",
+      "reference": "Genzyme Corporation. 2010. Form 10-K for fiscal year 2009.",
+      "type": "Company filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000732485/000104746910001574/a2196427z10-k.htm",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": false
+      },
+      "evidence_type": "observational"
+    },
+    {
+      "id": "CCM-S05",
+      "citation": "Nature Biotechnology 2009",
+      "reference": "Nature Biotechnology. 2009. News item on the Genzyme Allston shutdown. Vol. 27 (8): 681. The opened page showed no title.",
+      "type": "Trade news",
+      "url": "https://www.nature.com/articles/nbt0809-681a",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": false
+      },
+      "evidence_type": "observational"
+    },
+    {
+      "id": "CCM-S06",
+      "citation": "EMA 2009",
+      "reference": "European Medicines Agency (EMA). 2009. \"Supply shortages of Cerezyme and Fabrazyme: priority access for patients most in need of treatment recommended.\" 25 June 2009.",
+      "type": "Regulator notice",
+      "url": "https://www.ema.europa.eu/it/news/supply-shortages-cerezyme-fabrazyme-priority-access-patients-most-need-treatment-recommended",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": false
+      },
+      "evidence_type": "observational"
+    },
+    {
+      "id": "CCM-S07",
+      "citation": "Langer and Brooks 2023",
+      "reference": "Langer, E., and B. Brooks. 2023. \"Post-COVID supply-chain challenges are easing, part 1: new competition is changing industry's buying behavior.\" BioProcess International, 26 June 2023.",
+      "type": "Industry survey report",
+      "url": "https://bioprocessintl.com/manufacturing/supply-chain/post-covid-supply-chain-challenges-are-easing-part-1-new-competition-is-changing-industrys-buying-behavior/",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": false
+      },
+      "evidence_type": "observational"
+    },
+    {
+      "id": "CCM-S08",
+      "citation": "Stanton 2023",
+      "reference": "Stanton, D. 2023. \"The only way is up? Bioprocess vendors hit rock bottom in 2023.\" BioProcess International, 25 October 2023.",
+      "type": "Trade press",
+      "url": "https://bioprocessintl.com/upstream-downstream-processing/the-only-way-is-up-bioprocess-vendors-hits-rock-bottom-in-2023",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": false
+      },
+      "evidence_type": "observational"
+    },
+    {
+      "id": "CCM-S09",
+      "citation": "Danaher 2025",
+      "reference": "Danaher Corporation. 2025. 2024 Annual Report and Form 10-K.",
+      "type": "Company filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/313616/000031361625000085/danaher2024annualreport.htm",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": false
+      },
+      "evidence_type": "observational"
+    },
+    {
+      "id": "CCM-S10",
+      "citation": "Thermo Fisher Scientific 2021",
+      "reference": "Thermo Fisher Scientific. 2021. Qualifying Secondary Cell Culture Media Supply. Document COL014825.",
+      "type": "Supplier publication",
+      "url": "https://documents.thermofisher.com/TFS-Assets/BPD/Reference-Materials/secondary-cell-culture-media-supply-article.pdf",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": true,
+        "note": "Supplier publication: the author sells the arrangement it describes."
+      },
+      "evidence_type": "guidance"
+    },
+    {
+      "id": "CCM-S11",
+      "citation": "Thermo Fisher Scientific 2023",
+      "reference": "Thermo Fisher Scientific. 2023. Making an Informed Decision: Demystifying Custom Media Development. Document EXT4427.",
+      "type": "Supplier publication",
+      "url": "https://documents.thermofisher.com/TFS-Assets/BPD/Reference-Materials/making-informed-decision-demystifying-custom-media-development-article.pdf",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": true,
+        "note": "Supplier publication: the author sells the arrangement it describes."
+      },
+      "evidence_type": "guidance"
+    },
+    {
+      "id": "CCM-S12",
+      "citation": "MilliporeSigma 2020",
+      "reference": "MilliporeSigma. 2020. Ensuring Consistency in the Supply of Cell Culture Media. White paper MS_WP7006EN.",
+      "type": "Supplier publication",
+      "url": "https://wwwqws.sigmaaldrich.com/deepweb/assets/sigmaaldrich/marketing/global/documents/221/251/ensuring-consistency-in-the-supply-wp7006en-ms.pdf",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": true,
+        "note": "Supplier publication: the author sells the arrangement it describes."
+      },
+      "evidence_type": "guidance"
+    },
+    {
+      "id": "CCM-S13",
+      "citation": "Lee, Padmanabhan and Whang 1997",
+      "reference": "Lee, H. L., V. Padmanabhan and S. Whang. 1997. \"Information distortion in a supply chain: the bullwhip effect.\" Management Science 43 (4): 546 to 558.",
+      "type": "Peer-reviewed article (theory)",
+      "url": "https://econpapers.repec.org/RePEc:inm:ormnsc:v:43:y:1997:i:4:p:546-558",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": false
+      },
+      "evidence_type": "theoretical"
+    },
+    {
+      "id": "CCM-S14",
+      "citation": "FTC 2020",
+      "reference": "Federal Trade Commission (FTC). 2020. \"FTC imposes conditions on Danaher Corporation's acquisition of GE Biopharma.\" Press release, March 2020.",
+      "type": "Regulator decision",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2020/03/ftc-imposes-conditions-danaher-corporations-acquisition-ge-biopharma",
+      "opened_on": "2026-12-20",
+      "interest": {
+        "interested": false
+      },
+      "evidence_type": "observational"
+    }
+  ],
+  "problems": [
+    {
+      "id": "CCM-PR1",
+      "statement": "Changing the medium in a filed process triggers comparability work and may need regulator approval before product ships.",
+      "faced_by": [
+        "buyer"
+      ],
+      "sources": [
+        {
+          "source": "CCM-S01",
+          "locator": "p. 11, s. V.B"
+        },
+        {
+          "source": "CCM-S02",
+          "locator": "s. 2.4"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "CCM-PR2",
+      "statement": "Media and their raw materials are an entry route for viruses into the bioreactor.",
+      "faced_by": [
+        "buyer",
+        "supplier"
+      ],
+      "sources": [
+        {
+          "source": "CCM-S03",
+          "locator": "Passage not recorded in the worked example"
+        },
+        {
+          "source": "CCM-S04",
+          "locator": "Item 1"
+        },
+        {
+          "source": "CCM-S05",
+          "locator": "Passage not recorded in the worked example"
+        },
+        {
+          "source": "CCM-S06",
+          "locator": "Passage not recorded in the worked example"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "CCM-PR3",
+      "statement": "A proprietary formulation made at one site exposes the buyer to supply disruption.",
+      "faced_by": [
+        "buyer"
+      ],
+      "sources": [
+        {
+          "source": "CCM-S07",
+          "locator": "Passage not recorded in the worked example"
+        },
+        {
+          "source": "CCM-S10",
+          "locator": "pp. 1 to 2"
+        },
+        {
+          "source": "CCM-S11",
+          "locator": "Passage not recorded in the worked example"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "CCM-PR4",
+      "statement": "After a shortage, orders swing more than consumption, so supplier revenue overshoots and then falls.",
+      "faced_by": [
+        "supplier",
+        "investor"
+      ],
+      "sources": [
+        {
+          "source": "CCM-S07",
+          "locator": "Passage not recorded in the worked example"
+        },
+        {
+          "source": "CCM-S08",
+          "locator": "Passage not recorded in the worked example"
+        },
+        {
+          "source": "CCM-S09",
+          "locator": "financial highlights"
+        },
+        {
+          "source": "CCM-S13",
+          "locator": "abstract"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "CCM-PR5",
+      "statement": "Variation in raw material lots changes cell growth and product quality.",
+      "faced_by": [
+        "buyer",
+        "supplier"
+      ],
+      "sources": [
+        {
+          "source": "CCM-S01",
+          "locator": "Passage not recorded in the worked example"
+        },
+        {
+          "source": "CCM-S12",
+          "locator": "Passage not recorded in the worked example"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "CCM-PR6",
+      "statement": "Consolidation of the media market gives suppliers pricing power over buyers.",
+      "faced_by": [
+        "buyer"
+      ],
+      "sources": [
+        {
+          "source": "CCM-S14",
+          "locator": "Passage not recorded in the worked example"
+        }
+      ],
+      "status": "dropped",
+      "dropped_reason": "The FTC 2020 review of the Danaher and GE Biopharma deal named 10 concentrated bioprocess product markets and media was not among them. That is not evidence that media markets are unconcentrated; no opened source supports a consolidation pattern for media."
+    }
+  ],
+  "patterns": [
+    {
+      "id": "CCM-P1",
+      "name": "Fix the medium and its supply terms before the final clinical studies",
+      "problem": "CCM-PR1",
+      "scenario": "A developer is moving a CHO-based biologic from early clinical work towards studies that will support a marketing application.",
+      "arrangement": {
+        "text": "The buyer chooses a catalogue or custom medium in early process development (read). Before late-stage studies, the buyer agrees supply terms: a second source, access to the formulation and change notification (inferred). The supplier offers custom development and lifetime support to win the programme (read).",
+        "marker": "partly inferred",
+        "propositions": [
+          "CCM-PP06",
+          "CCM-PP07"
+        ]
+      },
+      "requirement": "The medium and its supply terms are fixed while further clinical studies are still planned before the marketing application (CCM-K05).",
+      "forces": [
+        "Choosing early locks in a medium before much is known about the process.",
+        "A custom medium may perform better but deepens dependence on one supplier."
+      ],
+      "competency_questions": [
+        {
+          "id": "Q1",
+          "question": "At what point does changing the medium start to cost a full comparability exercise?",
+          "expected": "When no further clinical studies are planned before the marketing application; changes before nonclinical studies generally raise no comparability issue.",
+          "propositions": [
+            "CCM-PP04",
+            "CCM-PP05"
+          ]
+        },
+        {
+          "id": "Q2",
+          "question": "Why agree a second source before filing rather than after?",
+          "expected": "After approval, a supplier change with substantial potential to affect quality needs FDA approval before product ships, so the buyer's alternative becomes costly. That this also strengthens the supplier's position is a hypothesis (CCM-CC2).",
+          "propositions": [
+            "CCM-PP01"
+          ]
+        }
+      ],
+      "rationale": [
+        "CCM-CC1"
+      ],
+      "hypotheses": [
+        "CCM-CC2"
+      ],
+      "concepts": [
+        "CCM-K03",
+        "CCM-K04",
+        "CCM-K05",
+        "CCM-K06"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "CCM-P2",
+      "name": "Treat the medium as a route for viruses into the bioreactor",
+      "problem": "CCM-PR2",
+      "scenario": "A mammalian cell process, mainly CHO, uses media whose raw materials could carry a virus.",
+      "arrangement": {
+        "text": "The buyer treats media before use with high-temperature short-time (HTST) treatment, UV-C light or nanofiltration, and removes animal-derived components. The buyer does not rely on raw material testing alone.",
+        "marker": "read",
+        "propositions": [
+          "CCM-PP13",
+          "CCM-PP17"
+        ]
+      },
+      "requirement": "Every medium entering a production bioreactor has passed a barrier step or is free of animal-derived components.",
+      "forces": [
+        "Barrier steps add cost and equipment.",
+        "Their effect on media performance is not covered by the opened sources.",
+        "Against that stands the cost of a contamination."
+      ],
+      "competency_questions": [
+        {
+          "id": "Q1",
+          "question": "Why is testing raw materials not enough?",
+          "expected": "Testing detected the virus directly in only 3 of the reported events.",
+          "propositions": [
+            "CCM-PP11"
+          ]
+        },
+        {
+          "id": "Q2",
+          "question": "What does a contamination cost?",
+          "expected": "Investigations cost USD 1 million to 10 million, median downtime is 1 to 2 months and the worst cases reached hundreds of millions.",
+          "propositions": [
+            "CCM-PP12"
+          ]
+        }
+      ],
+      "rationale": [
+        "CCM-CC3",
+        "CCM-CC4",
+        "CCM-CC5"
+      ],
+      "concepts": [
+        "CCM-K01",
+        "CCM-K07"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "CCM-P3",
+      "name": "Qualify a second manufacturing source for the formulation",
+      "problem": "CCM-PR3",
+      "scenario": "A buyer depends on one supplier site for a proprietary or custom formulation used in a late-stage or commercial product.",
+      "arrangement": {
+        "text": "The buyer has the formulation made at a second site to the same specification, with test batches to show equivalence. Buyers also split orders among suppliers and hold safety stock.",
+        "marker": "read",
+        "propositions": [
+          "CCM-PP19",
+          "CCM-PP18"
+        ]
+      },
+      "requirement": "The second source has made test batches shown to be equivalent, and its use is covered by the product's filing.",
+      "forces": [
+        "Redundancy reduces supply risk but costs qualification work.",
+        "A second supplier gives price leverage but, after approval, may itself be a change needing FDA approval."
+      ],
+      "competency_questions": [
+        {
+          "id": "Q1",
+          "question": "What must be shown to qualify a second source?",
+          "expected": "Manufacture to the same specification, an equivalent quality management system and test batches.",
+          "propositions": [
+            "CCM-PP19"
+          ]
+        },
+        {
+          "id": "Q2",
+          "question": "How did buyers respond to long lead times in 2020 to 2022?",
+          "expected": "They split orders, planned up to 10 months of safety stock and qualified several suppliers.",
+          "propositions": [
+            "CCM-PP18"
+          ]
+        }
+      ],
+      "rationale": [
+        "CCM-CC6"
+      ],
+      "limited_by": [
+        "CCM-CC1"
+      ],
+      "concepts": [
+        "CCM-K08",
+        "CCM-K09"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "CCM-P4",
+      "name": "Read orders against consumption after a shortage",
+      "problem": "CCM-PR4",
+      "scenario": "A supplier or investor is forecasting media demand after a period of long lead times.",
+      "arrangement": {
+        "text": "The supplier estimates customer consumption separately from orders, tracks customer inventory, and does not treat surge orders as lasting demand. No opened source describes this practice.",
+        "marker": "inferred",
+        "propositions": []
+      },
+      "requirement": "The supplier has an estimate of consumption that does not come from its own order book.",
+      "forces": [
+        "Booking surge orders as demand raises short-term revenue and capacity plans.",
+        "Discounting them risks under-supplying real growth."
+      ],
+      "competency_questions": [
+        {
+          "id": "Q1",
+          "question": "Why did Danaher's bioprocess revenue fall about 20% in the third quarter of 2023?",
+          "expected": "Customers were working through inventory built during the pandemic.",
+          "propositions": [
+            "CCM-PP21"
+          ]
+        },
+        {
+          "id": "Q2",
+          "question": "Was the fall destocking or lower demand?",
+          "expected": "The opened sources cannot separate them; vaccine programmes also ended.",
+          "propositions": [
+            "CCM-PP27"
+          ]
+        }
+      ],
+      "rationale": [
+        "CCM-CC7"
+      ],
+      "concepts": [
+        "CCM-K10",
+        "CCM-K09"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "CCM-P5",
+      "name": "Bind the supplier to notify raw material changes",
+      "problem": "CCM-PR5",
+      "scenario": "A buyer relies on a media supplier's own sourcing of raw materials for a filed process.",
+      "arrangement": {
+        "text": "A quality agreement commits the supplier to notify changes. The supplier qualifies its own raw material suppliers, compares lots and manages change by risk.",
+        "marker": "read",
+        "propositions": [
+          "CCM-PP25"
+        ]
+      },
+      "requirement": "The agreement names which changes the supplier must notify. How far in advance is not covered by the opened sources.",
+      "forces": [
+        "The supplier wants freedom to change its sources.",
+        "The buyer needs to assess each change before it reaches the process."
+      ],
+      "competency_questions": [
+        {
+          "id": "Q1",
+          "question": "Which media components most affect product quality?",
+          "expected": "Trace elements such as copper, manganese, zinc and selenium.",
+          "propositions": [
+            "CCM-PP24"
+          ]
+        },
+        {
+          "id": "Q2",
+          "question": "Why must the buyer hear of a supplier's raw material change?",
+          "expected": "The buyer's reporting duty depends on the change's potential to affect quality, from prior approval to annual report.",
+          "propositions": [
+            "CCM-PP01",
+            "CCM-PP26"
+          ]
+        }
+      ],
+      "rationale": [
+        "CCM-CC8",
+        "CCM-CC9"
+      ],
+      "concepts": [
+        "CCM-K11",
+        "CCM-K02"
+      ],
+      "status": "candidate"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "CCM-K01",
+      "term": "Cell culture medium",
+      "definition": "A nutrient solution in which cells are grown to make a protein. FDA counts it as a raw material.",
+      "near_misses": [
+        "Feed (added during culture)",
+        "Buffer (used in purification)"
+      ],
+      "source": "CCM-S01",
+      "locator": "p. 15",
+      "wording": "source"
+    },
+    {
+      "id": "CCM-K02",
+      "term": "Raw material",
+      "definition": "Material used in manufacture, including culture media, buffers and ancillary materials.",
+      "near_misses": [
+        "Starting material (material from a biological source used to make the product)"
+      ],
+      "source": "CCM-S01",
+      "locator": "pp. 15 to 16",
+      "wording": "source"
+    },
+    {
+      "id": "CCM-K03",
+      "term": "Prior approval supplement (PAS)",
+      "definition": "A filing for a change with substantial potential to affect quality. FDA must approve it before product made with the change is distributed.",
+      "near_misses": [
+        "Annual report (a change filed after the fact)"
+      ],
+      "source": "CCM-S01",
+      "locator": "p. 5",
+      "wording": "source"
+    },
+    {
+      "id": "CCM-K04",
+      "term": "Comparability exercise",
+      "definition": "Work showing that quality attributes before and after a process change are highly similar and that safety and efficacy are not affected.",
+      "near_misses": [
+        "Identical product (not required)"
+      ],
+      "source": "CCM-S02",
+      "locator": "s. 1.4",
+      "wording": "source"
+    },
+    {
+      "id": "CCM-K05",
+      "term": "No further clinical studies planned",
+      "definition": "The condition under which a comparability exercise should be as thorough as for an approved product. CCM-P1 requires the medium to be fixed before it is met.",
+      "near_misses": [
+        "Regulatory lock, process lock (informal terms; no opened source defines them)"
+      ],
+      "source": "CCM-S02",
+      "locator": "s. 2.4",
+      "wording": "source"
+    },
+    {
+      "id": "CCM-K06",
+      "term": "Catalogue and custom medium",
+      "definition": "A catalogue medium is a supplier's standard formulation. A custom medium is developed for one buyer's process.",
+      "near_misses": [
+        "Modified catalogue medium (minor customization)"
+      ],
+      "source": "CCM-S11",
+      "locator": "Passage not recorded in the worked example",
+      "wording": "source"
+    },
+    {
+      "id": "CCM-K07",
+      "term": "Barrier treatment",
+      "definition": "A step that removes or inactivates viruses in media before use: HTST, UV-C or nanofiltration.",
+      "near_misses": [
+        "Raw material testing (detects but does not remove)"
+      ],
+      "source": "CCM-S03",
+      "locator": "Passage not recorded in the worked example",
+      "wording": "source"
+    },
+    {
+      "id": "CCM-K08",
+      "term": "Second source",
+      "definition": "A second site, at the same or another supplier, qualified to make the same formulation to the same specification.",
+      "near_misses": [
+        "Second supplier of a different medium (needs process change)"
+      ],
+      "source": "CCM-S10",
+      "locator": "Passage not recorded in the worked example",
+      "wording": "source"
+    },
+    {
+      "id": "CCM-K09",
+      "term": "Safety stock",
+      "definition": "Inventory held above expected use to cover supply delay.",
+      "near_misses": [
+        "Working inventory"
+      ],
+      "source": "CCM-S07",
+      "locator": "Passage not recorded in the worked example",
+      "wording": "source"
+    },
+    {
+      "id": "CCM-K10",
+      "term": "Bullwhip effect",
+      "definition": "Order variance that exceeds sales variance and grows further upstream.",
+      "near_misses": [
+        "Demand change (a change in actual use)"
+      ],
+      "source": "CCM-S13",
+      "locator": "abstract",
+      "wording": "source"
+    },
+    {
+      "id": "CCM-K11",
+      "term": "Change notification",
+      "definition": "A supplier's commitment, usually in a quality agreement, to tell the buyer of changes to materials or methods.",
+      "near_misses": [
+        "Certificate of analysis (reports a lot, not a change)"
+      ],
+      "source": "CCM-S12",
+      "locator": "Passage not recorded in the worked example",
+      "wording": "source"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "CCM-K01",
+      "type": "is a kind of",
+      "to": "CCM-K02"
+    },
+    {
+      "from": "CCM-K05",
+      "type": "sets condition for",
+      "to": "CCM-K04",
+      "note": "when the exercise must be as thorough as for an approved product"
+    },
+    {
+      "from": "CCM-K07",
+      "type": "constrains",
+      "to": "CCM-K01"
+    },
+    {
+      "from": "CCM-K08",
+      "type": "alternative to",
+      "to": "CCM-K09",
+      "note": "alternative responses to supply delay"
+    },
+    {
+      "from": "CCM-K09",
+      "type": "causes",
+      "to": "CCM-K10",
+      "note": "when many buyers raise it at once"
+    }
+  ],
+  "propositions": [
+    {
+      "id": "CCM-PP01",
+      "statement": "A change of supplier for a raw material with substantial potential to affect quality needs a prior approval supplement (PAS).",
+      "marker": "read",
+      "source": "CCM-S01",
+      "locator": "p. 11, s. V.B",
+      "locator_checked": true,
+      "evidence_type": "regulatory-structural"
+    },
+    {
+      "id": "CCM-PP02",
+      "statement": "FDA's term raw material includes culture media.",
+      "marker": "read",
+      "source": "CCM-S01",
+      "locator": "p. 15",
+      "locator_checked": true
+    },
+    {
+      "id": "CCM-PP03",
+      "statement": "A change in media composition outside approved parameters is listed as an upstream change. Its reporting category could not be read from either copy of the guidance and stays unconfirmed.",
+      "marker": "read",
+      "source": "CCM-S01",
+      "locator": "p. 19 (p. 20 in the fda.gov copy)",
+      "locator_checked": false,
+      "notes": "Neither the HHS copy nor the fda.gov copy showed the reporting category column in extracted text."
+    },
+    {
+      "id": "CCM-PP04",
+      "statement": "When no further clinical studies are planned before a marketing application, a comparability exercise should be as thorough as for an approved product and may lead to further studies.",
+      "marker": "read",
+      "source": "CCM-S02",
+      "locator": "s. 2.4",
+      "locator_checked": true,
+      "evidence_type": "regulatory-structural"
+    },
+    {
+      "id": "CCM-PP05",
+      "statement": "Changes made before nonclinical studies generally raise no comparability issue.",
+      "marker": "read",
+      "source": "CCM-S02",
+      "locator": "s. 2.4",
+      "locator_checked": true
+    },
+    {
+      "id": "CCM-PP06",
+      "statement": "Choosing catalogue or custom media is a key decision in early-phase process development; late-stage optimization costs money, time and labour.",
+      "marker": "read",
+      "source": "CCM-S11",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP07",
+      "statement": "Suppliers offer lifetime support for custom formulations; access to a second source depends on the supplier.",
+      "marker": "read",
+      "source": "CCM-S11",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP08",
+      "statement": "Danaher's Biotechnology segment, which sells media, had USD 6.8 billion in 2024 revenue, 85% of it recurring.",
+      "marker": "read",
+      "source": "CCM-S09",
+      "locator": "financial highlights",
+      "locator_checked": true
+    },
+    {
+      "id": "CCM-PP09",
+      "statement": "Once no further clinical studies are planned, switching media costs the buyer more than the savings, so the incumbent's revenue lasts the product's commercial life.",
+      "marker": "inferred",
+      "derived_from": [
+        "CCM-PP01",
+        "CCM-PP04",
+        "CCM-PP06"
+      ]
+    },
+    {
+      "id": "CCM-PP10",
+      "statement": "26 virus contamination events are known over 36 years; 18 were reported to the consortium; 12 involved CHO cells, and in 11 of these a raw material or media component was the identified or suspected source.",
+      "marker": "read",
+      "source": "CCM-S03",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP11",
+      "statement": "Raw material testing detected the virus directly in only 3 events.",
+      "marker": "read",
+      "source": "CCM-S03",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP12",
+      "statement": "Investigations cost USD 1 million to 10 million; the worst cases reached hundreds of millions; median downtime was 1 to 2 months; in 1 event patients lacked adequate drug.",
+      "marker": "read",
+      "source": "CCM-S03",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP13",
+      "statement": "HTST, UV-C and nanofiltration are the main media treatments; none of the 4 manufacturers using HTST had a later contamination.",
+      "marker": "read",
+      "source": "CCM-S03",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP14",
+      "statement": "In June 2009 Genzyme stopped Cerezyme production at Allston after finding Vesivirus 2117 in a bioreactor; inventories could not prevent shortages of Cerezyme and Fabrazyme; Cerezyme sales were USD 793.0 million, 18% of 2009 revenue.",
+      "marker": "read",
+      "source": "CCM-S04",
+      "locator": "Item 1",
+      "locator_checked": true
+    },
+    {
+      "id": "CCM-PP15",
+      "statement": "The Allston contamination reportedly came from tainted nutrient medium; FDA asked 2 competitors with Gaucher drugs in trials to file treatment protocols.",
+      "marker": "read",
+      "source": "CCM-S05",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP16",
+      "statement": "EMA recommended priority access and reduced doses during the shortage.",
+      "marker": "read",
+      "source": "CCM-S06",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP17",
+      "statement": "Removing bovine serum from cell culture removes the need for related analyses.",
+      "marker": "read",
+      "source": "CCM-S02",
+      "locator": "s. 2.2.3",
+      "locator_checked": true
+    },
+    {
+      "id": "CCM-PP18",
+      "statement": "Lead times lengthened for media and buffers; buyers split orders, some planned up to 10 months of safety stock, and some qualified several suppliers for price leverage.",
+      "marker": "read",
+      "source": "CCM-S07",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP19",
+      "statement": "Qualifying a second supply of a proprietary formulation needs the same specification, an equivalent quality system and test batches.",
+      "marker": "read",
+      "source": "CCM-S10",
+      "locator": "pp. 1 to 2",
+      "locator_checked": true
+    },
+    {
+      "id": "CCM-PP20",
+      "statement": "Suppliers reported an average 17% fall in order volume over 6 months; their growth had averaged 27% a year during the pandemic against 12% to 14% before.",
+      "marker": "read",
+      "source": "CCM-S07",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP21",
+      "statement": "Danaher's bioprocess core revenue fell about 20% in the third quarter of 2023; its CEO said customers were working through inventory built during the pandemic.",
+      "marker": "read",
+      "source": "CCM-S08",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP22",
+      "statement": "Order variance can exceed sales variance and grows upstream; a rationing game is 1 of 4 causes.",
+      "marker": "read",
+      "source": "CCM-S13",
+      "locator": "abstract",
+      "locator_checked": true
+    },
+    {
+      "id": "CCM-PP23",
+      "statement": "The 2021 to 2023 swing in media orders is an instance of the bullwhip effect.",
+      "marker": "inferred",
+      "derived_from": [
+        "CCM-PP18",
+        "CCM-PP20",
+        "CCM-PP21",
+        "CCM-PP22"
+      ]
+    },
+    {
+      "id": "CCM-PP24",
+      "statement": "Trace elements such as copper, manganese, zinc and selenium directly affect protein quality; some trace metals can alter glycosylation.",
+      "marker": "read",
+      "source": "CCM-S12",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP25",
+      "statement": "Supplier controls include supplier qualification, change notification, quality agreements and risk-based change management.",
+      "marker": "read",
+      "source": "CCM-S12",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    },
+    {
+      "id": "CCM-PP26",
+      "statement": "A change of supplier for a raw material with minimal potential to affect quality is reported in an annual report.",
+      "marker": "read",
+      "source": "CCM-S01",
+      "locator": "p. 12",
+      "locator_checked": true
+    },
+    {
+      "id": "CCM-PP27",
+      "statement": "About 184 COVID-19 vaccine projects started and about 15 reached phase 3 trials. This limits CCM-PP23: demand also fell.",
+      "marker": "read",
+      "source": "CCM-S07",
+      "locator": "Passage not recorded in the worked example",
+      "locator_checked": false
+    }
+  ],
+  "causal_claims": [
+    {
+      "id": "CCM-CC1",
+      "cause": "The medium is in a filed or late-stage process",
+      "effect": "Changing it costs more time and money",
+      "mechanism": "The change needs a thorough comparability exercise and, after approval, may need a PAS",
+      "conditions": "FDA-licensed or ICH-region products; changes with substantial potential to affect quality",
+      "evidence_types": [
+        "regulatory-structural"
+      ],
+      "stated_by": [
+        "CCM-PP01",
+        "CCM-PP04"
+      ],
+      "propositions": [
+        "CCM-PP03",
+        "CCM-PP05"
+      ]
+    },
+    {
+      "id": "CCM-CC2",
+      "cause": "High switching cost for the buyer",
+      "effect": "The incumbent supplier's revenue persists",
+      "mechanism": "The cost of change exceeds price savings",
+      "conditions": "Commercial product; no other process change planned",
+      "evidence_types": [
+        "theoretical"
+      ],
+      "stated_by": [],
+      "propositions": [
+        "CCM-PP08",
+        "CCM-PP09"
+      ],
+      "notes": "Hypothesis: no opened source states it (review decision of 2026-12-20)."
+    },
+    {
+      "id": "CCM-CC3",
+      "cause": "Untreated media or animal-derived components",
+      "effect": "Viral contamination of CHO bioreactors",
+      "mechanism": "Virus enters with a raw material; testing misses it",
+      "conditions": "Mammalian processes",
+      "evidence_types": [
+        "observational"
+      ],
+      "stated_by": [
+        "CCM-PP10",
+        "CCM-PP15"
+      ],
+      "propositions": [
+        "CCM-PP11"
+      ]
+    },
+    {
+      "id": "CCM-CC4",
+      "cause": "Barrier treatment and removal of animal-derived components",
+      "effect": "Lower contamination risk",
+      "mechanism": "The entry route is closed",
+      "conditions": "Mammalian processes; the HTST result rests on 4 manufacturers",
+      "evidence_types": [
+        "observational"
+      ],
+      "stated_by": [
+        "CCM-PP13"
+      ],
+      "propositions": [
+        "CCM-PP17"
+      ]
+    },
+    {
+      "id": "CCM-CC5",
+      "cause": "A contamination at a single-site product",
+      "effect": "Shortage, rationing and openings for competitors",
+      "mechanism": "Shutdown lasts longer than inventory",
+      "conditions": "No second production site or enough stock",
+      "evidence_types": [
+        "observational"
+      ],
+      "stated_by": [
+        "CCM-PP14",
+        "CCM-PP16"
+      ],
+      "propositions": [
+        "CCM-PP12",
+        "CCM-PP15"
+      ]
+    },
+    {
+      "id": "CCM-CC6",
+      "cause": "A qualified second source",
+      "effect": "Lower supply risk",
+      "mechanism": "Redundancy when one site is disrupted",
+      "conditions": "Second source covered by the filing",
+      "evidence_types": [
+        "observational"
+      ],
+      "stated_by": [
+        "CCM-PP19"
+      ],
+      "propositions": [
+        "CCM-PP18"
+      ]
+    },
+    {
+      "id": "CCM-CC7",
+      "cause": "Perceived shortage",
+      "effect": "Orders and revenue overshoot, then fall",
+      "mechanism": "Buyers order above use and build stock, then consume it",
+      "conditions": "Many buyers act at once",
+      "evidence_types": [
+        "theoretical",
+        "observational"
+      ],
+      "stated_by": [
+        "CCM-PP21",
+        "CCM-PP22"
+      ],
+      "propositions": [
+        "CCM-PP18",
+        "CCM-PP20",
+        "CCM-PP23"
+      ],
+      "limited_by": [
+        "CCM-PP27"
+      ]
+    },
+    {
+      "id": "CCM-CC8",
+      "cause": "Variation in raw material lots",
+      "effect": "Change in glycosylation and other quality attributes",
+      "mechanism": "Trace metals act on glycosylation enzymes",
+      "conditions": "Trace elements not tightly controlled",
+      "evidence_types": [
+        "observational"
+      ],
+      "stated_by": [
+        "CCM-PP24"
+      ],
+      "propositions": []
+    },
+    {
+      "id": "CCM-CC9",
+      "cause": "Change notification under a quality agreement",
+      "effect": "The buyer assesses a supplier change before it reaches the process",
+      "mechanism": "The buyer learns of the change in time to judge its reporting category",
+      "conditions": "The agreement covers the change",
+      "evidence_types": [
+        "theoretical"
+      ],
+      "stated_by": [
+        "CCM-PP25"
+      ],
+      "propositions": [
+        "CCM-PP01",
+        "CCM-PP26"
+      ]
+    }
+  ],
+  "pattern_relationships": [
+    {
+      "id": "CCM-REL1",
+      "from": "CCM-P1",
+      "type": "composes with",
+      "to": "CCM-P3",
+      "derivation": "CCM-CC1 makes adding a source costly once no further clinical studies are planned, so a second source qualified earlier costs less.",
+      "claims": [
+        "CCM-CC1",
+        "CCM-CC6"
+      ],
+      "cases": [
+        "CCM-C3"
+      ],
+      "marker": "inferred"
+    },
+    {
+      "id": "CCM-REL2",
+      "from": "CCM-P1",
+      "type": "composes with",
+      "to": "CCM-P5",
+      "derivation": "A process fixed for the final studies stays stable only if its inputs do not drift; CCM-CC9 lets the buyer catch drift that CCM-CC8 would cause.",
+      "claims": [
+        "CCM-CC8",
+        "CCM-CC9"
+      ],
+      "cases": [],
+      "marker": "inferred"
+    },
+    {
+      "id": "CCM-REL3",
+      "from": "CCM-P3",
+      "type": "conflicts with",
+      "to": "CCM-P1",
+      "actor": "supplier",
+      "derivation": "The buyer's second source weakens the switching cost on which CCM-CC2 rests. The conflict is between the buyer's and the supplier's interests, not within one actor.",
+      "claims": [
+        "CCM-CC2",
+        "CCM-CC6"
+      ],
+      "cases": [
+        "CCM-C3"
+      ],
+      "marker": "hypothetical"
+    },
+    {
+      "id": "CCM-REL4",
+      "from": "CCM-P3",
+      "type": "creates the problem of",
+      "to": "CCM-P4",
+      "derivation": "Order splitting and safety stock, taken by many buyers at once, are the cause in CCM-CC7.",
+      "claims": [
+        "CCM-CC6",
+        "CCM-CC7"
+      ],
+      "cases": [
+        "CCM-C2"
+      ],
+      "marker": "inferred"
+    },
+    {
+      "id": "CCM-REL5",
+      "from": "CCM-P5",
+      "type": "composes with",
+      "to": "CCM-P2",
+      "derivation": "Notification covers a supplier's change to animal-derived components, which CCM-P2 depends on.",
+      "claims": [
+        "CCM-CC9",
+        "CCM-CC4"
+      ],
+      "cases": [],
+      "marker": "inferred"
+    }
+  ],
+  "cases": [
+    {
+      "id": "CCM-C1",
+      "kind": "actual",
+      "scenario": "Genzyme, Allston, 2009: Vesivirus 2117 in a CHO bioreactor, reportedly from nutrient medium.",
+      "propositions": [
+        "CCM-PP14",
+        "CCM-PP15",
+        "CCM-PP16"
+      ],
+      "patterns": [
+        {
+          "pattern": "CCM-P2",
+          "arrangement": "unknown",
+          "score": "not scored"
+        }
+      ],
+      "claims": [
+        {
+          "claim": "CCM-CC5",
+          "result": "supports"
+        }
+      ],
+      "expected": "Under CCM-CC5, a contamination at a single-site product causes a shortage.",
+      "observed": "Shutdown, shortages of 2 products, EMA rationing, competitors' drugs offered early.",
+      "notes": "Supports CCM-CC5. Does not test CCM-P2's arrangement: the opened sources do not say whether the media were treated. The contamination stopped the buyer's own plant, so a second media source (CCM-P3) would not have prevented the shortage."
+    },
+    {
+      "id": "CCM-C2",
+      "kind": "actual",
+      "scenario": "Bioprocess suppliers, 2021 to 2023.",
+      "propositions": [
+        "CCM-PP18",
+        "CCM-PP20",
+        "CCM-PP21",
+        "CCM-PP27"
+      ],
+      "patterns": [
+        {
+          "pattern": "CCM-P3",
+          "arrangement": "present",
+          "score": "not scored"
+        },
+        {
+          "pattern": "CCM-P4",
+          "arrangement": "unknown",
+          "score": "not scored"
+        }
+      ],
+      "claims": [
+        {
+          "claim": "CCM-CC7",
+          "result": "partial"
+        }
+      ],
+      "expected": "Under CCM-CC7, orders exceed use during the shortage, then fall while use holds.",
+      "observed": "Pandemic growth of 27% a year, then orders down 17% and Danaher bioprocess revenue down about 20%.",
+      "notes": "Consistent with CCM-CC7, but demand also fell as vaccine programmes ended (CCM-PP27). No consumption data was opened."
+    },
+    {
+      "id": "CCM-C3",
+      "kind": "hypothetical",
+      "scenario": "A developer enters phase 3 with a custom medium made at 1 supplier site and wants a second supplier.",
+      "patterns": [
+        {
+          "pattern": "CCM-P1",
+          "arrangement": "stipulated",
+          "score": "supports"
+        },
+        {
+          "pattern": "CCM-P3",
+          "arrangement": "stipulated",
+          "score": "not scored"
+        },
+        {
+          "pattern": "CCM-P5",
+          "arrangement": "stipulated",
+          "score": "not scored"
+        }
+      ],
+      "claims": [
+        {
+          "claim": "CCM-CC1",
+          "result": "passes"
+        }
+      ],
+      "expected": "Adding the source now needs a comparability exercise as thorough as for an approved product; after approval it may need a PAS. Qualifying a second site of the same supplier before filing costs less.",
+      "notes": "Passes against CCM-CC1. Untested against real outcomes."
+    }
+  ],
+  "reasoning_tool": {
+    "rules": [
+      {
+        "id": "CCM-T1",
+        "pattern": "CCM-P1",
+        "rule": "If no further clinical studies are planned and the medium or its supply terms are not fixed, flag that a change will need a full comparability exercise.",
+        "inputs": [
+          "Clinical development plan",
+          "Medium and supply agreement status"
+        ]
+      },
+      {
+        "id": "CCM-T2",
+        "pattern": "CCM-P2",
+        "rule": "Every medium entering a production bioreactor has a barrier treatment or is free of animal-derived components; otherwise flag.",
+        "inputs": [
+          "Media list per bioreactor",
+          "Treatment records",
+          "Composition records"
+        ]
+      },
+      {
+        "id": "CCM-T3",
+        "pattern": "CCM-P3",
+        "rule": "For a commercial product, a medium made at 1 site is flagged; a second source counts only if test batches showed equivalence and the filing covers it.",
+        "inputs": [
+          "Supplier sites per medium",
+          "Qualification batch results",
+          "Filing contents"
+        ]
+      },
+      {
+        "id": "CCM-T4",
+        "pattern": "CCM-P5",
+        "rule": "Each medium has a quality agreement with change notification.",
+        "inputs": [
+          "Quality agreements per medium"
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "pattern": "CCM-P4",
+        "reason": "Whether orders reflect use is a causal question that needs data, not a check of whether rules were followed."
+      }
+    ],
+    "limits": "A pass on rules CCM-T1 to CCM-T4 says the buyer follows the patterns. It does not say that following them prevents shortages, which is what the causal claims assert."
+  },
+  "review": {
+    "open_questions": [
+      "The stated_by lists were chosen from the propositions the worked example cited. Check that CCM-PP19 and CCM-PP25 state the cause and effect of CCM-CC6 and CCM-CC9, not only the practice.",
+      "Concepts CCM-K06 to CCM-K11 are marked as source wording, but the terms were not checked against the sources' own words.",
+      "Locators were not recorded for 14 propositions in the worked example; they are marked unconfirmed."
+    ],
+    "least_sure": [
+      "CCM-PP03",
+      "CCM-CC6",
+      "CCM-P4",
+      "CCM-REL3"
+    ],
+    "decisions": [
+      {
+        "on": "2026-12-20",
+        "by": "Ivan Jureta",
+        "decision": "CCM-CC2 stays a hypothesis until a source states it and is not part of the rationale of CCM-P1.",
+        "affects": [
+          "CCM-CC2",
+          "CCM-P1"
+        ]
+      },
+      {
+        "on": "2026-12-20",
+        "by": "Ivan Jureta",
+        "decision": "CCM-P4 counts as a candidate pattern: its problem is documented and its arrangement is marked inferred.",
+        "affects": [
+          "CCM-P4"
+        ]
+      },
+      {
+        "on": "2026-12-20",
+        "by": "Ivan Jureta",
+        "decision": "CCM-K05 uses the guidance's own condition, no further clinical studies planned, in place of the coined term regulatory lock.",
+        "affects": [
+          "CCM-K05",
+          "CCM-P1"
+        ]
+      },
+      {
+        "on": "2026-12-20",
+        "by": "Ivan Jureta",
+        "decision": "Supplier publications count towards evidence strength; their authors' interest is noted.",
+        "affects": [
+          "CCM-S10",
+          "CCM-S11",
+          "CCM-S12"
+        ]
+      },
+      {
+        "on": "2026-12-20",
+        "by": "Ivan Jureta",
+        "decision": "CCM-PP03 stays unconfirmed until the reporting category is read from the PDF.",
+        "affects": [
+          "CCM-PP03"
+        ]
+      },
+      {
+        "on": "2026-12-20",
+        "by": "Ivan Jureta",
+        "decision": "A causal claim that limits a pattern lowers the pattern by one grade. CCM-P3, limited by CCM-CC1, is weak.",
+        "affects": [
+          "CCM-P3"
+        ]
+      },
+      {
+        "on": "2026-12-20",
+        "by": "Ivan Jureta",
+        "decision": "The stated_by links of CCM-CC6 and CCM-CC9 stay unconfirmed against CCM-S10 and CCM-S12 for now.",
+        "affects": [
+          "CCM-CC6",
+          "CCM-CC9"
+        ]
+      }
+    ]
+  }
+}
