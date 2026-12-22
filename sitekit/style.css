@@ -29,6 +29,10 @@ code { font-size: .9em; }
    On narrow screens, a table of 4 or more columns gives each column a minimum width,
    and its main text column a wider one, so cell text does not break into many lines. */
 .table:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.sort { font: inherit; font-weight: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; cursor: pointer; }
+button.sort::after { content: " \2195"; }
+[aria-sort=ascending] button.sort::after { content: " \2191"; }
+[aria-sort=descending] button.sort::after { content: " \2193"; }
 th:first-child, td:first-child { white-space: nowrap; }
 @media (max-width: 760px) {
   table.wide th, table.wide td { min-width: 7.5rem; }

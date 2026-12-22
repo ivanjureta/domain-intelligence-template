@@ -25,6 +25,7 @@ Some links in these files point to framework documents that are not in this skil
 
 - **"Build a DIF domain on [topic]"** or **"Use DIF for [topic]"**: build a new domain. Follow [AGENTS.md](AGENTS.md) from "Before you start".
 - **"Improve", "update" or "expand" a domain**: run 1 cycle of the improvement loop, as in [the loop section of AGENTS.md](AGENTS.md#improve-an-existing-domain-the-loop).
+- **"Go deeper on", "research further" or "which items are thin"**: run `python patterns.py depth patterns.json` and follow [the section on researching 1 item further in AGENTS.md](AGENTS.md#research-1-item-further).
 - **"Check" a domain**: run the checker on its patterns.json and explain the errors, gaps and grades in plain words.
 - **"Build the website", "publish" or "share" a domain**: follow [the publishing section of AGENTS.md](AGENTS.md#publish-a-domain). Run `patterns.py site` only when asked, and publish only when the user decides to.
 
@@ -61,6 +62,7 @@ These come from the core and the owner's review rules. They are easy to get wron
 - Cite only sources you opened. A proposition marked read needs the source and a locator. If you couldn't confirm the passage, set `locator_checked` to false.
 - An inferred causal claim stays a hypothesis until a source states it. Keep it out of every rationale and list it under the pattern's `hypotheses`.
 - A pattern counts when its problem is documented and its arrangement is inferred, as long as the arrangement is marked inferred.
+- Log how you found each source and the citation links you saw, as you go. Research depth is computed from that log, it can't be rebuilt later, and it never changes a grade.
 - Use a source's own wording for a concept. A coined term needs a reason.
 - An author's interest is recorded, not penalized.
 - Every pattern starts as a candidate. Only a named person marks a pattern reviewed. Never mark one reviewed yourself, and never mark a ruling accepted.
@@ -68,4 +70,4 @@ These come from the core and the owner's review rules. They are easy to get wron
 
 ## Hand over
 
-End every run with a short report to the user: the patterns and their grades, the hypotheses you kept out of rationales, the gaps the checker still reports, and the open questions for the reviewer. Say plainly what the grades mean: they describe the evidence for why an arrangement works, not that the pattern is widespread or that it produces good outcomes everywhere.
+End every run with a short report to the user: the patterns, their grades and their research depth, the hypotheses you kept out of rationales, the gaps the checker still reports, and the open questions for the reviewer. Say plainly what the grades mean: they describe the evidence for why an arrangement works, not that the pattern is widespread or that it produces good outcomes everywhere.

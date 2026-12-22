@@ -193,6 +193,8 @@ class Site:
         self.claims = {c['id']: c for c in d['causal_claims']}
         self.grade = {c['id']: P.claim_strength(d, c) for c in d['causal_claims']}
         self.pgrade = {p['id']: P.pattern_strength(d, p) for p in d['patterns']}
+        self.steps = P.source_steps(d)
+        self.depth = P.depths(d)
         known = sorted(self.items, key=len, reverse=True)
         self.id_re = re.compile(r'(?<![\w-])(' + '|'.join(map(re.escape, known)) + r')(?![\w-])') if known else None
         self.backlinks = self._backlinks()
@@ -267,8 +269,61 @@ class Site:
                 'absent': f'Added after release {v}; not released yet.'}[state]
         return head
 
+    def depth_cell(self, x):
+        """A cell with the short research depth and the key the page sorts it by."""
+        a, b, c = P.depth_key(x)
+        return f'<span data-sort="{a * 10**6 + (b + 1) * 10**4 + min(c, 9999)}">{P.depth_short(x)}</span>'
+
+    def depth_section(self, i):
+        """(HTML, Markdown) of the sources an item rests on, how each was found, and the links not followed."""
+        x = self.depth.get(i)
+        if not x or 'sources' in self.excluded:
+            return '', ''
+        head = ['Source', 'Citation', 'How it was found', 'Step', 'Read', 'Links checked']
+        gone = 'not recorded'
+        rows = [[t['source'], t['citation'] + ('' if t['used'] else ' (opened on the way, not used by this item)'),
+                 t['found_by'] or gone, gone if t['step'] is None else str(t['step']), t['access'] or gone,
+                 ', '.join(t['links_checked']) or ('none' if x['links_recorded'] else gone)] for t in x['trail']]
+        intro = ('The sources this item rests on, and how the research reached them. A source found by a search, or supplied, is step 0. '
+                 'A source reached by following a citation link is 1 step further than the source it was reached from.')
+        out, md = f'<h2>Sources and research trail</h2><p>{intro}</p>', ['## Sources and research trail', '', intro, '']
+        out += table_html(head, [[self.html_text(c) for c in r] for r in rows])
+        md += [P.table(head, [[self.md_text(c) for c in r] for r in rows]), '']
+        if len(x['by_step']) > 1:
+            text = 'Sources opened at each step, and how many of them this item uses: ' + \
+                '; '.join(f"step {s['step']}, {s['opened']} opened, {s['used']} used" for s in x['by_step']) + \
+                '. When later steps add few used sources, more research may add little.'
+            out += f'<p>{text}</p>'
+            md += [text, '']
+        out += '<h3>Citation links not followed</h3>'
+        md += ['### Citation links not followed', '']
+        if not x['links_recorded']:
+            text = 'Citation links were not recorded for these sources, so how many remain is unknown.'
+        elif not x['unfollowed']:
+            text = 'None of the links found remains to be followed.' if x['links_found'] else 'The research found no citation links that bear on the scope.'
+        else:
+            text = 'Further research on this item can start here.'
+        out += f'<p>{text}</p>'
+        md += [text, '']
+        if x['unfollowed']:
+            def line(u, ids, name):
+                a, b = (ids(u['from']), name) if u['direction'] == 'cites' else (name, ids(u['from']))
+                return f'{a} cites {b}' + (f" ({ids(u['note'])})" if u.get('note') else '')
+            safe = lambda u: re.match(r'^https?://', u.get('url', ''))
+            out += '<ul>' + ''.join('<li>' + line(u, self.html_text, f'<a href="{html.escape(u["url"])}">{html.escape(u["work"])}</a>'
+                                                  if safe(u) else html.escape(u['work'])) + '</li>' for u in x['unfollowed']) + '</ul>'
+            md += ['- ' + line(u, self.md_text, f"[{u['work']}]({u['url']})" if safe(u) else u['work']) for u in x['unfollowed']] + ['']
+        return out, '\n'.join(md)
+
     def status_notes(self, coll, x):
         """Notes that keep a reader from taking a candidate for a finding."""
+        n = self.grade_notes(coll, x)
+        if x['id'] in self.depth:
+            # Beside the evidence strength, which is the first note where an item has one, and never part of it.
+            n.insert(1 if coll in ('patterns', 'claims') else 0, f"Research depth: {P.depth_text(self.depth[x['id']])}.")
+        return n
+
+    def grade_notes(self, coll, x):
         n = []
         if coll == 'patterns':
             g = self.pgrade[x['id']]
@@ -405,6 +460,12 @@ class Site:
                 r.append(('Currency', f"{c.get('status', '')}, checked {c.get('checked_on', '')}" + (f". {c['note']}" if c.get('note') else '')))
             if x.get('notes'):
                 r.append(('Notes', x['notes']))
+            if x.get('found_by') or x['id'] in self.steps:
+                r.append(('How it was found', x.get('found_by', 'not recorded') + (f", step {self.steps[x['id']]}" if x['id'] in self.steps else '')))
+            links = [y for y in d.get('citation_links', []) if y['from'] == x['id']]
+            if links or x.get('links_checked'):
+                r.append(('Citation links found', [('cites ' if y['direction'] == 'cites' else 'is cited by ') + y['work'] +
+                                                   (f" (followed: {y['source']})" if y.get('source') else ' (not followed)') for y in links]))
             read = [p['id'] for p in d['propositions'] if p.get('source') == x['id']]
             r.append(('Propositions read from it', ', '.join(read) or 'None'))
             return r
@@ -500,6 +561,8 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
             rec['computed'] = {'strength': self.pgrade[x['id']], 'claims': {i: self.grade[i] for i in x['rationale'] + x.get('hypotheses', []) if i in self.grade}}
         if coll == 'claims':
             rec['computed'] = {'strength': self.grade[x['id']]}
+        if x['id'] in self.depth:
+            rec['research_depth'] = {'summary': P.depth_text(self.depth[x['id']]), **self.depth[x['id']]}
         return rec
 
     def item_pages(self):
@@ -514,6 +577,8 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                 rows = self.rows(coll, x)
                 main = (''.join(f'<p class="note">{self.html_text(n)}</p>' for n in notes) +
                         '<dl>' + ''.join(f'<dt>{html.escape(k)}</dt><dd>{self.value_html(v)}</dd>' for k, v in rows) + '</dl>')
+                trail_html, trail_md = self.depth_section(i)
+                main += trail_html
                 refs = sorted(self.backlinks.get(i, ()))
                 grouped = {}
                 for j in refs:
@@ -523,6 +588,7 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                         + (f'<dt>Status</dt><dd>{html.escape(x.get("status", ""))}</dd>' if x.get('status') else '')
                         + (f'<dt>Evidence strength</dt><dd>{self.pgrade[i]}</dd>' if coll == 'patterns' else '')
                         + (f'<dt>Evidence strength</dt><dd>{self.grade[i]}</dd>' if coll == 'claims' else '')
+                        + (f'<dt>Research depth</dt><dd>{P.depth_short(self.depth[i])}</dd>' if i in self.depth else '')
                         + f'<dt>Release</dt><dd>{html.escape(rel)}</dd>'
                         + f'<dt>Permanent address</dt><dd><a href="{self.url("id/" + i + "/")}">{self.url("id/" + i + "/")}</a></dd>'
                         + f'<dt>Other formats</dt><dd><a href="{self.url(path.rstrip("/") + ".md")}">Markdown</a> · <a href="{self.url(path.rstrip("/") + ".json")}">JSON</a></dd></dl>')
@@ -535,6 +601,8 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                 md += [f'> {self.md_text(n)}' for n in notes] + ([''] if notes else [])
                 for k, v in rows:
                     md += [f'**{k}:** {self.value_md(v)}', '']
+                if trail_md:
+                    md += [trail_md, '']
                 if refs:
                     md += ['**Mentioned in:** ' + ', '.join(self.md_text(j) for j in refs), '']
                 md_text = '\n'.join(md)
@@ -549,7 +617,8 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                 self.write(f'id/{i}.md', md_text)
                 self.write(f'id/{i}.json', json.dumps(rec, indent=2, ensure_ascii=False) + '\n')
                 self.index.append({k: rec[k] for k in ('id', 'collection', 'kind', 'title')} |
-                                  {'status': x.get('status', x.get('marker', x.get('kind', ''))), 'addresses': rec['addresses']})
+                                  {'status': x.get('status', x.get('marker', x.get('kind', ''))), 'addresses': rec['addresses']} |
+                                  ({'research_depth': P.depth_short(self.depth[i])} if i in self.depth else {}))
                 text = ' '.join(str(v) if not isinstance(v, list) else ' '.join(v) for _, v in rows)
                 self.search.append({'id': i, 'collection': coll, 'title': title, 'url': target, 'text': ' '.join(text.split())})
 
@@ -577,16 +646,18 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
             items = get(d)
             head = ['Id', singular, 'Status']
             if coll == 'patterns':
-                head = ['Id', 'Pattern', 'Evidence strength', 'Arrangement', 'Status']
+                head = ['Id', 'Pattern', 'Evidence strength', 'Research depth', 'Arrangement', 'Status']
             if coll == 'claims':
-                head = ['Id', 'Effect', 'Evidence strength', 'Evidence types']
+                head = ['Id', 'Effect', 'Evidence strength', 'Research depth', 'Evidence types']
+            if coll in ('concepts', 'pattern-relationships'):
+                head = ['Id', singular, 'Research depth', 'Status']
             rows = []
             for x in items:
                 link = f'<a href="{self.url(self.item_path(x["id"]))}">{x["id"]}</a>'
                 if coll == 'patterns':
-                    rows.append([link, html.escape(x['name']), self.pgrade[x['id']], x['arrangement']['marker'], x['status']])
+                    rows.append([link, html.escape(x['name']), self.pgrade[x['id']], self.depth_cell(self.depth[x['id']]), x['arrangement']['marker'], x['status']])
                 elif coll == 'claims':
-                    rows.append([link, html.escape(shorten(x['effect'])), self.grade[x['id']], ', '.join(x['evidence_types'])])
+                    rows.append([link, html.escape(shorten(x['effect'])), self.grade[x['id']], self.depth_cell(self.depth[x['id']]), ', '.join(x['evidence_types'])])
                 elif coll == 'sources':
                     st = ', '.join(v for v in (x.get('status', 'used'), x.get('currency', {}).get('status'),
                                                f"read: {x['access']}" if x.get('access') else None) if v)
@@ -596,7 +667,8 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                     st = x.get('status') or x.get('marker') or x.get('kind') or ''
                     if coll == 'propositions' and x.get('locator_checked') is False:
                         st += ', locator unconfirmed'
-                    rows.append([link, self.html_text(title_of(coll, x)), html.escape(st)])
+                    rows.append([link, self.html_text(title_of(coll, x))] +
+                                ([self.depth_cell(self.depth[x['id']])] if x['id'] in self.depth else []) + [html.escape(st)])
             intro = {
                 'patterns': 'What actors do about a recurring problem, and when. A pattern is as strong as its weakest causal claim.',
                 'problems': 'Recurring situations that 2 or more sources describe.',
@@ -609,11 +681,18 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                 'rules': 'Rules derived from pattern requirements, to check records against the patterns.',
                 'review': 'Open questions for the reviewer, review decisions and rulings.',
             }[coll]
+            if 'Research depth' in head:
+                intro += ' Research depth says how far the research on an item went, not how strong its evidence is.'
             main = f'<p>{intro}</p>' + table_html(head, rows)
             md = [f'# {label}', '', intro, '', P.table(head, [[re.sub('<[^>]+>', '', str(c)) for c in r] for r in rows])]
             if coll == 'concepts' and d['relationships']:
-                rel = [[self.html_text(y['from']), html.escape(y['type']), self.html_text(y['to'])] for y in d['relationships']]
-                main += '<h2>Relationships between concepts</h2>' + table_html(['From', 'Type', 'To'], rel)
+                about = 'A relationship has no source of its own, so its research depth covers the sources of the 2 concepts it links.'
+                rhead = ['From', 'Type', 'To', 'Research depth']
+                of = lambda y: P.research_depth(d, P.item_sources(d, y['from']) + P.item_sources(d, y['to']), self.steps)
+                rel = [[self.html_text(y['from']), html.escape(y['type']), self.html_text(y['to']), self.depth_cell(of(y))] for y in d['relationships']]
+                main += f'<h2>Relationships between concepts</h2><p>{about}</p>' + table_html(rhead, rel)
+                md += ['', '## Relationships between concepts', '', about, '',
+                       P.table(rhead, [[y['from'], y['type'], y['to'], P.depth_short(of(y))] for y in d['relationships']])]
             if coll == 'rules':
                 tool = d['reasoning_tool']
                 if tool['excluded']:
@@ -665,6 +744,12 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
 <ul><li><strong>Strong:</strong> experimental evidence, or a type that counts as experimental.</li>
 <li><strong>Moderate:</strong> observational evidence from 2 or more independent sources.</li>
 <li><strong>Weak:</strong> anything else, such as 1 source or guidance only.</li></ul>
+<h2>Research depth</h2>
+<p>Research depth says how far the research behind an item went. It does not change the evidence strength: deep research can still find weak evidence.</p>
+<ul><li><strong>Sources:</strong> how many sources the item rests on, and how many were read in full.</li>
+<li><strong>Steps:</strong> how many citation links away from the search results the research went. Sources found by a search, or supplied, are step 0.</li>
+<li><strong>Links followed:</strong> how many of the citation links found were followed. It counts only the links the research found and logged, not all the literature.</li>
+<li><strong>Not recorded:</strong> the research did not log this. It does not mean 0.</li></ul>
 <h2>Status</h2>
 <ul><li><strong>Candidate:</strong> written, not yet through every check.</li>
 <li><strong>Checked:</strong> the whole domain file passes every check. A check tests structure and links; it cannot tell whether a pattern is sound.</li>
@@ -691,6 +776,7 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
 <ul><li><a href="{self.url('llms.txt')}">llms.txt</a>: an index of the domain for agents</li>
 <li><a href="{self.url('llms-full.txt')}">llms-full.txt</a>: every pattern with its rationale, and every definition, in 1 file</li>
 <li><a href="{self.url('data/index.json')}">data/index.json</a>: every identifier with its title, status and addresses</li>
+<li><a href="{self.url('data/research-depth.json')}">data/research-depth.json</a>: how far the research on each pattern, concept, causal claim and pattern relationship went, thinnest first, with the citation links not yet followed</li>
 <li><a href="{self.url('data/search.json')}">data/search.json</a>: search records</li>
 <li><a href="{self.url('data/domain.json')}">data/domain.json</a>: the working domain file</li>
 <li><a href="{self.url('data/releases/index.json')}">data/releases/index.json</a>: the releases and their checksums</li></ul>
@@ -725,6 +811,7 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                                       for j in c['stated_by'] if j in props]}
             out[p['id']] = {
                 'id': p['id'], 'name': p['name'], 'strength': self.pgrade[p['id']], 'status': p['status'],
+                'research_depth': {'summary': P.depth_text(self.depth[p['id']]), **self.depth[p['id']]},
                 'problem': problems.get(p['problem'], {}).get('statement'), 'scenario': p['scenario'],
                 'arrangement': p['arrangement'], 'requirement': p['requirement'], 'forces': p['forces'],
                 'rationale': [claim(i) for i in p['rationale'] if i in self.claims],
@@ -755,11 +842,12 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                  f"- [How to read this domain]({self.abs('how-to-read/index.md')}): markers, grades and status",
                  f"- [All patterns and definitions in 1 file]({self.abs('llms-full.txt')})",
                  f"- [Identifiers and addresses]({self.abs('data/index.json')})",
+                 f"- [Research depth]({self.abs('data/research-depth.json')}): how far the research on each item went, thinnest first, with the citation links not yet followed",
                  f"- [Search records]({self.abs('data/search.json')})",
                  f"- [Releases]({self.abs('data/releases/index.json')})" + (f', latest {latest}' if latest else ', none yet'),
                  '', '## Collections', '']
         lines += [f"- [{LABELS[c]}]({self.abs(c + '/index.md')}): {len(get(d))} items" for c, _, _, get in COLLECTIONS if c not in self.excluded]
-        lines += ['', '## Patterns', ''] + [f"- [{p['id']}]({self.abs(self.item_path(p['id']).rstrip('/') + '.md')}): {p['name']} ({self.pgrade[p['id']]}, {p['status']})" for p in d['patterns']]
+        lines += ['', '## Patterns', ''] + [f"- [{p['id']}]({self.abs(self.item_path(p['id']).rstrip('/') + '.md')}): {p['name']} (evidence {self.pgrade[p['id']]}, {p['status']}; research depth {P.depth_short(self.depth[p['id']])})" for p in d['patterns']]
         self.write('llms.txt', '\n'.join(lines) + '\n')
         full = [f"# {t['name']}", '', f'Terms: {self.s["terms"]}', '']
         for p in d['patterns']:
@@ -780,6 +868,12 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
         self.write('llms-full.txt', '\n'.join(full) + '\n')
         self.write('data/index.json', json.dumps({'domain': t['name'], 'prefix': self.prefix, 'dif': d.get('dif'), 'latest_release': latest,
                                                   'unreleased_changes': self.unreleased, 'terms': self.s['terms'], 'items': self.index}, indent=2, ensure_ascii=False) + '\n')
+        shown = [i for i in sorted(self.depth, key=lambda i: P.depth_key(self.depth[i])) if i in self.items]
+        hide = ('trail', 'unfollowed') if 'sources' in self.excluded else ()
+        self.write('data/research-depth.json', json.dumps(
+            {'domain': t['name'], 'note': 'How far the research on each item went, thinnest first. It is not a measure of evidence strength. null means not recorded.',
+             'items': [{'id': i, 'collection': self.items[i][0], 'title': title_of(*self.items[i]), 'summary': P.depth_text(self.depth[i]),
+                        **{k: v for k, v in self.depth[i].items() if k not in hide}} for i in shown]}, indent=2, ensure_ascii=False) + '\n')
         self.write('data/search.json', json.dumps(self.search, ensure_ascii=False) + '\n')
         self.write('data/explain.json', json.dumps(explain, ensure_ascii=False) + '\n')
         self.write('data/domain.json', json.dumps(d, indent=2, ensure_ascii=False) + '\n')
@@ -828,8 +922,9 @@ When a question falls within the domain's scope:
 2. Answer with the pattern's arrangement, requirement and forces. Cite identifiers such as {self.d['patterns'][0]['id'] if self.d['patterns'] else self.prefix + 'P1'}{f", with their permanent addresses under {self.s['base_url'].rstrip('/')}{self.url('id/')}" if self.s.get('base_url') else ''}.
 3. Give the reasons: the causal claims in the rationale, their evidence strength, and the propositions and sources that state them.
 4. Say what limits the pattern, which hypotheses sit beside it, and which actual cases contradict it.
-5. When the user has records, apply the rules of the reasoning tool by hand, and say what a pass does not show.
-6. Never present a candidate or checked pattern as reviewed, an inferred proposition as read, a hypothesis as a claim, or a hypothetical case as an actual one.
+5. When the user asks which items need more research, use `research_depth` in `domain/explain.json`: sources, steps and citation links not followed. Keep it apart from evidence strength. "Not recorded" does not mean 0.
+6. When the user has records, apply the rules of the reasoning tool by hand, and say what a pass does not show.
+7. Never present a candidate or checked pattern as reviewed, an inferred proposition as read, a hypothesis as a claim, or a hypothetical case as an actual one.
 
 If the question falls outside the scope, say so. The scope is in the domain file under `topic`.
 '''

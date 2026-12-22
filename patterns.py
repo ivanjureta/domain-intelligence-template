@@ -4,6 +4,7 @@
     python patterns.py render patterns.json [-o PATTERNS.md]
     python patterns.py init FOLDER --topic "..." --prefix ABC-
     python patterns.py fingerprint patterns.json PATTERN-ID
+    python patterns.py depth patterns.json [ITEM-ID] [--json]
     python patterns.py site patterns.json [--settings site.json] [--out site] [--base-path /repo/]
     python patterns.py release patterns.json VERSION --summary "..."
 
@@ -225,6 +226,178 @@ def fingerprint(d, pattern):
     return hashlib.sha256(blob.encode('utf-8')).hexdigest()[:12]
 
 
+# ---------------------------------------------------------------- research depth
+#
+# Research depth says how far the research behind an item went. It never enters a grade.
+
+DEPTH_KINDS = ('patterns', 'concepts', 'causal_claims', 'pattern_relationships')
+DIRECTIONS = ('cites', 'cited by')
+
+
+def source_steps(d):
+    """Step of each source: 0 when found by search or supplied, else 1 more than the nearest source whose link led to it.
+
+    A source whose step cannot be worked out from the log is left out.
+    """
+    steps = {s['id']: 0 for s in d['sources'] if s.get('found_by') in ('search', 'supplied')}
+    known = {s['id'] for s in d['sources']}
+    frontier = list(steps)
+    while frontier:
+        reached = []
+        for x in d.get('citation_links', []):
+            if x['from'] in frontier and x.get('source') in known and x['source'] not in steps:
+                steps[x['source']] = steps[x['from']] + 1
+                reached.append(x['source'])
+        frontier = reached
+    return steps
+
+
+def item_sources(d, i):
+    """The sources an item rests on, sorted.
+
+    A pattern: the sources of its problem, and of the propositions behind its arrangement, competency
+    questions, causal claims and hypotheses. A causal claim: the sources of its propositions. A concept:
+    the source of its definition. A pattern relationship: the sources of its claims and of the actual
+    cases that apply it. An inferred proposition brings the sources it is derived from.
+    """
+    props = {p['id']: p for p in d['propositions']}
+    claims = {c['id']: c for c in d['causal_claims']}
+    found, seen = set(), set()
+
+    def prop(j):
+        if j in seen or j not in props:
+            return
+        seen.add(j)
+        if props[j].get('source'):
+            found.add(props[j]['source'])
+        for k in props[j].get('derived_from', []):
+            prop(k)
+
+    def claim(j):
+        c = claims.get(j, {})
+        for k in c.get('stated_by', []) + c.get('propositions', []) + c.get('limited_by', []):
+            prop(k)
+
+    for p in d['patterns']:
+        if p['id'] == i:
+            found |= {s['source'] for x in d['problems'] if x['id'] == p['problem'] for s in x['sources']}
+            for k in support(d, p)[1]:
+                prop(k)
+            for k in p.get('hypotheses', []):
+                claim(k)
+    claim(i)
+    found |= {c['source'] for c in d['concepts'] if c['id'] == i}
+    for x in d['pattern_relationships']:
+        if x['id'] == i:
+            for k in x['claims']:
+                claim(k)
+            for c in d['cases']:
+                if c['id'] in x['cases'] and c['kind'] == 'actual':
+                    for k in c.get('propositions', []):
+                        prop(k)
+    return sorted(found & {s['id'] for s in d['sources']})
+
+
+def research_depth(d, rests_on, steps=None):
+    """How far the research behind a set of sources went.
+
+    The trail is the sources, the sources on the citation paths that led to them, and the dead ends:
+    dropped sources reached by a link from the trail. The links counted start from a source on the trail.
+    """
+    steps = source_steps(d) if steps is None else steps
+    sources = {s['id']: s for s in d['sources']}
+    links = [x for x in d.get('citation_links', []) if x['from'] in sources]
+    trail = {i for i in rests_on if i in sources}
+    used = set(trail)
+    grew = True
+    while grew:
+        grew = False
+        for x in links:
+            to = x.get('source')
+            if to not in sources:
+                continue
+            # Back along a shortest path to a source found by search, then out to dead ends.
+            if to in trail and x['from'] not in trail and to in steps and steps.get(x['from']) == steps[to] - 1:
+                trail.add(x['from'])
+                grew = True
+            if x['from'] in trail and to not in trail and sources[to].get('status') == 'dropped':
+                trail.add(to)
+                grew = True
+    mine = [x for x in links if x['from'] in trail]
+    followed = [x for x in mine if x.get('source')]
+    checked = [i for i in trail if sources[i].get('links_checked') or any(x['from'] == i for x in mine)]
+    by_step = {}
+    for i in trail:
+        if i in steps:
+            row = by_step.setdefault(steps[i], {'step': steps[i], 'opened': 0, 'used': 0})
+            row['opened'] += 1
+            row['used'] += i in used
+    known = [steps[i] for i in trail if i in steps]
+    return {
+        'sources': len(used),
+        'full_text': sum(sources[i].get('access') == 'full text' for i in used),
+        'access_not_recorded': sum(not sources[i].get('access') for i in used),
+        'steps': max(known) if known else None,
+        'step_not_recorded': sum(i not in steps for i in used),
+        'links_recorded': bool(checked),
+        'sources_with_links_checked': sum(i in checked for i in used),
+        'links_found': len(mine) if checked else None,
+        'links_followed': len(followed) if checked else None,
+        'followed_by_direction': {k: sum(x['direction'] == k for x in followed) for k in DIRECTIONS} if checked else None,
+        'by_step': [by_step[k] for k in sorted(by_step)],
+        'trail': [{'source': i, 'citation': sources[i]['citation'], 'used': i in used, 'found_by': sources[i].get('found_by'),
+                   'step': steps.get(i), 'access': sources[i].get('access'),
+                   'links_checked': [k for k in DIRECTIONS if k in sources[i].get('links_checked', []) or
+                                     any(x['from'] == i and x['direction'] == k for x in mine)]}
+                  for i in sorted(trail, key=lambda i: (i not in used, steps.get(i, 99), i))],
+        'unfollowed': [{k: x[k] for k in ('from', 'direction', 'work', 'url', 'note') if x.get(k)} for x in mine if not x.get('source')],
+    }
+
+
+def plural(n, word):
+    return f'{n} {word}' if n == 1 else f'{n} {word}s'
+
+
+def depth_short(x):
+    """Research depth in a table cell, such as '8 sources, 2 steps'."""
+    if x['steps'] is None:
+        return plural(x['sources'], 'source') + ', steps not recorded'
+    return f"{plural(x['sources'], 'source')}, {'at least ' if x['step_not_recorded'] else ''}{plural(x['steps'], 'step')}"
+
+
+def depth_text(x):
+    """Research depth in 1 line: sources, full text, steps and links followed."""
+    n = x['sources']
+    out = [plural(n, 'source')]
+    if n and x['access_not_recorded'] == n:
+        out.append('full-text reading not recorded')
+    elif n:
+        out.append(f"{x['full_text']} read in full" +
+                   (f" ({x['access_not_recorded']} not recorded)" if x['access_not_recorded'] else ''))
+    if x['steps'] is None and not x['links_recorded']:
+        out.append('steps and citation links not recorded')
+        return ', '.join(out)
+    out.append('steps not recorded' if x['steps'] is None else depth_short(x).split(', ', 1)[1])
+    if not x['links_recorded']:
+        out.append('citation links not recorded')
+        return ', '.join(out)
+    out.append(f"{x['links_followed']} of {plural(x['links_found'], 'citation link')} followed" if x['links_found'] else 'no citation links found')
+    if x['sources_with_links_checked'] < n:
+        out.append(f"links checked for {x['sources_with_links_checked']} of {plural(n, 'source')}")
+    return ', '.join(out)
+
+
+def depth_key(x):
+    """Sort key, thinnest research first."""
+    return (x['sources'], -1 if x['steps'] is None else x['steps'], x['links_followed'] or 0)
+
+
+def depths(d):
+    """Research depth of every pattern, concept, causal claim and pattern relationship."""
+    steps = source_steps(d)
+    return {x['id']: research_depth(d, item_sources(d, x['id']), steps) for k in DEPTH_KINDS for x in d[k]}
+
+
 def present_stage(d):
     if d['pattern_relationships'] or d['cases'] or d['reasoning_tool']['rules'] or d['reasoning_tool']['excluded']:
         return 4
@@ -294,6 +467,29 @@ def check(d, stage=None):
         cur = s.get('currency', {})
         if cur.get('status') == 'superseded' and cur.get('superseded_by', '').strip() == '':
             r.error(s['id'], 'a superseded source names what superseded it in superseded_by')
+    # The research log. It never affects a grade, so an incomplete log is a warning.
+    links = d.get('citation_links', [])
+    logged = set()
+    for x in links:
+        where = f"citation link from {x['from']}"
+        refs(where, [x['from']] + ([x['source']] if x.get('source') else []), 'source')
+        if x.get('source') == x['from']:
+            r.error(where, 'links the source to itself')
+        for end in {('source', x.get('source')), ('work', x['work'].strip().casefold())}:
+            if end[1] and (x['from'], x['direction'], end) in logged:
+                r.error(where, f"{x['work']} is logged more than once as {x['direction']}")
+                break
+            logged.add((x['from'], x['direction'], end))
+    steps = source_steps(d)
+    for s in d['sources']:
+        if s.get('found_by') == 'citation':
+            if not any(x.get('source') == s['id'] for x in links):
+                r.error(s['id'], 'was found by citation, but no citation link leads to it')
+            elif s['id'] not in steps:
+                r.warn(s['id'], 'its step is unknown: the citation links to it do not start from a source found by search or supplied')
+    unlogged = [s['id'] for s in d['sources'] if not s.get('found_by')]
+    if unlogged and (links or len(unlogged) < len(d['sources'])):
+        r.warn('sources', 'research depth is incomplete, because found_by is missing for ' + ', '.join(unlogged))
     active = [p for p in d['problems'] if p['status'] == 'active']
     if not active:
         r.gap(1, 'topic', 'no recurring problem is recorded')
@@ -498,11 +694,12 @@ def check(d, stage=None):
 
 def summary(d):
     rows = []
+    depth = depths(d)
     claims = {c['id']: c for c in d['causal_claims']}
     for p in d['patterns']:
         rows.append(dict(
             id=p['id'], name=p['name'], strength=pattern_strength(d, p),
-            arrangement=p['arrangement']['marker'], status=p['status'],
+            arrangement=p['arrangement']['marker'], status=p['status'], research_depth=depth_text(depth[p['id']]),
             claims={i: claim_strength(d, claims[i]) for i in p['rationale'] + p.get('hypotheses', []) if i in claims}))
     return rows
 
@@ -568,14 +765,15 @@ def render(d):
 
 def draft(d):
     claims = {c['id']: c for c in d['causal_claims']}
+    depth = depths(d)
     t = d['topic']
     out = [f"# {t['name']}", '', 'Generated by `python patterns.py render`. Edit the JSON file, not this view.', '',
            '## Topic and scope', '', '**In scope:** ' + '; '.join(t['in_scope']), '',
            '**Out of scope:** ' + '; '.join(t['out_of_scope'])]
     if t.get('period'):
         out += ['', f"**Period:** {t['period']}"]
-    out += ['', '## Patterns', '', table(['Id', 'Pattern', 'Problem', 'Evidence strength', 'Arrangement', 'Status'],
-            [[p['id'], p['name'], p['problem'], pattern_strength(d, p), p['arrangement']['marker'], p['status']]
+    out += ['', '## Patterns', '', table(['Id', 'Pattern', 'Problem', 'Evidence strength', 'Research depth', 'Arrangement', 'Status'],
+            [[p['id'], p['name'], p['problem'], pattern_strength(d, p), depth_short(depth[p['id']]), p['arrangement']['marker'], p['status']]
              for p in d['patterns']])]
     for p in d['patterns']:
         qs = ' '.join(f"{q['id']}. {q['question']} Expected: {q['expected']}" +
@@ -589,6 +787,7 @@ def draft(d):
         if p.get('limited_by'):
             rows.append(['Limited by', ', '.join(p['limited_by'])])
         rows.append(['Evidence strength', pattern_strength(d, p)])
+        rows.append(['Research depth', depth_text(depth[p['id']])])
         out += ['', f"### {anchor(p['id'])}: {p['name']}", '', table(['Field', 'Content'], rows)]
     out += ['', '## Recurring problems', '', table(['Id', 'Problem', 'Who faces it', 'Sources', 'Status'],
             [[anchor(x['id']), x['statement'], ', '.join(x['faced_by']), ', '.join(s['source'] for s in x['sources']),
@@ -638,6 +837,11 @@ def draft(d):
                    (f" Read: {s['access']}." if s.get('access') else '') +
                    (f" Currency, checked {cur['checked_on']}: {cur['status']}" + (f" ({cur['note']})" if cur.get('note') else '') + '.' if cur else '') +
                    (f" Dropped: {s['dropped_reason']}" if s.get('status') == 'dropped' else ''))
+    if d.get('citation_links'):
+        out += ['', '## Citation links', '', 'The research log: works that a source cites, or that cite it. Research depth is computed from it.', '',
+                table(['From', 'Direction', 'Work', 'Followed'],
+                      [[x['from'], x['direction'], x['work'], x.get('source') or 'no' + (f" ({x['note']})" if x.get('note') else '')]
+                       for x in d['citation_links']])]
     return '\n'.join(out) + '\n'
 
 
@@ -721,6 +925,41 @@ def cmd_fingerprint(args):
     return 0
 
 
+def cmd_depth(args):
+    d = load(args.file)
+    r, _ = check(d)
+    if r.errors:
+        raise SystemExit(f'{len(r.errors)} errors in {args.file}; fix them first (patterns.py check).')
+    all_depths = depths(d)
+    if args.item:
+        if args.item not in all_depths:
+            raise SystemExit(f'{args.item} is not a pattern, concept, causal claim or pattern relationship in {args.file}')
+        x = all_depths[args.item]
+        if args.json:
+            print(json.dumps({'id': args.item, **x}, indent=2, ensure_ascii=False))
+            return 0
+        print(f'{args.item}: {depth_text(x)}\n')
+        print(table(['Source', 'Citation', 'Found by', 'Step', 'Read', 'Links checked', 'Used by the item'],
+                    [[t['source'], t['citation'], t['found_by'] or 'not recorded', 'not recorded' if t['step'] is None else t['step'],
+                      t['access'] or 'not recorded', ', '.join(t['links_checked']) or 'no', 'yes' if t['used'] else 'no'] for t in x['trail']]))
+        print(f"\nLinks not followed: {len(x['unfollowed'])}")
+        for u in x['unfollowed']:
+            print(f"  - {u['from']} {u['direction']} {u['work']}" + (f" ({u['note']})" if u.get('note') else ''))
+        return 0
+    order = sorted(all_depths, key=lambda i: depth_key(all_depths[i]))
+    if args.json:
+        print(json.dumps([{'id': i, **all_depths[i]} for i in order], indent=2, ensure_ascii=False))
+        return 0
+    print('Research depth, thinnest first. It measures how far the research went, not how strong the evidence is.')
+    for key in DEPTH_KINDS:
+        rows = [i for i in order if any(x['id'] == i for x in d[key])]
+        if rows:
+            print(f"\n{KINDS[key].capitalize()}s:")
+            for i in rows:
+                print(f'  {i} {depth_text(all_depths[i])}')
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='command', required=True)
@@ -742,6 +981,11 @@ def main(argv=None):
     f.add_argument('file')
     f.add_argument('pattern')
     f.set_defaults(run=cmd_fingerprint)
+    h = sub.add_parser('depth', help='show how far the research behind each item went, thinnest first')
+    h.add_argument('file')
+    h.add_argument('item', nargs='?', help='1 item, to see its sources and the links not followed')
+    h.add_argument('--json', action='store_true')
+    h.set_defaults(run=cmd_depth)
     import sitegen  # imported here because sitegen imports this module
     sitegen.add_commands(sub)
     args = ap.parse_args(argv)

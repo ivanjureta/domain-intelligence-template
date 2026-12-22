@@ -45,6 +45,8 @@ A run that finds nothing to change still records what it looked for. A search th
 | run-search | A saved watch search not run within the interval | Runs it and adds new material as candidates. |
 | close-gap | A stage gap | Closes it. |
 
+[Research depth](PATTERNS.md#13-research-depth) isn't in this list, because thin research isn't an error. When a user wants an item researched further, follow [the agent instructions for researching 1 item further](AGENTS.md#research-1-item-further).
+
 The order puts correctness before currency and currency before growth. A contradiction or a superseded source can make other work wrong, so it comes first.
 
 ## 3. Source watching
