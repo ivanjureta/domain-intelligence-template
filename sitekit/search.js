@@ -1,4 +1,33 @@
-// Search over data/search.json, for the search page of a DIF domain site. No other page uses it.
+// Scripts of a DIF domain site: sorting of table columns that carry sort keys, and the search page.
+
+// A column whose cells all carry data-sort gets a button in its heading. The first press puts the
+// smallest value first, so the items with the thinnest research come to the top.
+(function () {
+  for (const table of document.querySelectorAll(".table table")) {
+    const body = table.tBodies[0];
+    const rows = body ? [...body.rows] : [];
+    if (rows.length < 2) continue;
+    [...table.tHead.rows[0].cells].forEach((th, c) => {
+      const keys = new Map(rows.map((r) => [r, r.cells[c].querySelector("[data-sort]")]));
+      if ([...keys.values()].some((k) => !k)) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "sort";
+      button.append(...th.childNodes);
+      th.append(button);
+      th.setAttribute("aria-sort", "none");
+      button.addEventListener("click", () => {
+        const up = th.getAttribute("aria-sort") !== "ascending";
+        const value = (r) => Number(keys.get(r).dataset.sort);
+        rows.sort((a, b) => (up ? value(a) - value(b) : value(b) - value(a)));
+        th.setAttribute("aria-sort", up ? "ascending" : "descending");
+        body.append(...rows);
+      });
+    });
+  }
+})();
+
+// Search over data/search.json. Only the search page has the box it needs.
 (function () {
   const base = __BASE__;
   const box = document.getElementById("q");

@@ -12,7 +12,8 @@ const SUPPORTED = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const INSTRUCTIONS =
   "A pattern-first domain built with the Domain Intelligence Framework. Use find_patterns for a situation, " +
   "explain_pattern for a pattern's reasons, search for any item, get_item for a record and read_page for a page. " +
-  "Patterns are candidates unless their status is reviewed; cite identifiers and evidence strength. Terms: " + TERMS;
+  "Patterns are candidates unless their status is reviewed; cite identifiers and evidence strength. " +
+  "Research depth says how far the research on an item went, not how strong its evidence is; read_page of /patterns/ compares the patterns. Terms: " + TERMS;
 
 const str = (description) => ({ type: "string", description });
 const TOOLS = [
@@ -24,7 +25,7 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { path: str("Path of the page") }, required: ["path"] } },
   { name: "list_releases", description: "List the releases of the domain with their dates, summaries and checksums.",
     inputSchema: { type: "object", properties: {} } },
-  { name: "explain_pattern", description: "Explain a pattern: problem, scenario, arrangement, requirement, forces, its rationale traced to causal claims, propositions and sources, hypotheses, limits, cases, rules and relationships.",
+  { name: "explain_pattern", description: "Explain a pattern: problem, scenario, arrangement, requirement, forces, its rationale traced to causal claims, propositions and sources, hypotheses, limits, cases, rules and relationships. Also gives its research depth: how far the research went, and the citation links not yet followed.",
     inputSchema: { type: "object", properties: { id: str("Pattern identifier") }, required: ["id"] } },
   { name: "find_patterns", description: "Find the patterns whose scenario and problem match a described situation, ranked by shared words, each with its evidence strength and status.",
     inputSchema: { type: "object", properties: { situation: str("A description of the situation") }, required: ["situation"] } },
@@ -91,7 +92,7 @@ async function call(name, args, env, request) {
       const w = new Set(e.words);
       let s = 0;
       for (const x of q) if (w.has(x)) s++;
-      return { score: s, id: e.id, name: e.name, strength: e.strength, status: e.status, scenario: e.scenario, address: e.address };
+      return { score: s, id: e.id, name: e.name, strength: e.strength, research_depth: e.research_depth && e.research_depth.summary, status: e.status, scenario: e.scenario, address: e.address };
     }).filter((x) => x.score).sort((a, b) => b.score - a.score);
     return text({ patterns: ranked.slice(0, 8), note: "Ranked by shared words only. Read each pattern's scenario before you apply it.", terms: TERMS });
   }

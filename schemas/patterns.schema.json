@@ -88,6 +88,11 @@
         "rulings": {"type": "array", "items": {"$ref": "#/$defs/ruling"}}
       }
     },
+    "citation_links": {
+      "type": "array",
+      "description": "The research log: citation links between a source and other works, found while researching. Log a link when the work's title or abstract bears on the scope, whether or not it was followed. Research depth is computed from it. See PATTERNS.md, section 13.",
+      "items": {"$ref": "#/$defs/citation_link"}
+    },
     "extensions": {"type": "object"}
   },
   "$defs": {
@@ -131,10 +136,25 @@
         },
         "evidence_type": {"type": "string", "description": "The kind of evidence this source provides: a base type, a core type (guidance, legal-ruling, regulatory-structural) or a type declared in topic.evidence_types. Each proposition read from this source brings this type to the grade, unless the proposition sets its own. A source with none counts towards no grade."},
         "access": {"enum": ["full text", "passages", "abstract", "preview"], "description": "How much of the source was read. passages: only quoted passages returned by a fetch tool."},
+        "found_by": {"enum": ["search", "supplied", "citation"], "description": "How the source was first found: by a search, supplied by the user, or by following a citation link from another source. A source found by search or supplied is step 0. One found by citation needs a followed link to it in citation_links."},
+        "links_checked": {"type": "array", "uniqueItems": true, "items": {"enum": ["cites", "cited by"]}, "description": "The directions in which this source's citation links were looked for. Set it even when no link was found, so that no links is not confused with not checked."},
         "currency": {"type": "object", "additionalProperties": false, "required": ["checked_on", "status"], "description": "Whether the source is still current, from the last source watch.", "properties": {"checked_on": {"$ref": "#/$defs/date"}, "status": {"enum": ["current", "superseded", "not yet in force", "withdrawn", "revision pending"]}, "superseded_by": {"type": "string", "description": "A source id, or a citation when the successor is not yet a source."}, "in_force_from": {"$ref": "#/$defs/date"}, "note": {"type": "string"}}},
         "status": {"enum": ["used", "dropped"], "description": "dropped: opened but not used, with dropped_reason. Defaults to used."},
         "dropped_reason": {"type": "string"},
         "notes": {"type": "string"}
+      }
+    },
+    "citation_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "direction", "work"],
+      "properties": {
+        "from": {"$ref": "#/$defs/id", "description": "The source the link starts from."},
+        "direction": {"enum": ["cites", "cited by"], "description": "cites: the source cites the work. cited by: the work cites the source."},
+        "work": {"$ref": "#/$defs/text", "description": "Author-year citation or title of the work at the other end."},
+        "url": {"type": "string"},
+        "source": {"$ref": "#/$defs/id", "description": "The source record of the work, once it was opened. Its presence means the link was followed. A work opened but not used has a source record with status dropped."},
+        "note": {"type": "string", "description": "For a link not followed: why, such as no access."}
       }
     },
     "source_ref": {

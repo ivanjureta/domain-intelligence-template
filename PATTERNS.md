@@ -13,7 +13,7 @@ The core has 12 elements. The pattern is the central unit. Every other element e
 | Element | What it records | Main fields |
 | --- | --- | --- |
 | Topic and scope | What the domain covers and leaves out | Name, in scope, out of scope, period, identifier prefix, added evidence types |
-| Source | A piece of research or other evidence that was opened | Author-year citation, type, URL, date opened, author's interest, origin, evidence type, access, currency, used or dropped |
+| Source | A piece of research or other evidence that was opened | Author-year citation, type, URL, date opened, author's interest, origin, evidence type, access, currency, how it was found, used or dropped |
 | Problem | A recurring situation that sources describe | Statement, who faces it, sources with locators, active or dropped |
 | Pattern | What actors do about a problem, and when | Problem, scenario, arrangement, requirement, forces, competency questions, rationale, status |
 | Concept | A term needed to state a pattern precisely | Term, definition, near misses, source and locator, source or coined wording |
@@ -24,6 +24,8 @@ The core has 12 elements. The pattern is the central unit. Every other element e
 | Case | A scenario that applies 1 or more patterns | Actual or hypothetical, arrangement presence, score, claims tested, expected and observed results |
 | Reasoning tool | Rules derived from pattern requirements | Rule, inputs, patterns with no rule and why |
 | Status and review | Where each pattern stands and what a reviewer should look at | Candidate, checked or reviewed; open questions; items least sure of; review decisions; rulings |
+
+A domain can also hold a research log: the citation links between its sources and other works. [Research depth](#13-research-depth) is computed from it.
 
 Each identifier starts with the topic prefix, such as `CCM-`, and then a short code: S (source), PR (problem), P (pattern), K (concept), PP (proposition), CC (causal claim), REL (pattern relationship), C (case), T (rule) and R (ruling). The validator checks only that identifiers are unique and use the prefix, so a domain may use other codes.
 
@@ -158,3 +160,42 @@ After the 4 stages, 2 commands from [the improvement loop](LOOP.md) take over. `
 ## 12. Relation to the revision layer
 
 The core has no version history, source-correction tracing or maintenance planning. Those are in the [optional revision layer](https://domainintelligence.ivanjureta.com/revision-layer/), which uses its own exchange format. Whether a pattern-first domain needs them should be tested when a second agent or a reviewer revises its patterns.
+
+## 13. Research depth
+
+Research depth says how far the research behind an item went. It helps you find the items where more research may be worthwhile. It is separate from [evidence strength](#4-evidence-strength) and never changes a grade: deep research can still find weak evidence.
+
+### The research log
+
+The agent logs 3 things while it researches:
+
+- **How each source was found,** in `found_by`: by a search, supplied by the user, or by following a citation link from another source.
+- **Where it looked for citation links,** in the source's `links_checked`: works the source cites (`cites`), works that cite it (`cited by`), or both. An empty search is logged too, so that "none found" isn't confused with "not checked".
+- **Each citation link it found,** in the domain's `citation_links`. A link names the source it starts from, its direction and the work at the other end. Log a link when the work's title or abstract bears on the scope, whether or not you follow it. A link counts as followed when it names the source record of the work. A work that was opened but not used has a source record with status dropped.
+
+### What is computed
+
+| Part | What it says |
+| --- | --- |
+| Sources | How many sources the item rests on, and how many were read in full |
+| Steps | How far the research went from its starting points. A source found by search or supplied is step 0. A source reached by a citation link is 1 step further than the nearest source that led to it. |
+| Links followed | How many of the citation links found were followed |
+| Links checked | For how many of the item's sources the agent looked for links |
+
+A pattern rests on the sources of its problem, arrangement, competency questions, causal claims and hypotheses. A causal claim rests on the sources of its propositions, and a concept on the source of its definition. A pattern relationship rests on the sources of its claims and of the actual cases that apply it. Links and steps also cover the sources on the way to these, and the dead ends: dropped sources that a link led to.
+
+Run `python patterns.py depth FILE` to list the items, thinnest research first. Add an identifier to see 1 item's sources and the links not followed. A domain website shows the same numbers.
+
+### How to read it
+
+- Few sources and 0 steps mean the agent only searched.
+- Many steps with few links followed mean it followed a narrow trail.
+- When later steps add few sources that the item uses, more research may add little.
+
+### Limits
+
+- It measures effort, not quality. More sources don't make a pattern sound.
+- It counts only the links the agent found and logged, not all the literature.
+- "Not recorded" doesn't mean 0. A domain built before the research log existed shows its sources only.
+- Guidance, regulation and rulings often have no citation index. Log the references in their text by hand.
+- A link from a source that several items share counts for each of them.
