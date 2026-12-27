@@ -106,6 +106,19 @@ When a user asks you to improve, update or expand an existing domain, run 1 cycl
 
 Don't schedule recurring runs or watch web addresses unless the domain owner asks. The [improvement loop's section on scheduled runs](LOOP.md#8-scheduled-runs) says what a scheduled run may do.
 
+## Update DIF in an existing domain
+
+A domain folder holds its own copy of the DIF files, so updating the plugin or the skill doesn't update the domain. When a user asks you to update DIF in a domain:
+
+1. **Record where you start.** Commit or copy the folder. Run `python patterns.py check patterns.json` and keep the result.
+2. **Get the latest DIF files.** Use the updated plugin or skill, the starter archive or the [DIF website](https://domainintelligence.ivanjureta.com/llms.txt). `framework.ref` names the version of each copy.
+3. **Replace only the DIF files.** They are the files listed in `INIT_FILES` in the new patterns.py. In a repository made from the DIF domain template, replace the files listed in the new template's `framework.ref`. Replace `framework.ref` too.
+4. **Keep the domain's own files:** patterns.json, WORK.md, README.md, site.json, `releases/` and releases.lock.json. Ask the user before you replace a DIF file they have changed.
+5. **Check again and compare.** Report new errors and every grade that changed. A grade can change because the grading rules changed, not the evidence. Don't edit the domain to restore a grade.
+6. **Record the update** in WORK.md with the old and new versions. If the domain has a website, rebuild it. Don't publish or release it unless the user asks.
+
+New optional fields can stay empty. For example, a domain built before the [research log](PATTERNS.md#13-research-depth) shows its research depth as sources only.
+
 ## Research 1 item further
 
 When a user asks you to go deeper on a pattern, concept, causal claim or relationship, take its research 1 citation step further, unless they ask for more.

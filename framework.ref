@@ -1,6 +1,6 @@
 {
   "repository": "Domain Intelligence Framework",
-  "commit": "b131510642416df88b62268d2abba56177c3cbcc",
+  "commit": "9cdf1b3a7aab1d2bea4a0bf6e59de692ca758705",
   "dirty": false,
   "note": "DIF files in this template and their SHA-256. Other files belong to the domain owner.",
   "files": {
@@ -9,10 +9,10 @@
     ".github/workflows/check.yml": "9efffe1b796dc1c42c25ba11fc1b2ae50e88bec0e5ed0c0daa0e30fa7690f9b5",
     ".github/workflows/pages.yml": "40eed95329bc4e1efd791910d8bafe3dbbe9ceffb9f03ffedc58b3cddaacc652",
     ".gitignore": "d098da7d811f24fe1aadcccbd2e4a0c3caf7f46144563a260ca80f81e314058b",
-    "AGENTS.md": "9bab92f35dc46ab71796689c843fd64bf8bd59a713c8c6b31c79a0def07db3e8",
+    "AGENTS.md": "b07f1409e5dabfe2c2600477bcf1c1f7f2fa9d6bcbf3d5b82dbd84d24ef1481b",
     "LOOP.md": "055e7a1fc35db6380ee26375ea5e4624a719eea5998ced28f3283a554ae55656",
     "PATTERNS.md": "3fe0fe3dfe5e590224594478996ce6abc1f86c058cf21786969ce788f7140f9e",
-    "SKILL.md": "217ab211200b806da614ea522c748639d3d652f83b827cf878f2e21044dd7fc2",
+    "SKILL.md": "7da28ab005a61c6393e880511e1a5e5d6b90d0c85d1b3ba8718d029a543fd5ef",
     "examples/ai-model-risk.json": "2543a4036864a53a0478c19045dae0a0eed4d2d787371a5c506874adfd0cf64a",
     "examples/ai-model-risk.md": "0c1e526067e56324cc5cc69181242ad810db2ce999c559b2d28328678c193f52",
     "examples/cell-culture-media.json": "930a93a0c812c2ad116daa89134a66d92ee710f43a2f6e07f841e4b294eb0a32",
