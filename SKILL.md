@@ -26,6 +26,7 @@ Some links in these files point to framework documents that are not in this skil
 - **"Build a DIF domain on [topic]"** or **"Use DIF for [topic]"**: build a new domain. Follow [AGENTS.md](AGENTS.md) from "Before you start".
 - **"Improve", "update" or "expand" a domain**: run 1 cycle of the improvement loop, as in [the loop section of AGENTS.md](AGENTS.md#improve-an-existing-domain-the-loop).
 - **"Go deeper on", "research further" or "which items are thin"**: run `python patterns.py depth patterns.json` and follow [the section on researching 1 item further in AGENTS.md](AGENTS.md#research-1-item-further).
+- **"Update DIF" in a domain**: replace the domain's copy of the DIF files with this skill's, as in [the section on updating DIF in AGENTS.md](AGENTS.md#update-dif-in-an-existing-domain).
 - **"Check" a domain**: run the checker on its patterns.json and explain the errors, gaps and grades in plain words.
 - **"Build the website", "publish" or "share" a domain**: follow [the publishing section of AGENTS.md](AGENTS.md#publish-a-domain). Run `patterns.py site` only when asked, and publish only when the user decides to.
 
