@@ -2,9 +2,9 @@
 
 With the Domain Intelligence Framework (DIF), you or an AI agent working for you can turn research on a topic into a connected set of patterns. A pattern says what actors do about a problem that keeps coming up. It is stated and justified with concepts, propositions and causal claims. Cases test it, and a reasoning tool checks whether records follow it.
 
-This document defines the core, and the [agent instructions](AGENTS.md) give the procedure for building a domain. The validator, [patterns.py](patterns.py), checks a domain file against the [schema](schemas/patterns.schema.json) and the rules below. For a complete domain in this format, see the [cell culture media example](examples/cell-culture-media.json) or its [reading view](examples/cell-culture-media.md). The [improvement loop](LOOP.md) describes how to keep a domain current and improve it through review.
+The [agent instructions](AGENTS.md) give the procedure for building a domain. The validator, [patterns.py](patterns.py), checks a domain file against the [schema](schemas/patterns.schema.json) and the rules below. For a complete domain in this format, see the [cell culture media example](examples/cell-culture-media.json) or its [reading view](examples/cell-culture-media.md). The [improvement loop](LOOP.md) describes how to keep a domain current and improve it through review.
 
-**Status.** Draft. The core comes from 3 domains: the [Decision Governance pattern catalogue](https://decisiongovernance.ivanjureta.com/patterns/), a transfer test on the [cell culture media market](examples/cell-culture-media.md) done on December 20, 2026, and the [AI model risk example](examples/ai-model-risk.md), which an agent built from the [agent instructions](AGENTS.md) on December 20 and 21, 2026. No second reviewer has tested it, and it hasn't been compared with other methods. Earlier DIF records, such as the [0.1.0 exchange contract](https://domainintelligence.ivanjureta.com/revision-layer/), are now an [optional revision layer](https://domainintelligence.ivanjureta.com/revision-layer/).
+The core is a draft. It comes from 3 domains: the [Decision Governance pattern catalogue](https://decisiongovernance.ivanjureta.com/patterns/), a transfer test on the [cell culture media market](examples/cell-culture-media.md) done on December 20, 2026, and the [AI model risk example](examples/ai-model-risk.md), which an agent built from the [agent instructions](AGENTS.md) on December 20 and 21, 2026. No second reviewer has tested it, and it hasn't been compared with other methods. Earlier DIF records, such as the [0.1.0 exchange contract](https://domainintelligence.ivanjureta.com/revision-layer/), are now an [optional revision layer](https://domainintelligence.ivanjureta.com/revision-layer/).
 
 ## 1. Elements
 
@@ -58,7 +58,7 @@ A causal claim lists in `stated_by` the read propositions whose sources state th
 
 ## 4. Evidence strength
 
-Each causal claim gets a grade for evidence strength, and each pattern gets one from its claims. The grade depends on the kind of evidence behind a claim. It doesn't depend on how many sources mention the pattern.
+Each causal claim gets a grade for evidence strength, and each pattern gets one from its claims. The grade depends on the kind of evidence behind a claim, so a pattern that many sources mention can still be weak.
 
 | Grade | A causal claim has this grade when |
 | --- | --- |
@@ -71,14 +71,14 @@ Only the read propositions in `stated_by` count, and each brings the evidence ty
 
 Then:
 
-1. **Each unresolved limiting proposition lowers a claim by 1 grade,** to no lower than weak. A limiting proposition is one that restricts or competes with the claim, such as evidence that demand also fell when a claim explains a fall in orders by destocking.
-2. **A pattern is as strong as its weakest necessary claim.** Every claim in the rationale is necessary, so 1 weak claim makes the whole pattern weak.
-3. **Each causal claim that limits a pattern lowers it by 1 grade,** to no lower than weak. A claim in `limited_by` restricts where the arrangement works, so the evidence for it covers less ground.
-4. **Independence is judged by origin.** Sources with the same `origin`, such as 2 reports from 1 survey, count as 1 source.
-5. **Every domain has 3 core evidence types, and may add others.** Guidance (frameworks, regulation and policy that prescribe an arrangement) counts as theoretical: it shows what is expected, not that the arrangement works. A legal ruling counts as observational: it shows how the law was applied in 1 case. Regulatory-structural evidence, where the cause is a rule read directly, counts as experimental but gives at most moderate: the rule shows who decides, not that the arrangement works. Each added type states which base type it counts as. A domain cannot change what a core type counts as.
-6. **An author's interest is recorded, not penalized.** A source whose author sells or promotes the arrangement it describes is marked `interested`, with a note. It counts towards evidence strength like any other source. The note lets readers weigh it.
-7. **An actual case that contradicts a claim lowers it by 1 grade,** to no lower than weak, and one that contradicts a pattern lowers the pattern by 1 grade. The lower grade stays until an accepted ruling resolves the contradiction. See [the improvement loop](LOOP.md#6-cases-that-push-back).
-8. **Accepted rulings can narrow what counts further.** For example, a ruling can cap the grade an evidence type can give, or stop superseded sources from counting. The [rules a ruling can carry](LOOP.md#4-rulings-become-checker-rules) are listed in the loop.
+1. Each unresolved limiting proposition lowers a claim by 1 grade, to no lower than weak. A limiting proposition is one that restricts or competes with the claim, such as evidence that demand also fell when a claim explains a fall in orders by destocking.
+2. A pattern is as strong as its weakest necessary claim. Every claim in the rationale is necessary, so 1 weak claim makes the whole pattern weak.
+3. Each causal claim that limits a pattern lowers it by 1 grade, to no lower than weak. A claim in `limited_by` restricts where the arrangement works, so the evidence for it covers less ground.
+4. Independence is judged by origin. Sources with the same `origin`, such as 2 reports from 1 survey, count as 1 source.
+5. Every domain has 3 core evidence types, and may add others. Guidance (frameworks, regulation and policy that prescribe an arrangement) counts as theoretical, because it shows only what is expected. A legal ruling counts as observational, because it shows how the law was applied in 1 case. Regulatory-structural evidence, where the cause is a rule read directly, counts as experimental but gives at most moderate. The rule shows who decides, and leaves open whether the arrangement works. Each added type states which base type it counts as. A domain cannot change what a core type counts as.
+6. An author's interest is recorded but doesn't lower a grade. A source whose author sells or promotes the arrangement it describes is marked `interested`, with a note. It counts towards evidence strength like any other source. The note lets readers weigh it.
+7. An actual case that contradicts a claim lowers it by 1 grade, to no lower than weak, and one that contradicts a pattern lowers the pattern by 1 grade. The lower grade stays until an accepted ruling resolves the contradiction. See [the improvement loop](LOOP.md#6-cases-that-push-back).
+8. Accepted rulings can narrow what counts further. For example, a ruling can cap the grade an evidence type can give, or stop superseded sources from counting. The [rules a ruling can carry](LOOP.md#4-rulings-become-checker-rules) are listed in the loop.
 
 The grade describes the evidence for why the arrangement works. It doesn't say how widespread the pattern is, or whether following it gives good outcomes in every setting.
 
@@ -95,7 +95,7 @@ A pattern whose problem is documented and whose arrangement is inferred still co
 
 A case is actual when a source documents it, and hypothetical otherwise. An actual case has an observed result and the propositions that document it. A hypothetical case has no observed result.
 
-For each pattern a case applies, record whether the arrangement was present, absent or unknown. A hypothetical case stipulates it. Sources often report an outcome without saying whether the practice was in place. **A case where the arrangement is unknown cannot score the pattern.** It can still test a causal claim. An actual case whose result contradicts a claim or a pattern lowers its grade by 1 until a ruling resolves it (section 4, rule 7). A hypothetical case never lowers a grade.
+For each pattern a case applies, record whether the arrangement was present, absent or unknown. A hypothetical case stipulates it. Sources often report an outcome without saying whether the practice was in place. A case where the arrangement is unknown can't score the pattern. It can still test a causal claim. An actual case whose result contradicts a claim or a pattern lowers its grade by 1 until a ruling resolves it (section 4, rule 7). A hypothetical case never lowers a grade.
 
 ## 7. Pattern relationships
 
@@ -171,9 +171,9 @@ Research depth says how far the research behind an item went, so you can see whe
 
 The agent logs 3 things while it researches:
 
-- **How each source was found,** in `found_by`: by a search, supplied by the user, or by following a citation link from another source.
-- **Where it looked for citation links,** in the source's `links_checked`: works the source cites (`cites`), works that cite it (`cited by`), or both. An empty search is logged too, so that "none found" isn't confused with "not checked".
-- **Each citation link it found,** in the domain's `citation_links`. A link names the source it starts from, its direction and the work at the other end. Log a link when the work's title or abstract bears on the scope, whether or not you follow it. A link counts as followed when it names the source record of the work. A work that was opened but not used has a source record with status dropped.
+- How each source was found, in `found_by`: by a search, supplied by the user, or by following a citation link from another source.
+- Where it looked for citation links, in the source's `links_checked`: works the source cites (`cites`), works that cite it (`cited by`), or both. An empty search is logged too, so that "none found" isn't confused with "not checked".
+- Each citation link it found, in the domain's `citation_links`. A link names the source it starts from, its direction and the work at the other end. Log a link when the work's title or abstract bears on the scope, whether or not you follow it. A link counts as followed when it names the source record of the work. A work that was opened but not used has a source record with status dropped.
 
 ### What is computed
 

@@ -2,16 +2,16 @@
 
 A domain built with the [pattern-first core](PATTERNS.md) always has work left. Some claims are still hypotheses and some readings are unconfirmed. Guidance gets replaced, and new research appears. The improvement loop collects this work for the next run and hands every change to a reviewer, riskiest first.
 
-The loop has 4 parts:
+The loop works like this:
 
-1. **Work from the checker's findings.** Each run starts from the errors, gaps, weak claims, hypotheses, unconfirmed readings and contradictions that [patterns.py](patterns.py) reports.
-2. **Source watching.** Each run checks whether sources are still current and runs saved searches for new material.
-3. **A review queue ordered by risk.** The reviewer sees the riskiest changes first, and can turn a ruling into a rule that the checker applies on every later run.
-4. **Cases that push back.** An actual case whose result contradicts a claim lowers that claim's grade until a ruling resolves it.
+1. Each run starts from the errors, gaps, weak claims, hypotheses, unconfirmed readings and contradictions that [patterns.py](patterns.py) reports.
+2. The run also checks whether sources are still current and runs saved searches for new material.
+3. The changes go into a review queue ordered by risk. The reviewer sees the riskiest changes first, and can turn a ruling into a rule that the checker applies on every later run.
+4. An actual case whose result contradicts a claim lowers that claim's grade until a ruling resolves it.
 
 The loop can add candidate sources, propositions, claims and cases without asking, and it can lower a grade. It needs the reviewer to raise a grade, change a reviewed pattern or change a checker rule. Nothing a run does reaches the main branch until the reviewer merges it.
 
-**Status.** Draft, from December 21, 2026. It has been run once, by hand, on the [AI model risk example](examples/ai-model-risk.md), and the cycle 1 log records what happened. No run has been scheduled. Nobody has tested whether the loop improves a domain enough to be worth the reviewer's time. That test is [PF06 in the roadmap](https://domainintelligence.ivanjureta.com/roadmap/).
+The loop is a draft from December 21, 2026. It has been run once, by hand, on the [AI model risk example](examples/ai-model-risk.md), and the cycle 1 log records what happened. No run has been scheduled. Nobody has tested whether the loop improves a domain enough to be worth the reviewer's time. That test is [PF06 in the roadmap](https://domainintelligence.ivanjureta.com/roadmap/).
 
 ## 1. How a run works
 
@@ -71,7 +71,7 @@ When a run finds that a source has changed:
 
 A ruling is recorded in the domain's review section. It has an identifier with the code R, the text of the decision, the items it affects and a status: proposed, accepted or rejected. Once it is decided, it also records who decided and when. An agent can propose a ruling. Only the reviewer accepts or rejects one.
 
-A ruling can carry a **checker rule**. When the ruling is accepted, `patterns.py check` applies the rule on every later run. A ruling without a rule is listed as applied by hand, so it stays visible.
+A ruling can carry a checker rule. When the ruling is accepted, `patterns.py check` applies the rule on every later run. A ruling without a rule is listed as applied by hand, so it stays visible.
 
 | Rule | What the checker does |
 | --- | --- |
@@ -92,7 +92,7 @@ These rules cover the rulings met so far. If none of them expresses a ruling, it
 
 `python loop.py queue patterns.json --base main` compares the domain with its reviewed version, given as a Git reference or a file. It lists each changed element once, with a risk score, the patterns that rest on it and the decision it needs. Proposed rulings are listed even without a reviewed version to compare with.
 
-**Risk is consequence times doubt.** Both are scored 1 to 3.
+Risk is consequence times doubt, each scored 1 to 3.
 
 | Consequence | When |
 | --- | --- |
@@ -117,13 +117,13 @@ An actual case whose result contradicts a claim, or fails it, lowers the claim b
 
 A run can lower a grade without approval, because that only reduces confidence. Restoring the grade raises it again, so it needs approval.
 
-A hypothetical case never lowers a grade. It was written to apply a pattern, not to test it against what happened.
+A hypothetical case never lowers a grade. It was written to apply a pattern, so it says nothing about what happened.
 
 ## 7. What only the reviewer does
 
-- **Accept or reject a ruling.** The ruling then records who decided and when.
-- **Mark a pattern reviewed.** The pattern's review record holds the pattern's fingerprint, from `python patterns.py fingerprint patterns.json PATTERN-ID`. The fingerprint covers the pattern, its causal claims, the propositions they rest on and its grade. If any of these changes later, including through a new ruling, the checker reports an error until the pattern is set back to candidate or reviewed again.
-- **Merge.** Merging the pull request is the approval of the changes it holds.
+- Accept or reject a ruling. The ruling then records who decided and when.
+- Mark a pattern reviewed. The pattern's review record holds the pattern's fingerprint, from `python patterns.py fingerprint patterns.json PATTERN-ID`. The fingerprint covers the pattern, its causal claims, the propositions they rest on and its grade. If any of these changes later, including through a new ruling, the checker reports an error until the pattern is set back to candidate or reviewed again.
+- Merge the pull request. Merging approves the changes it holds.
 
 The checker can't tell who edited a file. The domain relies on the pull request, the fingerprint and the queue, which lists every grade increase as a decision.
 
@@ -141,9 +141,9 @@ A prompt for a scheduled run can be as short as: "Run one cycle of the DIF impro
 
 ## 9. Limits
 
-- **The loop adds review work.** The agent evaluation for research question 15 (RQ15) found that DIF maintenance took 1.5 to 1.7 times longer than plain Markdown for the same accuracy. If a run produces more changes than the reviewer can read, the domain doesn't improve. So far, only the queue's threshold and order limit this.
-- **The plan sees only the domain file.** It can't tell which gaps matter most to the domain's users, or whether a search is likely to find anything.
-- **Source watching depends on the searches.** A source changed in a way no saved search finds goes unnoticed until its interval passes.
-- **The checker still can't verify a reading.** It checks structure, links and grades. The reviewer still has to judge whether a proposition reads its source correctly. A domain can adopt the [review-needs-full-text rule](#4-rulings-become-checker-rules) to require full-text reading before review.
-- **The risk score is coarse.** It is built from 2 scales of 3 points each, set from 1 cycle.
-- **It has been run once,** by the agent that designed it.
+- The loop adds review work. The agent evaluation for research question 15 (RQ15) found that DIF maintenance took 1.5 to 1.7 times longer than plain Markdown for the same accuracy. If a run produces more changes than the reviewer can read, the domain doesn't improve. So far, only the queue's threshold and order limit this.
+- The plan sees only the domain file. It can't tell which gaps matter most to the domain's users, or whether a search is likely to find anything.
+- Source watching depends on the searches. A source changed in a way no saved search finds goes unnoticed until its interval passes.
+- The checker still can't verify a reading. It checks structure, links and grades. The reviewer still has to judge whether a proposition reads its source correctly. A domain can adopt the [review-needs-full-text rule](#4-rulings-become-checker-rules) to require full-text reading before review.
+- The risk score is coarse. It is built from 2 scales of 3 points each, set from 1 cycle.
+- It has been run once, by the agent that designed it.
