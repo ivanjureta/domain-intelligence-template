@@ -343,13 +343,13 @@
       "requirement": "The medium and its supply terms are fixed while further clinical studies are still planned before the marketing application (CCM-K05).",
       "forces": [
         "Choosing early locks in a medium before much is known about the process.",
-        "A custom medium may perform better but deepens dependence on one supplier."
+        "A custom medium may perform better, but the buyer then depends more on one supplier."
       ],
       "competency_questions": [
         {
           "id": "Q1",
           "question": "At what point does changing the medium start to cost a full comparability exercise?",
-          "expected": "When no further clinical studies are planned before the marketing application; changes before nonclinical studies generally raise no comparability issue.",
+          "expected": "When no further clinical studies are planned before the marketing application. Changes made before nonclinical studies generally raise no comparability issue.",
           "propositions": [
             "CCM-PP04",
             "CCM-PP05"
@@ -394,8 +394,8 @@
       "requirement": "Every medium entering a production bioreactor has passed a barrier step or is free of animal-derived components.",
       "forces": [
         "Barrier steps add cost and equipment.",
-        "Their effect on media performance is not covered by the opened sources.",
-        "Against that stands the cost of a contamination."
+        "The opened sources don't say how they affect media performance.",
+        "The buyer weighs this against the cost of a contamination."
       ],
       "competency_questions": [
         {
@@ -501,7 +501,7 @@
         {
           "id": "Q2",
           "question": "Was the fall destocking or lower demand?",
-          "expected": "The opened sources cannot separate them; vaccine programmes also ended.",
+          "expected": "The opened sources can't separate the two, because vaccine programmes also ended.",
           "propositions": [
             "CCM-PP27"
           ]
@@ -528,7 +528,7 @@
           "CCM-PP25"
         ]
       },
-      "requirement": "The agreement names which changes the supplier must notify. How far in advance is not covered by the opened sources.",
+      "requirement": "The agreement names which changes the supplier must notify. The opened sources don't say how far in advance.",
       "forces": [
         "The supplier wants freedom to change its sources.",
         "The buyer needs to assess each change before it reaches the process."
@@ -1121,7 +1121,7 @@
       "from": "CCM-P1",
       "type": "composes with",
       "to": "CCM-P5",
-      "derivation": "A process fixed for the final studies stays stable only if its inputs do not drift; CCM-CC9 lets the buyer catch drift that CCM-CC8 would cause.",
+      "derivation": "A process fixed for the final studies stays stable only if its inputs don't drift. CCM-CC9 lets the buyer catch the drift that CCM-CC8 would cause.",
       "claims": [
         "CCM-CC8",
         "CCM-CC9"
@@ -1135,7 +1135,7 @@
       "type": "conflicts with",
       "to": "CCM-P1",
       "actor": "supplier",
-      "derivation": "The buyer's second source weakens the switching cost on which CCM-CC2 rests. The conflict is between the buyer's and the supplier's interests, not within one actor.",
+      "derivation": "The buyer's second source weakens the switching cost on which CCM-CC2 rests. The conflict is between the interests of 2 actors, the buyer and the supplier.",
       "claims": [
         "CCM-CC2",
         "CCM-CC6"
@@ -1278,7 +1278,7 @@
       {
         "id": "CCM-T2",
         "pattern": "CCM-P2",
-        "rule": "Every medium entering a production bioreactor has a barrier treatment or is free of animal-derived components; otherwise flag.",
+        "rule": "Every medium entering a production bioreactor has a barrier treatment or is free of animal-derived components. Otherwise flag.",
         "inputs": [
           "Media list per bioreactor",
           "Treatment records",
@@ -1288,7 +1288,7 @@
       {
         "id": "CCM-T3",
         "pattern": "CCM-P3",
-        "rule": "For a commercial product, a medium made at 1 site is flagged; a second source counts only if test batches showed equivalence and the filing covers it.",
+        "rule": "For a commercial product, flag a medium made at 1 site. A second source counts only if test batches showed equivalence and the filing covers it.",
         "inputs": [
           "Supplier sites per medium",
           "Qualification batch results",

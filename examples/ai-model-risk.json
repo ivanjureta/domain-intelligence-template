@@ -692,16 +692,16 @@
     ],
     "text": "The organization keeps an inventory of AI systems that includes models under development, in use and recently retired, models from third parties, and generative AI systems with their underlying foundation models and versions (read). It defines in policy which generative AI embedded in application software is exempt (read). It refreshes the inventory at least once a year (read)."
    },
-   "requirement": "Every AI use found in procurement, licence and tool access records has an inventory entry with an owner, a purpose and a risk rating; generative AI entries name the foundation model and version; the inventory was reviewed in the last 12 months.",
+   "requirement": "Every AI use found in procurement, licence and tool access records has an inventory entry with an owner, a purpose and a risk rating. Generative AI entries name the foundation model and version. The inventory was reviewed in the last 12 months.",
    "forces": [
-    "A broad inventory catches more uses but costs more to build and floods reviewers with low-risk tools.",
-    "A materiality threshold focuses effort but lets uses that are wrongly rated as low risk go unreviewed."
+    "A broad inventory catches more uses, but it costs more to build and gives reviewers many low-risk tools to go through.",
+    "With a materiality threshold, reviewers can focus on fewer uses. A use wrongly rated as low risk then goes unreviewed."
    ],
    "competency_questions": [
     {
      "id": "Q1",
      "question": "Which uses are an inventory most likely to miss?",
-     "expected": "Uses that arrive through third parties, such as AI inside purchased application software, and generative AI tools; about a third of AI use cases in UK financial firms are third-party implementations.",
+     "expected": "Uses that arrive through third parties, such as AI inside purchased application software, and generative AI tools. About a third of AI use cases in UK financial firms are third-party implementations.",
      "propositions": [
       "AIMR-PP36",
       "AIMR-PP66"
@@ -747,8 +747,8 @@
    },
    "requirement": "Each third-party model in a material use has a contract term giving the right to access, test and monitor it, and a record, dated before go-live, of a test on the organization's own data or of the alternative method used.",
    "forces": [
-    "Local testing finds performance gaps but delays adoption and needs data the organization may not have labelled.",
-    "Strong access terms protect the deployer but vendors resist them to protect their methods."
+    "Local testing finds performance gaps. It also delays adoption and needs labelled data that the organization may not have.",
+    "Strong access terms protect the deployer, but vendors resist them to protect their methods."
    ],
    "competency_questions": [
     {
@@ -794,10 +794,10 @@
     ],
     "text": "The model owner runs ongoing monitoring and outcomes analysis that compares outputs with real-world outcomes (read). Monitoring addresses the elevated potential for drift in AI models (read). Users can report concerns easily, and the organization has protocols for monitoring and updating (read). When the system presents a risk, the deployer suspends its use (read)."
    },
-   "requirement": "Each model in use has a monitoring plan with a measure of calibration, a measure of discrimination and a measure of output volume against outcomes, a threshold for each, and a named person with authority to pause the model; every threshold breach has a recorded response.",
+   "requirement": "Each model in use has a monitoring plan with a measure of calibration, a measure of discrimination and a measure of output volume against outcomes, a threshold for each, and a named person with authority to pause the model. Every threshold breach has a recorded response.",
    "forces": [
     "Tight thresholds catch drift early but cause false alarms and alert fatigue.",
-    "Pausing a model stops harm from its errors but removes whatever benefit it gave."
+    "Pausing a model stops harm from its errors, and any benefit it gave stops too."
    ],
    "competency_questions": [
     {
@@ -844,7 +844,7 @@
    },
    "requirement": "A review record exists, dated before go-live, by a person outside the development team and outside the vendor, with findings and the owner's response to each.",
    "forces": [
-    "Independent review finds limits but adds time and needs scarce expertise.",
+    "Independent review finds limits, but it takes time and needs expertise that is scarce.",
     "A reviewer close enough to understand the model may be too close to challenge it."
    ],
    "competency_questions": [
@@ -888,9 +888,9 @@
     ],
     "text": "Before relying on human oversight, the organization justifies in writing that it works, with empirical evidence, and assumes it does not work until shown otherwise (read, proposed by a researcher). It assigns oversight to people with the competence, training and authority to override (read). It designs the review so that the person forms a judgement before accepting the AI output (inferred from experiments, not from documented practice)."
    },
-   "requirement": "Where human review is a stated control, a test of reviewers' error detection in the same setting exists; reviewers are trained and authorized to override; the review design is recorded.",
+   "requirement": "Where human review is a stated control, there is a test of how well reviewers detect errors in the same setting. Reviewers are trained and authorized to override. The review design is recorded.",
    "forces": [
-    "Designs that make people think for themselves reduce over-reliance but are the designs people like least.",
+    "People rely too much on AI less often when the design makes them think for themselves, but they like these designs least.",
     "Testing oversight before use delays deployment and may show the system should not be used at all."
    ],
    "competency_questions": [
@@ -906,7 +906,7 @@
     {
      "id": "Q2",
      "question": "Do explanations of AI outputs reduce over-reliance?",
-     "expected": "The evidence says no: explanations alone did not reduce over-reliance, and explanation was not a significant moderator in the meta-analysis.",
+     "expected": "The evidence says no. Explanations alone did not reduce over-reliance, and explanation was not a significant moderator in the meta-analysis.",
      "propositions": [
       "AIMR-PP58",
       "AIMR-PP55"
@@ -940,8 +940,8 @@
    },
    "requirement": "Every generative AI output released outside the organization has a verification record by a named person, or comes from a system whose outputs are limited to verified content.",
    "forces": [
-    "Verification catches false content but removes much of the time generative AI saves.",
-    "Limiting a customer system to verified content makes it reliable but less able to answer new questions."
+    "Verification catches false content, but it uses up much of the time that generative AI saves.",
+    "A customer system limited to verified content is more reliable, but it can answer fewer new questions."
    ],
    "competency_questions": [
     {
@@ -988,16 +988,16 @@
     ],
     "text": "Executive leadership takes responsibility for decisions about AI risk (read). In US federal agencies, a chief AI officer decides on any waiver of the minimum practices for high-impact AI and cannot delegate that decision; a use that fails the practices must be discontinued (read). Deployers in the EU suspend a high-risk system that presents a risk (read). Most surveyed UK financial firms report an accountable person for their AI framework (read)."
    },
-   "requirement": "Each high-impact AI use has a named senior accountable official; every waiver of a required practice is signed by that official; the official has authority to suspend the use.",
+   "requirement": "Each high-impact AI use has a named senior accountable official, who has authority to suspend it. That official signs every waiver of a required practice.",
    "forces": [
     "Senior accountability keeps decisions with those who chose to deploy, but senior officials have little time to understand each system.",
-    "Authority to stop a use makes risk controls credible but makes operators reluctant to report problems that could stop a valued system."
+    "Risk controls are more credible when someone can stop a use. But operators may hesitate to report a problem that could stop a system they value."
    ],
    "competency_questions": [
     {
      "id": "Q1",
      "question": "Who decides whether a US federal agency may use a high-impact AI system that does not meet the minimum practices?",
-     "expected": "The chief AI officer, by a written, system-specific waiver; the decision cannot be delegated down.",
+     "expected": "The chief AI officer, by a written waiver for the specific system. The decision can't be delegated.",
      "propositions": [
       "AIMR-PP33"
      ]
@@ -2123,7 +2123,7 @@
    "type": "composes with",
    "to": "AIMR-P4",
    "marker": "inferred",
-   "derivation": "Review before use (AIMR-CC7) finds limits on the data available then; it cannot see the later shift that AIMR-CC5 describes. Monitoring (AIMR-CC6) covers what the review cannot, and the review gives monitoring its baseline.",
+   "derivation": "Review before use (AIMR-CC7) finds limits on the data available then. It can't see the later shift that AIMR-CC5 describes. Monitoring (AIMR-CC6) covers what the review cannot, and the review gives monitoring its baseline.",
    "claims": [
     "AIMR-CC5",
     "AIMR-CC6",
@@ -2140,7 +2140,7 @@
    "type": "requires",
    "to": "AIMR-P5",
    "marker": "inferred",
-   "derivation": "Verifying generative AI output is a human review. Under AIMR-CC8 reviewers over-rely on AI outputs, so verification works only if it is designed and tested as AIMR-P5 requires; otherwise the false content of AIMR-CC11 passes the check.",
+   "derivation": "Verifying generative AI output is a human review. Under AIMR-CC8 reviewers over-rely on AI outputs, so verification works only if it is designed and tested as AIMR-P5 requires. Otherwise the false content of AIMR-CC11 passes the check.",
    "claims": [
     "AIMR-CC8",
     "AIMR-CC11"
@@ -2155,7 +2155,7 @@
    "type": "requires",
    "to": "AIMR-P7",
    "marker": "inferred",
-   "derivation": "A monitoring threshold leads to a pause (AIMR-CC6) only if someone has authority to stop the use; AIMR-CC14 places that authority with a named official.",
+   "derivation": "A monitoring threshold leads to a pause (AIMR-CC6) only if someone has authority to stop the use. AIMR-CC14 places that authority with a named official.",
    "claims": [
     "AIMR-CC6",
     "AIMR-CC14"
@@ -2390,7 +2390,7 @@
    {
     "id": "AIMR-T1",
     "pattern": "AIMR-P1",
-    "rule": "Every AI use found in procurement records, software licences and generative AI tool access records has an inventory entry with an owner, a purpose and a risk rating; generative AI entries name the foundation model and version; the inventory was reviewed in the last 12 months. Otherwise flag.",
+    "rule": "Every AI use found in procurement records, software licences and generative AI tool access records has an inventory entry with an owner, a purpose and a risk rating. Generative AI entries name the foundation model and version. The inventory was reviewed in the last 12 months. Otherwise flag.",
     "inputs": [
      "Inventory",
      "Procurement and licence records",
@@ -2411,7 +2411,7 @@
    {
     "id": "AIMR-T3",
     "pattern": "AIMR-P3",
-    "rule": "Each model in use has a monitoring plan with calibration, discrimination and output volume measures against outcomes, a threshold for each and a named person who can pause it; each recorded threshold breach has a response. Otherwise flag.",
+    "rule": "Each model in use has a monitoring plan with calibration, discrimination and output volume measures against outcomes, a threshold for each and a named person who can pause it. Each recorded threshold breach has a response. Otherwise flag.",
     "inputs": [
      "Monitoring plans",
      "Monitoring results",
@@ -2461,7 +2461,7 @@
    }
   ],
   "excluded": [],
-  "limits": "A pass on rules AIMR-T1 to AIMR-T7 says the records show the arrangements in place. It does not say the arrangements reduce harm, which is what the causal claims assert. AIMR-T5 checks that oversight was tested, not that it works: that is a causal question for the test itself."
+  "limits": "A pass on rules AIMR-T1 to AIMR-T7 says the records show the arrangements in place. It does not say the arrangements reduce harm, which is what the causal claims assert. AIMR-T5 checks that oversight was tested. Whether oversight works is a causal question for the test itself."
  },
  "review": {
   "open_questions": [

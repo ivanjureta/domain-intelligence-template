@@ -5,7 +5,7 @@ description: Build, check or improve a Domain Intelligence Framework (DIF) domai
 
 # Domain Intelligence Framework (DIF)
 
-DIF turns research on a topic into a domain: a connected set of patterns. A pattern says what actors do in a recurring situation to deal with a problem, and why it works. Concepts, propositions and causal claims state and justify each pattern. Cases test the patterns, and a reasoning tool checks records against them.
+DIF turns research on a topic into a domain, which is a connected set of patterns. A pattern says what actors do about a problem that keeps coming up, and why it works. It is stated and justified with concepts, propositions and causal claims. Cases test the patterns, and a reasoning tool checks records against them.
 
 This skill carries the framework itself. Read the files in this order, when you need them:
 
@@ -30,7 +30,7 @@ Some links in these files point to framework documents that are not in this skil
 - **"Check" a domain**: run the checker on its patterns.json and explain the errors, gaps and grades in plain words.
 - **"Build the website", "publish" or "share" a domain**: follow [the publishing section of AGENTS.md](AGENTS.md#publish-a-domain). Run `patterns.py site` only when asked, and publish only when the user decides to.
 
-If the user gives only a topic, choose a narrow scope, say which one you chose and why, and mark it provisional. Ask only when a choice would change the work materially. Ask the user for research they already have on the topic: DIF builds patterns from prior research, not only from what a web search finds.
+If the user gives only a topic, choose a narrow scope, say which one you chose and why, and mark it provisional. Ask only when a choice would change the work materially. Ask the user for research they already have on the topic, because a web search won't find everything.
 
 ## Run the checker where you can run code
 
@@ -71,4 +71,4 @@ These come from the core and the owner's review rules. They are easy to get wron
 
 ## Hand over
 
-End every run with a short report to the user: the patterns, their grades and their research depth, the hypotheses you kept out of rationales, the gaps the checker still reports, and the open questions for the reviewer. Say plainly what the grades mean: they describe the evidence for why an arrangement works, not that the pattern is widespread or that it produces good outcomes everywhere.
+End every run with a short report to the user: the patterns, their grades and their research depth, the hypotheses you kept out of rationales, the gaps the checker still reports, and the open questions for the reviewer. Explain that the grades describe the evidence for why an arrangement works. They don't show that a pattern is widespread or that it gives good outcomes everywhere.
