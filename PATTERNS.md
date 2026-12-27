@@ -1,14 +1,14 @@
 # DIF pattern-first core, draft 0.2.0
 
-The Domain Intelligence Framework (DIF) helps you, or an AI agent working for you, turn research on a topic into a connected set of patterns. A pattern says what actors do in a recurring situation to deal with a problem. Concepts, propositions and causal claims state and justify each pattern. Cases test patterns, and a reasoning tool checks whether records follow them.
+With the Domain Intelligence Framework (DIF), you or an AI agent working for you can turn research on a topic into a connected set of patterns. A pattern says what actors do about a problem that keeps coming up. It is stated and justified with concepts, propositions and causal claims. Cases test it, and a reasoning tool checks whether records follow it.
 
-This document defines the core. The [agent instructions](AGENTS.md) give the procedure. The validator, [patterns.py](patterns.py), checks a domain file against the [schema](schemas/patterns.schema.json) and the rules below. The [cell culture media example](examples/cell-culture-media.json) is a complete domain in this format, with a [reading view](examples/cell-culture-media.md). The [improvement loop](LOOP.md) describes how to keep a built domain current and improve it through review.
+This document defines the core, and the [agent instructions](AGENTS.md) give the procedure for building a domain. The validator, [patterns.py](patterns.py), checks a domain file against the [schema](schemas/patterns.schema.json) and the rules below. For a complete domain in this format, see the [cell culture media example](examples/cell-culture-media.json) or its [reading view](examples/cell-culture-media.md). The [improvement loop](LOOP.md) describes how to keep a domain current and improve it through review.
 
 **Status.** Draft. The core comes from 3 domains: the [Decision Governance pattern catalogue](https://decisiongovernance.ivanjureta.com/patterns/), a transfer test on the [cell culture media market](examples/cell-culture-media.md) done on December 20, 2026, and the [AI model risk example](examples/ai-model-risk.md), which an agent built from the [agent instructions](AGENTS.md) on December 20 and 21, 2026. No second reviewer has tested it, and it hasn't been compared with other methods. Earlier DIF records, such as the [0.1.0 exchange contract](https://domainintelligence.ivanjureta.com/revision-layer/), are now an [optional revision layer](https://domainintelligence.ivanjureta.com/revision-layer/).
 
 ## 1. Elements
 
-The core has 12 elements. The pattern is the central unit. Every other element exists to state, justify, test or apply a pattern.
+The core has 12 elements. The pattern is the central one, and the others are there to state, justify, test or apply patterns.
 
 | Element | What it records | Main fields |
 | --- | --- | --- |
@@ -35,15 +35,17 @@ Each identifier starts with the topic prefix, such as `CCM-`, and then a short c
 - **Arrangement:** what actors do. It carries its own evidence marker (section 4).
 - **Requirement:** what must hold for the arrangement to count as present. A rule in the reasoning tool tests the requirement.
 - **Forces:** the competing effects the arrangement trades off. For example, more review improves accuracy but slows decisions.
-- **Competency questions:** at least 2 questions that the domain should be able to answer, each with an expected answer and the propositions that give it. A question whose answer is already in the pattern's name tests nothing.
+- **Competency questions:** at least 2 questions that the domain should be able to answer, each with an expected answer and the propositions that give it. If the pattern's name already gives the answer, the question tests nothing.
 - **Rationale:** the causal claims that justify the arrangement. Hypotheses can be listed beside the rationale but not in it.
 - **Limited by:** causal claims that restrict where the pattern applies.
 
 ## 2. How the elements connect
 
-Sources support propositions. Propositions state or support causal claims. Causal claims justify patterns. Patterns answer problems. Concepts make the terms in a pattern precise. Pattern relationships come from how the effects of causal claims interact. Cases apply patterns and test the causal claims behind them. Rules in the reasoning tool come from pattern requirements.
+The main chain runs from sources to patterns. Sources support propositions, propositions state or support causal claims, and causal claims justify the patterns that answer a problem. Concepts make the terms in a pattern precise.
 
-Taken together, the causal claims form a causal map of the domain. Patterns are the points on that map where someone can act.
+The other elements build on patterns. Pattern relationships come from how the effects of causal claims interact. Cases apply patterns and test the causal claims behind them. Rules in the reasoning tool come from pattern requirements.
+
+Together, the causal claims form a causal map of the domain. A pattern marks a place on that map where someone can act.
 
 ## 3. Read, inferred and hypothesis
 
@@ -56,7 +58,7 @@ A causal claim lists in `stated_by` the read propositions whose sources state th
 
 ## 4. Evidence strength
 
-Evidence strength is graded per causal claim and then per pattern. It comes from the kind of evidence behind each claim, not from the number of sources that mention a pattern.
+Each causal claim gets a grade for evidence strength, and each pattern gets one from its claims. The grade depends on the kind of evidence behind a claim. It doesn't depend on how many sources mention the pattern.
 
 | Grade | A causal claim has this grade when |
 | --- | --- |
@@ -70,7 +72,7 @@ Only the read propositions in `stated_by` count, and each brings the evidence ty
 Then:
 
 1. **Each unresolved limiting proposition lowers a claim by 1 grade,** to no lower than weak. A limiting proposition is one that restricts or competes with the claim, such as evidence that demand also fell when a claim explains a fall in orders by destocking.
-2. **A pattern is as strong as its weakest necessary claim.** Every claim in the rationale is necessary. A single strong claim does not make a pattern strong if another claim in its rationale is weak.
+2. **A pattern is as strong as its weakest necessary claim.** Every claim in the rationale is necessary, so 1 weak claim makes the whole pattern weak.
 3. **Each causal claim that limits a pattern lowers it by 1 grade,** to no lower than weak. A claim in `limited_by` restricts where the arrangement works, so the evidence for it covers less ground.
 4. **Independence is judged by origin.** Sources with the same `origin`, such as 2 reports from 1 survey, count as 1 source.
 5. **Every domain has 3 core evidence types, and may add others.** Guidance (frameworks, regulation and policy that prescribe an arrangement) counts as theoretical: it shows what is expected, not that the arrangement works. A legal ruling counts as observational: it shows how the law was applied in 1 case. Regulatory-structural evidence, where the cause is a rule read directly, counts as experimental but gives at most moderate: the rule shows who decides, not that the arrangement works. Each added type states which base type it counts as. A domain cannot change what a core type counts as.
@@ -78,11 +80,11 @@ Then:
 7. **An actual case that contradicts a claim lowers it by 1 grade,** to no lower than weak, and one that contradicts a pattern lowers the pattern by 1 grade. The lower grade stays until an accepted ruling resolves the contradiction. See [the improvement loop](LOOP.md#6-cases-that-push-back).
 8. **Accepted rulings can narrow what counts further.** For example, a ruling can cap the grade an evidence type can give, or stop superseded sources from counting. The [rules a ruling can carry](LOOP.md#4-rulings-become-checker-rules) are listed in the loop.
 
-The grade describes the evidence for why the arrangement works. It is not a finding that the pattern is widespread or that following it produces good outcomes in every setting.
+The grade describes the evidence for why the arrangement works. It doesn't say how widespread the pattern is, or whether following it gives good outcomes in every setting.
 
 ## 5. Evidence for the arrangement and for the problem
 
-Sources describe problems and mechanisms more often than the practices used to deal with them. In markets, for example, the practice may live in contracts that are not public. So the core records the 2 kinds of evidence apart:
+Sources describe problems and mechanisms more often than they describe what people do about them. In markets, for example, the practice may be written into contracts that aren't public. The core therefore records the 2 kinds of evidence separately:
 
 - The problem needs sources: at least 2 to show it recurs.
 - The arrangement has its own marker: read, partly inferred or inferred, with the propositions it rests on.
@@ -111,7 +113,7 @@ Each relationship names the causal claims whose effects produce it, in `claims`,
 
 A rule tests whether a domain's records meet a pattern's requirement. For example, "every medium entering a production bioreactor has a barrier treatment". A checker can apply the rules, as the [Verifiable Decision Governance (VDG) checker on the Decision Governance site](https://decisiongovernance.ivanjureta.com/specification/) does for decision procedures.
 
-Keep 2 questions apart. A rule answers a normative question: are the records in line with the pattern? A causal question asks whether following the pattern produces the intended outcome. It needs evidence, not a checker. A pattern whose requirement cannot be checked from records gets no rule, and the tool records why. The tool also states what a pass does not show.
+A rule tells you whether the records are in line with the pattern. It can't tell you whether following the pattern produces the intended outcome, because that is a causal question and needs evidence. If a pattern's requirement can't be checked from records, it gets no rule, and the tool records why. The tool also states what a pass doesn't show.
 
 ## 9. Status and review
 
@@ -153,9 +155,9 @@ After the 4 stages, 2 commands from [the improvement loop](LOOP.md) take over. `
 ## 11. Where the core applies, and its limits
 
 - The core suits topics where research describes recurring problems and the practices used to deal with them. Decision governance, a regulated market and managing risk from AI models in organizations are the 3 tested so far.
-- The evidence grades are coarse. They separate kinds of evidence. They don't weigh study quality or effect size.
-- The validator checks structure, links and coverage. It can't tell whether a proposition reads its source correctly. Nor can it tell whether a proposition in `stated_by` really states the claim. A reviewer must check both against the sources.
-- The 4 stages have been run twice, on 2 topics, each time by 1 AI agent. Whether 2 agents given the same topic and research produce the same patterns is untested.
+- The evidence grades are coarse. They separate kinds of evidence but don't weigh study quality or effect size.
+- The validator checks structure, links and coverage. It can't tell whether a proposition reads its source correctly, or whether a proposition in `stated_by` really states the claim. A reviewer must check both against the sources.
+- The 4 stages have been run twice, on 2 topics, each time by 1 AI agent. Nobody has tested whether 2 agents would produce the same patterns from the same topic and research.
 
 ## 12. Relation to the revision layer
 
@@ -163,7 +165,7 @@ The core has no version history, source-correction tracing or maintenance planni
 
 ## 13. Research depth
 
-Research depth says how far the research behind an item went. It helps you find the items where more research may be worthwhile. It is separate from [evidence strength](#4-evidence-strength) and never changes a grade: deep research can still find weak evidence.
+Research depth says how far the research behind an item went, so you can see where more research may be worthwhile. It never changes the grade for [evidence strength](#4-evidence-strength), because deep research can still find weak evidence.
 
 ### The research log
 
@@ -194,8 +196,8 @@ Run `python patterns.py depth FILE` to list the items, thinnest research first. 
 
 ### Limits
 
-- It measures effort, not quality. More sources don't make a pattern sound.
-- It counts only the links the agent found and logged, not all the literature.
+- It measures effort. A pattern with many sources can still be unsound.
+- It counts only the links the agent found and logged. The literature may hold more.
 - "Not recorded" doesn't mean 0. A domain built before the research log existed shows its sources only.
 - Guidance, regulation and rulings often have no citation index. Log the references in their text by hand.
 - A link from a source that several items share counts for each of them.
