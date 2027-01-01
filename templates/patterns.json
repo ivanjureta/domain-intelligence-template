@@ -18,8 +18,12 @@
   "relationships": [],
   "propositions": [],
   "causal_claims": [],
+  "effects": [],
   "pattern_relationships": [],
   "cases": [],
+  "procedures": [],
+  "instruments": [],
+  "instrument_links": [],
   "reasoning_tool": {
     "rules": [],
     "excluded": []

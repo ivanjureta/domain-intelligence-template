@@ -30,7 +30,7 @@ Some links in these files point to framework documents that are not in this skil
 - "Check" a domain: run the checker on its patterns.json and explain the errors, gaps and grades in plain words.
 - "Build the website", "publish" or "share" a domain: follow [the publishing section of AGENTS.md](AGENTS.md#publish-a-domain). Run `patterns.py site` only when asked, and publish only when the user decides to.
 
-If the user gives only a topic, choose a narrow scope, say which one you chose and why, and mark it provisional. Ask only when a choice would change the work materially. Ask the user for research they already have on the topic, because a web search won't find everything.
+Before you build a new domain, ask the [starting questions in AGENTS.md](AGENTS.md#starting-questions): up to 4, on use, scope, sources and depth, in 1 message. Skip any the user has already answered, and suggest an answer to each. If the user says "just start" or can't reply, use your suggestions and mark them provisional. Record the answers in WORK.md. After that, ask only when a choice would change the work materially.
 
 ## Run the checker where you can run code
 
@@ -64,6 +64,10 @@ These come from the core and the owner's review rules. They are easy to get wron
 - An inferred causal claim stays a hypothesis until a source states it. Keep it out of every rationale and list it under the pattern's `hypotheses`.
 - A pattern counts when its problem is documented and its arrangement is inferred, as long as the arrangement is marked inferred.
 - Log how you found each source and the citation links you saw, as you go. Research depth is computed from that log, it can't be rebuilt later, and it never changes a grade.
+- Effect evidence never changes a grade by itself. Record contrary and inconclusive studies as well as supporting ones, and leave the reviewer to decide what a contrary one means.
+- Type a study quasi-experimental only when you can say in `design` what makes the groups it compares similar. Otherwise it is observational.
+- An instrument records what is in place. That it exists isn't evidence that it works.
+- Use the descriptive kind of pattern only for a distinction that records must show, never to avoid a weak grade.
 - Use a source's own wording for a concept. A coined term needs a reason.
 - Record an author's interest. It doesn't lower a grade.
 - Every pattern starts as a candidate. Only a named person marks a pattern reviewed. Never mark one reviewed yourself, and never mark a ruling accepted.
@@ -71,4 +75,4 @@ These come from the core and the owner's review rules. They are easy to get wron
 
 ## Hand over
 
-End every run with a short report to the user: the patterns, their grades and their research depth, the hypotheses you kept out of rationales, the gaps the checker still reports, and the open questions for the reviewer. Explain that the grades describe the evidence for why an arrangement works. They don't show that a pattern is widespread or that it gives good outcomes everywhere.
+End every run with a short report to the user: the patterns, their grades, which are contested, and their research depth, the hypotheses you kept out of rationales, the gaps the checker still reports, and the open questions for the reviewer. Explain that the grades describe the evidence for why an arrangement works. They don't show that a pattern is widespread or that it gives good outcomes everywhere.

@@ -34,14 +34,14 @@ A run that finds nothing to change still records which searches it made and when
 | Kind | Comes from | What the agent does |
 | --- | --- | --- |
 | fix-error | A checker error | Fixes it. While there are errors, nothing else is planned. |
-| resolve-contradiction | An actual case that contradicts a claim or pattern | Compares the case with the claim and proposes a ruling (section 6). |
+| resolve-contradiction | An actual case or a study that contradicts a claim, or a case that contradicts a pattern | Compares the case or study with the claim and proposes a ruling (section 6). |
 | replace-superseded | A superseded or withdrawn source that states a claim | Reads the successor and proposes new propositions from it. |
-| strengthen-weakest | The weakest claim in a pattern's rationale, when it is weak or moderate | Searches for evidence of the kind that would raise it. |
+| strengthen-weakest | The weakest claim in a pattern's rationale, when it is weak or moderate | Searches for evidence of the kind that would raise it. When a limiting proposition or a case has lowered the claim to weak, so that it is [contested](PATTERNS.md#contested-claims-and-patterns), compares the evidence on each side and proposes narrower conditions or separate claims. |
 | state-hypothesis | A hypothesis listed beside a pattern | Searches for a source that states it. |
 | confirm-reading | A proposition read only in passages, from an abstract or preview, or with an unconfirmed locator | Opens the full text and confirms the readings. |
 | document-arrangement | An inferred or partly inferred arrangement | Searches for a source that describes the practice. |
 | find-actual-case | A relationship applied only by hypothetical cases, or a pattern no actual case scores | Searches for a documented case that reports both the arrangement and the outcome. |
-| check-currency | A source never checked, or last checked before the watch interval | Checks whether it is current (section 3). |
+| check-currency | A source never checked, or a source or instrument last checked before the watch interval. Also a proposed instrument whose start date has passed, or one in force or paused whose end date has passed | Checks whether it is current (section 3). |
 | run-search | A saved watch search not run within the interval | Runs it and adds new material as candidates. |
 | close-gap | A stage gap | Closes it. |
 
@@ -96,8 +96,8 @@ Risk is consequence times doubt, each scored 1 to 3.
 
 | Consequence | When |
 | --- | --- |
-| 3 | The change raises a grade, changes a pattern's rationale, arrangement, requirement or limits, changes a reviewed pattern, changes the topic's evidence types or scope, or is a proposed ruling |
-| 2 | A new pattern, claim or case; a changed claim or case; a changed proposition that states a claim; a lower grade; a source found superseded |
+| 3 | The change raises a grade, changes a pattern's rationale, arrangement, requirement or limits, changes a pattern's kind, changes a reviewed pattern, adds, changes or removes a study result against a claim, changes the topic's evidence types or scope, or is a proposed ruling |
+| 2 | A new pattern, claim, case, effect evidence, procedure, instrument or link between instruments; a change to any of these except a pattern; a changed proposition that states a claim; a lower grade; a source found superseded |
 | 1 | Any other change to a source, proposition or concept |
 
 | Doubt | Starts at 1, and adds 1 for each of these |
@@ -119,10 +119,13 @@ A run can lower a grade without approval, because that only reduces confidence. 
 
 A hypothetical case never lowers a grade. It was written to apply a pattern, so it says nothing about what happened.
 
+A study that contradicts a claim is recorded as [effect evidence](PATTERNS.md#14-effect-evidence). It doesn't lower the grade by itself, because the study may match the pattern only in part. The plan asks for a ruling, and the queue lists the study as a decision for the reviewer. The checker keeps warning until the record names an accepted ruling in `resolved_by`.
+
 ## 7. What only the reviewer does
 
+- Decide what a study that contradicts a claim means for its grade.
 - Accept or reject a ruling. The ruling then records who decided and when.
-- Mark a pattern reviewed. The pattern's review record holds the pattern's fingerprint, from `python patterns.py fingerprint patterns.json PATTERN-ID`. The fingerprint covers the pattern, its causal claims, the propositions they rest on and its grade. If any of these changes later, including through a new ruling, the checker reports an error until the pattern is set back to candidate or reviewed again.
+- Mark a pattern reviewed. The pattern's review record holds the pattern's fingerprint, from `python patterns.py fingerprint patterns.json PATTERN-ID`. The fingerprint covers the pattern, its causal claims, the propositions they rest on, its grade and any effect evidence on it. If any of these changes later, including through a new ruling, the checker reports an error until the pattern is set back to candidate or reviewed again.
 - Merge the pull request. Merging approves the changes it holds.
 
 The checker can't tell who edited a file. The domain relies on the pull request, the fingerprint and the queue, which lists every grade increase as a decision.

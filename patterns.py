@@ -28,7 +28,7 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parent
 SCHEMA = json.loads((ROOT / 'schemas' / 'patterns.schema.json').read_text())
-BASE_TYPES = ('experimental', 'observational', 'theoretical')
+BASE_TYPES = ('experimental', 'quasi-experimental', 'observational', 'theoretical')
 # Evidence types every domain has, from the owner's rulings on the AI model risk example
 # (AIMR-R2 to AIMR-R4): name -> (base type it counts as, highest grade it can give, or None).
 CORE_TYPES = {
@@ -46,8 +46,10 @@ RULE_PARAMS = {
 KINDS = {
     'sources': 'source', 'problems': 'problem', 'patterns': 'pattern', 'concepts': 'concept',
     'propositions': 'proposition', 'causal_claims': 'causal claim',
-    'pattern_relationships': 'pattern relationship', 'cases': 'case',
+    'effects': 'effect evidence', 'pattern_relationships': 'pattern relationship', 'cases': 'case', 'procedures': 'procedure',
+    'instruments': 'instrument',
 }
+NOT_GRADED = 'not graded'
 
 
 class Report:
@@ -88,6 +90,26 @@ def index(d, r):
         if not i.startswith(prefix):
             r.error(i, f'identifier does not use the topic prefix {prefix}')
     return ids
+
+
+def descriptive(pattern):
+    """True for a pattern that states a distinction, not a practice. See PATTERNS.md, section 1."""
+    return pattern.get('kind') == 'descriptive'
+
+
+def marker(pattern):
+    """The evidence marker of the arrangement; a descriptive pattern has no arrangement."""
+    return pattern['arrangement']['marker'] if 'arrangement' in pattern else 'none'
+
+
+def effects_on(d, i):
+    """The effect evidence on a pattern or causal claim. It never enters a grade."""
+    return [e for e in d.get('effects', []) if i in (e['pattern'], e['claim'])]
+
+
+def open_effect(d, e):
+    """True when a study contradicts the claim and no accepted ruling has decided what that means."""
+    return e['bearing'] == 'contradicts' and e.get('resolved_by') not in accepted_rulings(d)
 
 
 def evidence_types(d):
@@ -136,15 +158,24 @@ def contradictions(d, key, target):
             for x in c[key] if x[field] == target and x[result] in results and x.get('resolved_by') not in ok]
 
 
+def counted_as(base, declared):
+    """The base type a reading counts as for a claim that declares these base types, or None when it does not count."""
+    if base in declared:
+        return base
+    # A comparison of similar groups is also an observation, so it can confirm a claim declared observational.
+    return 'observational' if base == 'quasi-experimental' and 'observational' in declared else None
+
+
 def claim_strength(d, claim):
     """Grade a causal claim from the propositions that support it.
 
     hypothesis: no read proposition states the cause and effect.
     strong:     an experimental type, or a domain type that counts as experimental.
-    moderate:   observational, from 2 or more independent sources.
+    moderate:   quasi-experimental, or observational from 2 or more independent sources.
     weak:       anything else: 1 source, or theoretical only.
     Only the read propositions that state the claim count. Each brings the evidence type of its
-    own reading or source, and counts only for a base type the claim declares. A core or ruled
+    own reading or source, and counts only for a base type the claim declares. A quasi-experimental
+    reading of a claim declared observational counts as observational. A core or ruled
     cap limits the grade a type can give. Each unresolved limiting proposition, and each actual
     case that contradicts the claim and is not resolved by a ruling, lowers the grade by one,
     to no less than weak. Accepted rulings can narrow what counts further (LOOP.md, section 4).
@@ -166,13 +197,14 @@ def claim_strength(d, claim):
               sources[p['source']].get('origin', p['source'])) for p in counted]
     # A reading counts only for a base type the claim declares, so it can confirm the declared type, never raise it.
     declared = {types.get(t) for t in claim['evidence_types']}
-    units = [(t, o) for t, o in units if t in types and types[t] in declared]
-    empirical = {o for t, o in units if types.get(t) in ('experimental', 'observational')}
+    units = [(t, counted_as(types.get(t), declared), o) for t, o in units]
+    units = [(t, base, o) for t, base, o in units if base]
+    empirical = {o for _, base, o in units if base != 'theoretical'}
     caps = type_caps(d)
     grades = ['weak']
-    for t in {t for t, _ in units}:
-        base = types.get(t)
-        g = 'strong' if base == 'experimental' else 'moderate' if base == 'observational' and len(empirical) >= 2 else 'weak'
+    for t, base in {(t, base) for t, base, _ in units}:
+        g = 'strong' if base == 'experimental' else \
+            'moderate' if base == 'quasi-experimental' or base == 'observational' and len(empirical) >= 2 else 'weak'
         if t in caps and GRADES.index(g) > GRADES.index(caps[t]):
             g = caps[t]
         grades.append(g)
@@ -184,8 +216,11 @@ def pattern_strength(d, pattern):
     """A pattern is as strong as its weakest necessary claim.
 
     Each causal claim that limits the pattern, and each actual case that contradicts it and is
-    not resolved by a ruling, lowers it by one grade, to no less than weak.
+    not resolved by a ruling, lowers it by one grade, to no less than weak. A descriptive pattern
+    makes no causal claim, so it is not graded.
     """
+    if descriptive(pattern):
+        return NOT_GRADED
     claims = {c['id']: c for c in d['causal_claims']}
     grades = [claim_strength(d, claims[i]) for i in pattern['rationale'] if i in claims]
     if not grades:
@@ -194,34 +229,84 @@ def pattern_strength(d, pattern):
     return lower(min(grades, key=GRADES.index), steps)
 
 
+def against(d, x):
+    """What the domain records against a causal claim or a practice pattern and no ruling has resolved, by identifier.
+
+    For a claim: its limiting propositions, the actual cases that contradict it and the studies that report a
+    result against it. For a pattern: the contested claims in its rationale and the actual cases that contradict it.
+    """
+    if 'cause' in x:
+        if claim_strength(d, x) == 'hypothesis':
+            return []
+        out = x.get('limited_by', []) + contradictions(d, 'claims', x['id']) + \
+            [e['id'] for e in d.get('effects', []) if e['claim'] == x['id'] and open_effect(d, e)]
+    else:
+        if descriptive(x):
+            return []
+        claims = {c['id']: c for c in d['causal_claims']}
+        out = [i for i in x['rationale'] if i in claims and against(d, claims[i])] + contradictions(d, 'patterns', x['id'])
+    return list(dict.fromkeys(out))
+
+
+def origins(d, claim):
+    """How many independent sources state a causal claim."""
+    props = {p['id']: p for p in d['propositions']}
+    sources = {s['id']: s for s in d['sources']}
+    return len({sources[s].get('origin', s) for s in (props.get(i, {}).get('source') for i in claim['stated_by']) if s in sources})
+
+
+def strength_text(d, x):
+    """The grade of a claim or pattern as readers see it, such as 'weak, contested'. The grade itself stays the same."""
+    grade = claim_strength(d, x) if 'cause' in x else pattern_strength(d, x)
+    return grade + (', contested' if against(d, x) else '')
+
+
+def contested_text(d, x):
+    """Why a claim or pattern is contested, in 1 sentence, or '' when it is not."""
+    ids = against(d, x)
+    if not ids:
+        return ''
+    if 'cause' in x:
+        n = origins(d, x)
+        return f"Contested: {plural(n, 'independent source')} {'states' if n == 1 else 'state'} this claim, and the domain records evidence that limits or contradicts it ({', '.join(ids)})."
+    return f"Contested: evidence limits or contradicts part of what this pattern rests on ({', '.join(ids)})."
+
+
 def support(d, pattern):
     """The causal claims and propositions a pattern rests on."""
     claims = {c['id']: c for c in d['causal_claims']}
-    cl = [claims[i] for i in pattern['rationale'] + pattern.get('limited_by', []) if i in claims]
+    cl = [claims[i] for i in pattern.get('rationale', []) + pattern.get('limited_by', []) if i in claims]
     pp = {i for c in cl for i in c['stated_by'] + c['propositions'] + c.get('limited_by', [])}
-    pp |= set(pattern['arrangement']['propositions']) | {i for q in pattern['competency_questions'] for i in q['propositions']}
+    pp |= set(pattern.get('arrangement', {}).get('propositions', [])) | {i for q in pattern['competency_questions'] for i in q['propositions']}
     return cl, sorted(pp)
 
 
+def readings(d):
+    """Everything read from a source passage: propositions and effect evidence, by identifier."""
+    return {x['id']: x for x in d['propositions'] + d.get('effects', [])}
+
+
 def unconfirmed(d, pattern):
-    """Read propositions a pattern rests on that were not checked against the full text of their source."""
-    props = {p['id']: p for p in d['propositions']}
+    """Readings a pattern rests on, or is tested by, that were not checked against the full text of their source."""
+    props = readings(d)
     sources = {s['id']: s for s in d['sources']}
     out = []
-    for i in support(d, pattern)[1]:
+    for i in support(d, pattern)[1] + [e['id'] for e in effects_on(d, pattern['id'])]:
         q = props.get(i, {})
         s = sources.get(q.get('source'))
-        if q.get('marker') == 'read' and s and (q.get('locator_checked') is False or s.get('access', 'not recorded') != 'full text'):
+        if q.get('marker', 'read') == 'read' and s and (q.get('locator_checked') is False or s.get('access', 'not recorded') != 'full text'):
             out.append(i)
     return out
 
 
 def fingerprint(d, pattern):
-    """A short hash of what a reviewer reviewed: the pattern, its claims, their propositions and its grade."""
+    """A short hash of what a reviewer reviewed: the pattern, its claims, their propositions, its grade and any effect evidence on it."""
     props = {p['id']: p for p in d['propositions']}
     cl, pp = support(d, pattern)
     body = {k: v for k, v in pattern.items() if k not in ('status', 'review')}
-    blob = json.dumps([body, cl, [props[i] for i in pp if i in props], pattern_strength(d, pattern)],
+    # Effect evidence is added only where there is some, so that earlier fingerprints still match.
+    seen = [e for e in d.get('effects', []) if e['pattern'] == pattern['id'] or e['claim'] in {c['id'] for c in cl}]
+    blob = json.dumps([body, cl, [props[i] for i in pp if i in props], pattern_strength(d, pattern)] + ([seen] if seen else []),
                       sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(blob.encode('utf-8')).hexdigest()[:12]
 
@@ -256,8 +341,8 @@ def item_sources(d, i):
     """The sources an item rests on, sorted.
 
     A pattern: the sources of its problem, and of the propositions behind its arrangement, competency
-    questions, causal claims and hypotheses. A causal claim: the sources of its propositions. A concept:
-    the source of its definition. A pattern relationship: the sources of its claims and of the actual
+    questions, causal claims and hypotheses, and of the effect evidence on it. A causal claim: the sources of
+    its propositions and of the effect evidence on it. A concept: the source of its definition. A pattern relationship: the sources of its claims and of the actual
     cases that apply it. An inferred proposition brings the sources it is derived from.
     """
     props = {p['id']: p for p in d['propositions']}
@@ -280,12 +365,13 @@ def item_sources(d, i):
 
     for p in d['patterns']:
         if p['id'] == i:
-            found |= {s['source'] for x in d['problems'] if x['id'] == p['problem'] for s in x['sources']}
+            found |= {s['source'] for x in d['problems'] if x['id'] == p.get('problem') for s in x['sources']}
             for k in support(d, p)[1]:
                 prop(k)
             for k in p.get('hypotheses', []):
                 claim(k)
     claim(i)
+    found |= {e['source'] for e in effects_on(d, i)}
     found |= {c['source'] for c in d['concepts'] if c['id'] == i}
     for x in d['pattern_relationships']:
         if x['id'] == i:
@@ -302,7 +388,8 @@ def research_depth(d, rests_on, steps=None):
     """How far the research behind a set of sources went.
 
     The trail is the sources, the sources on the citation paths that led to them, and the dead ends:
-    dropped sources reached by a link from the trail. The links counted start from a source on the trail.
+    dropped sources reached by a link from the trail. The links counted are those that start from a source the item
+    rests on. Links that start from another source on the trail are counted apart, because they may concern another question.
     """
     steps = source_steps(d) if steps is None else steps
     sources = {s['id']: s for s in d['sources']}
@@ -323,9 +410,20 @@ def research_depth(d, rests_on, steps=None):
             if x['from'] in trail and to not in trail and sources[to].get('status') == 'dropped':
                 trail.add(to)
                 grew = True
-    mine = [x for x in links if x['from'] in trail]
+    mine = [x for x in links if x['from'] in used]
+    way = [x for x in links if x['from'] in trail - used]
     followed = [x for x in mine if x.get('source')]
-    checked = [i for i in trail if sources[i].get('links_checked') or any(x['from'] == i for x in mine)]
+    # A link can lead to a new source, or join 2 sources that a search had already found.
+    new = [x for x in followed if sources.get(x['source'], {}).get('found_by') == 'citation']
+
+    def looked(i, k):
+        """Whether links in a direction were looked for from a source: 'yes', 'partly' or ''."""
+        s = sources[i]
+        return 'partly' if k in s.get('links_partly_checked', []) else \
+            'yes' if k in s.get('links_checked', []) or any(x['from'] == i and x['direction'] == k for x in mine + way) else ''
+    state = {i: [looked(i, k) for k in DIRECTIONS] for i in trail}
+    partly = [i for i in trail if 'partly' in state[i]]
+    checked = [i for i in trail if 'yes' in state[i] and i not in partly]
     by_step = {}
     for i in trail:
         if i in steps:
@@ -339,18 +437,21 @@ def research_depth(d, rests_on, steps=None):
         'access_not_recorded': sum(not sources[i].get('access') for i in used),
         'steps': max(known) if known else None,
         'step_not_recorded': sum(i not in steps for i in used),
-        'links_recorded': bool(checked),
+        'links_recorded': bool(checked or partly),
         'sources_with_links_checked': sum(i in checked for i in used),
-        'links_found': len(mine) if checked else None,
-        'links_followed': len(followed) if checked else None,
-        'followed_by_direction': {k: sum(x['direction'] == k for x in followed) for k in DIRECTIONS} if checked else None,
+        'sources_with_links_partly_checked': sum(i in partly for i in used),
+        'links_found': len(mine) if checked or partly else None,
+        'links_followed': len(followed) if checked or partly else None,
+        'links_followed_to_new_sources': len(new) if checked or partly else None,
+        'followed_by_direction': {k: sum(x['direction'] == k for x in followed) for k in DIRECTIONS} if checked or partly else None,
+        'links_on_the_way': {'found': len(way), 'followed': sum(bool(x.get('source')) for x in way)} if checked or partly else None,
         'by_step': [by_step[k] for k in sorted(by_step)],
         'trail': [{'source': i, 'citation': sources[i]['citation'], 'used': i in used, 'found_by': sources[i].get('found_by'),
                    'step': steps.get(i), 'access': sources[i].get('access'),
-                   'links_checked': [k for k in DIRECTIONS if k in sources[i].get('links_checked', []) or
-                                     any(x['from'] == i and x['direction'] == k for x in mine)]}
+                   'links_checked': [k + (' (partly)' if how == 'partly' else '') for k, how in zip(DIRECTIONS, state[i]) if how]}
                   for i in sorted(trail, key=lambda i: (i not in used, steps.get(i, 99), i))],
-        'unfollowed': [{k: x[k] for k in ('from', 'direction', 'work', 'url', 'note') if x.get(k)} for x in mine if not x.get('source')],
+        'unfollowed': [{k: x[k] for k in ('from', 'direction', 'work', 'url', 'note') if x.get(k)} | ({'on_the_way': True} if x['from'] not in used else {})
+                       for x in mine + way if not x.get('source')],
     }
 
 
@@ -381,9 +482,15 @@ def depth_text(x):
     if not x['links_recorded']:
         out.append('citation links not recorded')
         return ', '.join(out)
-    out.append(f"{x['links_followed']} of {plural(x['links_found'], 'citation link')} followed" if x['links_found'] else 'no citation links found')
-    if x['sources_with_links_checked'] < n:
-        out.append(f"links checked for {x['sources_with_links_checked']} of {plural(n, 'source')}")
+    full, part = x['sources_with_links_checked'], x['sources_with_links_partly_checked']
+    if not full + part:
+        out.append('citation links not checked')
+        return ', '.join(out)
+    a, b = x['links_followed_to_new_sources'], x['links_followed'] - x['links_followed_to_new_sources']
+    out.append((f"{x['links_followed']} of {plural(x['links_found'], 'citation link')} followed" +
+                (f" ({a} to new sources, {b} to sources already found)" if b else '')) if x['links_found'] else 'no citation links found')
+    if full < n:
+        out.append(f"links checked for {full} of {plural(n, 'source')}" + (f' and partly for {part}' if part else ''))
     return ', '.join(out)
 
 
@@ -399,9 +506,9 @@ def depths(d):
 
 
 def present_stage(d):
-    if d['pattern_relationships'] or d['cases'] or d['reasoning_tool']['rules'] or d['reasoning_tool']['excluded']:
+    if d['pattern_relationships'] or d['cases'] or d['reasoning_tool']['rules'] or d['reasoning_tool']['excluded'] or d.get('procedures'):
         return 4
-    if d['propositions'] or d['causal_claims'] or d['concepts']:
+    if d['propositions'] or d['causal_claims'] or d['concepts'] or d.get('effects') or d.get('instruments') or d.get('instrument_links'):
         return 3
     if d['patterns']:
         return 2
@@ -423,7 +530,9 @@ def check(d, stage=None):
     patterns = {p['id']: p for p in d['patterns']}
     for t in d['topic'].get('evidence_types', []):
         if t['name'] in BASE_TYPES:
-            r.error('topic', f"{t['name']} is a base evidence type; do not declare it")
+            r.error('topic', f"{t['name']} is a base evidence type; do not declare it" +
+                    (' (new since January 2027: remove the declaration, then see PATTERNS.md, section 4, for how it is graded)'
+                     if t['name'] == 'quasi-experimental' else ''))
         elif t['name'] in CORE_TYPES and t['counts_as'] != CORE_TYPES[t['name']][0]:
             r.error('topic', f"{t['name']} is a core evidence type that counts as {CORE_TYPES[t['name']][0]}; "
                              f"a domain cannot make it count as {t['counts_as']}")
@@ -442,7 +551,7 @@ def check(d, stage=None):
     # Stage 1: sources and recurring problems.
     if not d['sources']:
         r.gap(1, 'topic', 'no sources have been opened')
-    cited = set()
+    cited = {s['source'] for x in d.get('procedures', []) for s in x['sources']}
     for pr in d['problems']:
         refs(pr['id'], [s['source'] for s in pr['sources']], 'source')
         cited |= {s['source'] for s in pr['sources']}
@@ -464,6 +573,12 @@ def check(d, stage=None):
             r.error(s['id'], f'evidence type {t} is neither a base type nor declared in topic.evidence_types')
         if not t and s.get('status') != 'dropped':
             r.warn(s['id'], 'has no evidence_type, so its propositions do not count towards any grade')
+        quasi = [t] + [p.get('evidence_type') for p in d['propositions'] if p.get('source') == s['id']]
+        if s.get('status') != 'dropped' and not s.get('design') and any(types.get(x) == 'quasi-experimental' for x in quasi):
+            r.warn(s['id'], 'counts as quasi-experimental but has no design: say what makes the groups it compares similar, or type it as observational')
+        both = sorted(set(s.get('links_checked', [])) & set(s.get('links_partly_checked', [])))
+        if both:
+            r.error(s['id'], f"{', '.join(both)} is listed in both links_checked and links_partly_checked")
         cur = s.get('currency', {})
         if cur.get('status') == 'superseded' and cur.get('superseded_by', '').strip() == '':
             r.error(s['id'], 'a superseded source names what superseded it in superseded_by')
@@ -496,14 +611,17 @@ def check(d, stage=None):
 
     # Stage 2: patterns.
     if stage >= 2:
-        answered = {p['problem'] for p in d['patterns']}
+        answered = {p.get('problem') for p in d['patterns']}
         for pr in active:
             if pr['id'] not in answered:
                 r.gap(2, pr['id'], 'no pattern answers this problem')
     for p in d['patterns']:
-        refs(p['id'], [p['problem']], 'problem')
-        refs(p['id'], p['arrangement']['propositions'], 'proposition')
-        refs(p['id'], p['rationale'] + p.get('limited_by', []) + p.get('hypotheses', []), 'causal claim')
+        if descriptive(p):
+            r.warn(p['id'], 'is descriptive, so it is not graded: confirm that it states a distinction, and not what actors do about a problem')
+        else:
+            refs(p['id'], [p['problem']], 'problem')
+            refs(p['id'], p['arrangement']['propositions'], 'proposition')
+        refs(p['id'], p.get('rationale', []) + p.get('limited_by', []) + p.get('hypotheses', []), 'causal claim')
         refs(p['id'], p.get('concepts', []), 'concept')
         if len(p['competency_questions']) < 2:
             r.gap(2, p['id'], 'needs at least 2 competency questions')
@@ -514,12 +632,12 @@ def check(d, stage=None):
                 r.gap(2, where, 'the expected answer is already in the pattern name')
             if stage >= 3 and not q['propositions']:
                 r.gap(3, where, 'the expected answer cites no proposition')
-        marker = p['arrangement']['marker']
-        read = [i for i in p['arrangement']['propositions'] if props.get(i, {}).get('marker') == 'read']
-        if marker in ('read', 'partly inferred') and stage >= 3 and not read:
-            r.error(p['id'], f'the arrangement is marked {marker} but cites no read proposition')
-        if marker != 'read':
-            r.warn(p['id'], f'the arrangement is {marker}: the problem is documented, the response is not fully documented')
+        mark = marker(p)
+        read = [i for i in p.get('arrangement', {}).get('propositions', []) if props.get(i, {}).get('marker') == 'read']
+        if mark in ('read', 'partly inferred') and stage >= 3 and not read:
+            r.error(p['id'], f'the arrangement is marked {mark} but cites no read proposition')
+        if mark in ('inferred', 'partly inferred'):
+            r.warn(p['id'], f'the arrangement is {mark}: the problem is documented, the response is not fully documented')
         if p['status'] == 'reviewed' and 'review' not in p:
             r.error(p['id'], 'a reviewed pattern needs a review record (by, on)')
         elif p['status'] == 'reviewed':
@@ -530,7 +648,7 @@ def check(d, stage=None):
                 r.error(p['id'], f"changed since its review on {p['review']['on']}: set it to candidate, or have it reviewed again")
             if 'review-needs-full-text' in rules:
                 for i in unconfirmed(d, p):
-                    r.error(p['id'], f"{i} was not checked against the full text of {props[i]['source']}, so the pattern cannot be reviewed")
+                    r.error(p['id'], f"{i} was not checked against the full text of {readings(d)[i]['source']}, so the pattern cannot be reviewed")
 
     # Stage 3: concepts, propositions and causal claims.
     for c in d['concepts']:
@@ -577,6 +695,13 @@ def check(d, stage=None):
             r.gap(3, c['id'], 'cites no read proposition')
     hypotheses = {i for i, c in claims.items() if claim_strength(d, c) == 'hypothesis'}
     for p in d['patterns']:
+        if descriptive(p):
+            if stage >= 3:
+                if not p.get('concepts'):
+                    r.gap(3, p['id'], 'is descriptive but names no concept that defines the distinction')
+                if not item_sources(d, p['id']):
+                    r.gap(3, p['id'], 'is descriptive but none of its expected answers rests on a read proposition')
+            continue
         for i in p['rationale']:
             if i in hypotheses:
                 r.error(p['id'], f'{i} is a hypothesis: no read proposition states it, so it cannot be part of the rationale')
@@ -585,6 +710,27 @@ def check(d, stage=None):
                 r.warn(p['id'], f'{i} is listed as a hypothesis but a read proposition now states it')
         if stage >= 3 and not [i for i in p['rationale'] if i in claims and i not in hypotheses]:
             r.gap(3, p['id'], 'has no causal claim in its rationale')
+    for e in d.get('effects', []):
+        refs(e['id'], [e['source']], 'source')
+        refs(e['id'], [e['pattern']], 'pattern')
+        refs(e['id'], [e['claim']], 'causal claim')
+        cited.add(e['source'])
+        p = patterns.get(e['pattern'])
+        if p and descriptive(p):
+            r.error(e['id'], f"{p['id']} is descriptive, so it has no effect for a study to report")
+        elif p and e['claim'] not in p['rationale'] + p.get('limited_by', []) + p.get('hypotheses', []):
+            r.error(e['id'], f"{p['id']} does not list {e['claim']} in rationale, limited_by or hypotheses")
+        if e.get('evidence_type') and e['evidence_type'] not in types:
+            r.error(e['id'], f"evidence type {e['evidence_type']} is neither a base type nor declared in topic.evidence_types")
+        if e.get('locator_checked') is False:
+            r.warn(e['id'], 'the locator could not be confirmed in the source as opened')
+        if e.get('resolved_by') and e['resolved_by'] not in ok_rulings:
+            r.error(e['id'], f"{e['resolved_by']} is not an accepted ruling, so it cannot resolve a contradiction")
+        if open_effect(d, e):
+            r.warn(e['id'], f"reports a result against {e['claim']} ({e['match']} match). The grade does not change until a reviewer decides what it means")
+        if e['bearing'] == 'supports' and e['claim'] in hypotheses:
+            r.warn(e['id'], f"supports the hypothesis {e['claim']}; if the source states the cause and the effect, add a read proposition to stated_by")
+    check_instruments(d, r, refs, stage)
     if stage >= 3:
         for s in d['sources']:
             if s['id'] not in cited and s['id'] not in dropped:
@@ -622,7 +768,8 @@ def check(d, stage=None):
             if x['arrangement'] == 'unknown' and x['score'] != 'not scored':
                 r.error(c['id'], f"{x['pattern']}: the arrangement is unknown, so the case cannot score the pattern")
             if c['kind'] == 'actual' and x['score'] == 'contradicts' and x.get('resolved_by') not in ok_rulings:
-                r.warn(c['id'], f"contradicts {x['pattern']}, which loses 1 grade until a ruling resolves it")
+                r.warn(c['id'], f"contradicts {x['pattern']}, which " + ('is not graded; a ruling must resolve it'
+                       if descriptive(patterns.get(x['pattern'], {})) else 'loses 1 grade until a ruling resolves it'))
         for x in c['claims']:
             if c['kind'] == 'actual' and x['result'] in CONTRADICTS and x.get('resolved_by') not in ok_rulings:
                 r.warn(c['id'], f"contradicts {x['claim']}, which loses 1 grade until a ruling resolves it")
@@ -633,7 +780,10 @@ def check(d, stage=None):
         refs(pr['id'], [pr['from'], pr['to']], 'pattern')
         refs(pr['id'], pr['claims'], 'causal claim')
         refs(pr['id'], pr['cases'], 'case')
-        if not pr['claims']:
+        plain = [i for i in (pr['from'], pr['to']) if descriptive(patterns.get(i, {}))]
+        if plain and pr['type'] not in ('requires', 'refines'):
+            r.error(pr['id'], f"{plain[0]} is descriptive and has no effects, so its relationships are requires or refines")
+        if not pr['claims'] and not plain:
             r.error(pr['id'], 'a pattern relationship names the causal claims whose effects produce it')
         if pr['type'] == 'conflicts with' and pr['from'] == pr['to'] and not pr.get('actor'):
             r.error(pr['id'], 'a pattern that conflicts with itself must name the actor')
@@ -650,6 +800,19 @@ def check(d, stage=None):
             r.gap(4, pr['id'], 'no actual case exercises this relationship' if pr['cases'] else 'no case exercises this relationship')
         if any(i in hypotheses for i in pr['claims']) and pr.get('marker') != 'hypothetical':
             r.error(pr['id'], 'rests on a hypothesis, so mark it hypothetical')
+    for x in d.get('procedures', []):
+        refs(x['id'], [s['source'] for s in x['sources']], 'source')
+        parts = {y['pattern'] for y in x['patterns']}
+        refs(x['id'], sorted(parts), 'pattern')
+        for i in sorted({i for y in x['steps'] + x['ensures'] for i in y.get('patterns', [])} - parts):
+            r.error(x['id'], f'{i} is named in a step or in ensures, but not in the patterns the procedure combines')
+        if stage >= 4 and not parts:
+            r.gap(4, x['id'], 'names no pattern, so it is not described as a combination of patterns')
+        if stage >= 4 and not x['ensures']:
+            r.gap(4, x['id'], 'does not say what the combination ensures')
+        for y in x['ensures']:
+            if not y['patterns']:
+                r.error(x['id'], f"names no pattern that this depends on: {y['text']}")
     tool = d['reasoning_tool']
     for rule in tool['rules']:
         refs(rule['id'], [rule['pattern']], 'pattern')
@@ -692,15 +855,62 @@ def check(d, stage=None):
     return r, stage
 
 
+def check_instruments(d, r, refs, stage):
+    """Instruments and the links between them (PATTERNS.md, section 16). They never affect a grade."""
+    props = {p['id']: p for p in d['propositions']}
+    has = lambda ids: any(props.get(i, {}).get('marker') == 'read' for i in ids)
+    status = {x['id']: x['status'] for x in d.get('instruments', [])}
+    for x in d.get('instruments', []):
+        refs(x['id'], x['propositions'], 'proposition')
+        refs(x['id'], x.get('patterns', []), 'pattern')
+        if stage >= 3 and not has(x['propositions']):
+            r.gap(3, x['id'], 'rests on no read proposition')
+        # Dates can be a year or a month, so compare only as far as both go.
+        a, b = x.get('from', ''), x.get('until', '')
+        n = min(len(a), len(b))
+        if n and a[:n] > b[:n]:
+            r.error(x['id'], f'ends ({b}) before it starts ({a})')
+    seen = set()
+    for x in d.get('instrument_links', []):
+        where = f"{x['from']} {x['type']} {x['to']}"
+        refs(where, [x['from'], x['to']], 'instrument')
+        refs(where, x['propositions'], 'proposition')
+        if x['from'] == x['to']:
+            r.error(where, 'links the instrument to itself')
+        if (x['from'], x['type'], x['to']) in seen:
+            r.error(where, 'is listed more than once')
+        seen.add((x['from'], x['type'], x['to']))
+        if x['marker'] == 'read' and not has(x['propositions']):
+            r.error(where, 'is marked read but cites no read proposition')
+        if x['type'] == 'replaces' and status.get(x['from']) == status.get(x['to']) == 'in force':
+            r.warn(where, 'both are recorded as in force; check the status of the one that was replaced')
+
+
+def instrument_links(d, i):
+    """The links from and to an instrument, as text."""
+    return [f"{x['from']} {x['type']} {x['to']} ({x['marker']}): {x['explanation']}" +
+            (f" ({', '.join(x['propositions'])})" if x['propositions'] else '') for x in d.get('instrument_links', []) if i in (x['from'], x['to'])]
+
+
+def instrument_dates(x):
+    """When an instrument applies, such as 'from 2024-04 until 2027'."""
+    return ' '.join(f'{k} {x[k]}' for k in ('from', 'until') if x.get(k)) or 'not recorded'
+
+
+def instrument_status(x):
+    return x['status'] + (f". {x['status_note']}" if x.get('status_note') else '')
+
+
 def summary(d):
     rows = []
     depth = depths(d)
     claims = {c['id']: c for c in d['causal_claims']}
     for p in d['patterns']:
         rows.append(dict(
-            id=p['id'], name=p['name'], strength=pattern_strength(d, p),
-            arrangement=p['arrangement']['marker'], status=p['status'], research_depth=depth_text(depth[p['id']]),
-            claims={i: claim_strength(d, claims[i]) for i in p['rationale'] + p.get('hypotheses', []) if i in claims}))
+            id=p['id'], name=p['name'], kind=p.get('kind', 'practice'), strength=pattern_strength(d, p), contested=bool(against(d, p)),
+            arrangement=marker(p), status=p['status'], research_depth=depth_text(depth[p['id']]),
+            claims={i: claim_strength(d, claims[i]) for i in p.get('rationale', []) + p.get('hypotheses', []) if i in claims},
+            contested_claims=[i for i in p.get('rationale', []) if i in claims and against(d, claims[i])]))
     return rows
 
 
@@ -721,8 +931,11 @@ def cmd_check(args):
         if rows:
             print('\nPatterns:')
             for x in rows:
-                graded = ', '.join(f'{k} {v}' for k, v in x['claims'].items())
-                print(f"  {x['id']} {x['strength']} (arrangement {x['arrangement']}; {x['status']}): {graded}")
+                if x['kind'] == 'descriptive':
+                    print(f"  {x['id']} {x['strength']} (descriptive; {x['status']})")
+                    continue
+                graded = ', '.join(f'{k} {v}' + (' and contested' if k in x['contested_claims'] else '') for k, v in x['claims'].items())
+                print(f"  {x['id']} {x['strength']}{', contested' if x['contested'] else ''} (arrangement {x['arrangement']}; {x['status']}): {graded}")
     return 1 if r.errors else 2 if r.gaps else 0
 
 
@@ -742,7 +955,7 @@ def anchor(i):
 
 def linked(d, text):
     """Link every identifier to its definition; anchor(i) marks the definition."""
-    known = {x['id'] for k in KINDS for x in d[k]} | {x['id'] for x in d['reasoning_tool']['rules']} | \
+    known = {x['id'] for k in KINDS for x in d.get(k, [])} | {x['id'] for x in d['reasoning_tool']['rules']} | \
         {x['id'] for x in d['review'].get('rulings', [])}
     pattern = re.compile(r'(?<![\w-])(' + '|'.join(sorted(map(re.escape, known), key=len, reverse=True)) + r')(?![\w-])')
     lines = []
@@ -763,6 +976,24 @@ def render(d):
     return linked(d, draft(d))
 
 
+def procedure_rows(x):
+    """(label, text) pairs of a procedure, for the reading view and the site."""
+    return [[k, v if isinstance(v, str) else ' '.join(v) or 'None'] for k, v in procedure_fields(x)]
+
+
+def procedure_fields(x):
+    rows = [('Summary', x['summary'])] if x.get('summary') else []
+    rows += [('Sources', ', '.join(f"{s['source']}, {s['locator']}" for s in x['sources'])),
+             ('Steps', [f"Step {n}. {s['who']}: {s['action']}" + (f" ({', '.join(s['patterns'])})" if s.get('patterns') else '') for n, s in enumerate(x['steps'], 1)]),
+             ('Patterns combined', [f"{y['pattern']}: {y['role']}" for y in x['patterns']]),
+             ('What the combination ensures', [f"{y['text'].rstrip('.')} (depends on {', '.join(y['patterns'])})." for y in x['ensures']]),
+             ('Parts no pattern describes', x['missing'])]
+    for k, label in (('limits', 'Limits of this description'), ('notes', 'Notes')):
+        if x.get(k):
+            rows.append((label, x[k]))
+    return rows
+
+
 def draft(d):
     claims = {c['id']: c for c in d['causal_claims']}
     depth = depths(d)
@@ -773,29 +1004,52 @@ def draft(d):
     if t.get('period'):
         out += ['', f"**Period:** {t['period']}"]
     out += ['', '## Patterns', '', table(['Id', 'Pattern', 'Problem', 'Evidence strength', 'Research depth', 'Arrangement', 'Status'],
-            [[p['id'], p['name'], p['problem'], pattern_strength(d, p), depth_short(depth[p['id']]), p['arrangement']['marker'], p['status']]
+            [[p['id'], p['name'], p.get('problem', 'none: descriptive'), strength_text(d, p), depth_short(depth[p['id']]), marker(p), p['status']]
              for p in d['patterns']])]
     for p in d['patterns']:
         qs = ' '.join(f"{q['id']}. {q['question']} Expected: {q['expected']}" +
                       (f" ({', '.join(q['propositions'])})" if q['propositions'] else '') for q in p['competency_questions'])
-        rows = [['Problem', p['problem']], ['Scenario', p['scenario']],
-                ['Arrangement', f"{p['arrangement']['text']} ({p['arrangement']['marker']})"],
-                ['Requirement', p['requirement']], ['Forces', ' '.join(p['forces'])], ['Competency questions', qs],
-                ['Rationale', ', '.join(f'{i} ({claim_strength(d, claims[i])})' for i in p['rationale'] if i in claims)]]
+        if descriptive(p):
+            rows = [['Kind', 'Descriptive: a distinction that records must show'], ['Scenario', p['scenario']],
+                    ['Requirement', p['requirement']], ['Competency questions', qs]]
+        else:
+            rows = [['Problem', p['problem']], ['Scenario', p['scenario']],
+                    ['Arrangement', f"{p['arrangement']['text']} ({p['arrangement']['marker']})"],
+                    ['Requirement', p['requirement']], ['Forces', ' '.join(p['forces'])], ['Competency questions', qs],
+                    ['Rationale', ', '.join(f'{i} ({strength_text(d, claims[i])})' for i in p['rationale'] if i in claims)]]
         if p.get('hypotheses'):
             rows.append(['Hypotheses outside the rationale', ', '.join(p['hypotheses'])])
         if p.get('limited_by'):
             rows.append(['Limited by', ', '.join(p['limited_by'])])
-        rows.append(['Evidence strength', pattern_strength(d, p)])
+        if effects_on(d, p['id']):
+            rows.append(['Effect evidence', ', '.join(f"{e['id']} ({e['bearing']}, {e['match']} match)" for e in effects_on(d, p['id']))])
+        rows.append(['Evidence strength', strength_text(d, p) + (f'. {contested_text(d, p)}' if against(d, p) else '')])
+        used = [x['id'] for x in d.get('instruments', []) if p['id'] in x.get('patterns', [])]
+        if used:
+            rows.append(['Instruments that show it', ', '.join(used)])
         rows.append(['Research depth', depth_text(depth[p['id']])])
         out += ['', f"### {anchor(p['id'])}: {p['name']}", '', table(['Field', 'Content'], rows)]
     out += ['', '## Recurring problems', '', table(['Id', 'Problem', 'Who faces it', 'Sources', 'Status'],
             [[anchor(x['id']), x['statement'], ', '.join(x['faced_by']), ', '.join(s['source'] for s in x['sources']),
               x['status'] + (f" ({x['dropped_reason']})" if x['status'] == 'dropped' else '')] for x in d['problems']])]
+    if d.get('instruments'):
+        out += ['', '## Instruments', '', 'The policies, programmes, rules and standards that exist in this setting. A record says what is in place. It does not say whether it works.', '',
+                table(['Id', 'Instrument', 'Kind', 'Issued by', 'Status', 'Dates', 'Terms', 'Checked on', 'Read in', 'Patterns'],
+                      [[anchor(x['id']), x['name'], x['kind'], x['issued_by'], instrument_status(x), instrument_dates(x), x.get('terms', ''), x['checked_on'],
+                        ', '.join(x['propositions']), ', '.join(x.get('patterns', []))] for x in d['instruments']])]
+    if d.get('instrument_links'):
+        out += ['', 'Links between instruments:', '', table(['From', 'Link', 'To', 'How', 'Marker', 'Read in'],
+                [[x['from'], x['type'], x['to'], x['explanation'], x['marker'], ', '.join(x['propositions'])] for x in d['instrument_links']])]
     out += ['', '## Causal claims', '', table(['Id', 'Cause', 'Effect', 'Mechanism', 'Conditions', 'Evidence', 'Strength', 'Stated by', 'Other support', 'Limited by'],
             [[anchor(c['id']), c['cause'], c['effect'], c['mechanism'], c['conditions'], ', '.join(c['evidence_types']),
-              claim_strength(d, c), ', '.join(c['stated_by']) or 'none', ', '.join(c['propositions']),
+              strength_text(d, c), ', '.join(c['stated_by']) or 'none', ', '.join(c['propositions']),
               ', '.join(c.get('limited_by', []))] for c in d['causal_claims']])]
+    if d.get('effects'):
+        out += ['', '## Effect evidence', '', 'What studies report about the effect of a pattern. It does not change a grade.', '',
+                table(['Id', 'Source and locator', 'Pattern', 'Claim', 'Match', 'Comparison', 'Result', 'Bearing on the claim', 'Conditions'],
+                      [[anchor(e['id']), f"{e['source']}, {e['locator']}" + (' (locator unconfirmed)' if e.get('locator_checked') is False else ''), e['pattern'], e['claim'],
+                        e['match'] + (f" ({e['match_note']})" if e.get('match_note') else ''), e['comparison'], e['result'],
+                        e['bearing'] + (f" (resolved by {e['resolved_by']})" if e.get('resolved_by') else ''), e['conditions']] for e in d['effects']])]
     out += ['', '## Concepts', '', table(['Id', 'Term', 'Definition', 'Near misses', 'Source', 'Wording'],
             [[anchor(c['id']), c['term'], c['definition'], '; '.join(c['near_misses']), f"{c['source']}, {c['locator']}", c['wording']]
              for c in d['concepts']])]
@@ -811,6 +1065,10 @@ def draft(d):
             [[anchor(c['id']), c['kind'], c['scenario'], '; '.join(f"{x['pattern']} ({x['arrangement']}, {x['score']})" for x in c['patterns']),
               c['expected'], c.get('observed', 'not applicable'), '; '.join(f"{x['claim']} {x['result']}" for x in c['claims'])]
              for c in d['cases']])]
+    if d.get('procedures'):
+        out += ['', '## Procedures', '', 'Published procedures, described as combinations of patterns.']
+    for x in d.get('procedures', []):
+        out += ['', f"### {anchor(x['id'])}: {x['name']}", '', table(['Field', 'Content'], procedure_rows(x))]
     tool = d['reasoning_tool']
     out += ['', '## Reasoning tool', ''] + [f"- {anchor(x['id'])} (from {x['pattern']}): {x['rule']}" for x in tool['rules']]
     out += [f"- {x['pattern']} has no rule: {x['reason']}" for x in tool['excluded']]
@@ -858,7 +1116,7 @@ def blank(topic, prefix):
     return {'dif': '0.2.0-draft',
             'topic': {'name': topic, 'in_scope': ['To be stated in stage 1'], 'out_of_scope': ['To be stated in stage 1'], 'prefix': prefix},
             'sources': [], 'problems': [], 'patterns': [], 'concepts': [], 'relationships': [], 'propositions': [],
-            'causal_claims': [], 'pattern_relationships': [], 'cases': [], 'reasoning_tool': {'rules': [], 'excluded': []},
+            'causal_claims': [], 'effects': [], 'pattern_relationships': [], 'cases': [], 'procedures': [], 'instruments': [], 'instrument_links': [], 'reasoning_tool': {'rules': [], 'excluded': []},
             'review': {'open_questions': [], 'least_sure': []}}
 
 
@@ -889,6 +1147,21 @@ def framework_version():
     return f'DIF {core}, commit {commit or "unknown"}' + (' with uncommitted changes' if dirty else '')
 
 
+# The answers to the starting questions in AGENTS.md. The domain template's WORK.md holds the same section.
+STARTING_BRIEF = """## Starting brief
+
+The agent records the answers to the [starting questions](AGENTS.md#starting-questions) here. Status is "from the user" or "provisional".
+
+| Question | Answer | Status |
+| --- | --- | --- |
+| Use | Not recorded | |
+| Scope | Not recorded | |
+| Sources | Not recorded | |
+| Depth | Not recorded | |
+
+"""
+
+
 def cmd_init(args):
     folder = Path(args.folder).resolve()
     if not args.topic.strip():
@@ -901,7 +1174,7 @@ def cmd_init(args):
     version = framework_version()
     (folder / 'framework.ref').write_text(version + '\n')
     (folder / 'WORK.md').write_text(f'# Work log: {args.topic}\n\nBuilt with {version}, as [framework.ref](framework.ref) records. '
-                                    'The checker and core files in this folder come from that version.\n\n'
+                                    'The checker and core files in this folder come from that version.\n\n' + STARTING_BRIEF + '## Stages\n\n'
                                     'Record each stage: what was done, the check result and the next step.\n')
     (folder / 'README.md').write_text(
         f'# {args.topic}\n\nA pattern-first domain built with the Domain Intelligence Framework (DIF). '
@@ -912,7 +1185,7 @@ def cmd_init(args):
         subprocess.run(['git', 'init', '-q', '-b', 'main', str(folder)], check=True)
     except (OSError, subprocess.CalledProcessError):
         print('Git is unavailable; the folder was created without a repository.', file=sys.stderr)
-    print(f'Created {folder}. Next: stage 1 in AGENTS.md.')
+    print(f'Created {folder}. Next: record the starting brief in WORK.md, then stage 1 in AGENTS.md.')
     return 0
 
 
@@ -942,9 +1215,12 @@ def cmd_depth(args):
         print(table(['Source', 'Citation', 'Found by', 'Step', 'Read', 'Links checked', 'Used by the item'],
                     [[t['source'], t['citation'], t['found_by'] or 'not recorded', 'not recorded' if t['step'] is None else t['step'],
                       t['access'] or 'not recorded', ', '.join(t['links_checked']) or 'no', 'yes' if t['used'] else 'no'] for t in x['trail']]))
+        way = x['links_on_the_way']
+        if way and way['found']:
+            print(f"\nLinks from sources on the way, which the item does not rest on: {way['found']} found, {way['followed']} followed.")
         print(f"\nLinks not followed: {len(x['unfollowed'])}")
         for u in x['unfollowed']:
-            print(f"  - {u['from']} {u['direction']} {u['work']}" + (f" ({u['note']})" if u.get('note') else ''))
+            print(f"  - {u['from']} {u['direction']} {u['work']}" + (f" ({u['note']})" if u.get('note') else '') + (' [from a source on the way]' if u.get('on_the_way') else ''))
         return 0
     order = sorted(all_depths, key=lambda i: depth_key(all_depths[i]))
     if args.json:
