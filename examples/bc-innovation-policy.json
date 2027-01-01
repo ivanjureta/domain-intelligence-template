@@ -1502,7 +1502,7 @@
     "BCIP-CC1",
     "BCIP-CC18"
    ],
-   "status": "checked",
+   "status": "reviewed",
    "limited_by": [
     "BCIP-CC3",
     "BCIP-CC19"
@@ -1511,7 +1511,12 @@
     "BCIP-K02",
     "BCIP-K06"
    ],
-   "notes": "Research followed 1 citation step on January 1, 2027. The studies agree that credits raise small firms' R&D. They disagree on whether a much higher rate for small firms is worth its cost. Split from BCIP-P9 on the same day. The split awaits Ivan Jureta's review."
+   "notes": "Research followed 1 citation step on January 1, 2027. The studies agree that credits raise small firms' R&D. They disagree on whether a much higher rate for small firms is worth its cost. Split from BCIP-P9 on the same day. Ivan Jureta accepted the split on January 1, 2027.",
+   "review": {
+    "by": "Ivan Jureta",
+    "on": "2027-01-01",
+    "fingerprint": "06b488648da8"
+   }
   },
   {
    "id": "BCIP-P2",
@@ -1566,12 +1571,17 @@
     "BCIP-CC4",
     "BCIP-CC5"
    ],
-   "status": "checked",
+   "status": "reviewed",
    "concepts": [
     "BCIP-K03",
     "BCIP-K04"
    ],
-   "notes": "Partly inferred: the limits are read from programme rules. Different treatment by firm size is a researcher's recommendation. We found no Canadian rule that does it."
+   "notes": "Partly inferred: the limits are read from programme rules. Different treatment by firm size is a researcher's recommendation. We found no Canadian rule that does it.",
+   "review": {
+    "by": "Ivan Jureta",
+    "on": "2027-01-01",
+    "fingerprint": "6806774ebded"
+   }
   },
   {
    "id": "BCIP-P3",
@@ -1614,11 +1624,16 @@
    "rationale": [
     "BCIP-CC6"
    ],
-   "status": "checked",
+   "status": "reviewed",
    "limited_by": [
     "BCIP-CC7"
    ],
-   "notes": "NRC IRAP's own funding stages were not read in detail."
+   "notes": "NRC IRAP's own funding stages were not read in detail.",
+   "review": {
+    "by": "Ivan Jureta",
+    "on": "2027-01-01",
+    "fingerprint": "90461f90a122"
+   }
   },
   {
    "id": "BCIP-P4",
@@ -1668,13 +1683,18 @@
    "rationale": [
     "BCIP-CC8"
    ],
-   "status": "checked",
+   "status": "reviewed",
    "hypotheses": [
     "BCIP-CC9"
    ],
    "concepts": [
     "BCIP-K08"
-   ]
+   ],
+   "review": {
+    "by": "Ivan Jureta",
+    "on": "2027-01-01",
+    "fingerprint": "a7735ab5dba6"
+   }
   },
   {
    "id": "BCIP-P5",
@@ -1718,14 +1738,19 @@
    "rationale": [
     "BCIP-CC10"
    ],
-   "status": "checked",
+   "status": "reviewed",
    "hypotheses": [
     "BCIP-CC11"
    ],
    "concepts": [
     "BCIP-K07"
    ],
-   "notes": "Partly inferred: the Canadian streams define challenges or buy prototypes. Fully open topics are read from the US study."
+   "notes": "Partly inferred: the Canadian streams define challenges or buy prototypes. Fully open topics are read from the US study.",
+   "review": {
+    "by": "Ivan Jureta",
+    "on": "2027-01-01",
+    "fingerprint": "850cafcea29e"
+   }
   },
   {
    "id": "BCIP-P6",
@@ -1768,14 +1793,19 @@
    "rationale": [
     "BCIP-CC12"
    ],
-   "status": "checked",
+   "status": "reviewed",
    "limited_by": [
     "BCIP-CC13",
     "BCIP-CC14"
    ],
    "concepts": [
     "BCIP-K05"
-   ]
+   ],
+   "review": {
+    "by": "Ivan Jureta",
+    "on": "2027-01-01",
+    "fingerprint": "d871e12dffe8"
+   }
   },
   {
    "id": "BCIP-P7",
@@ -1819,7 +1849,12 @@
    "rationale": [
     "BCIP-CC15"
    ],
-   "status": "checked"
+   "status": "reviewed",
+   "review": {
+    "by": "Ivan Jureta",
+    "on": "2027-01-01",
+    "fingerprint": "67095b967512"
+   }
   },
   {
    "id": "BCIP-P8",
@@ -1868,10 +1903,15 @@
    "rationale": [
     "BCIP-CC16"
    ],
-   "status": "checked",
+   "status": "reviewed",
    "limited_by": [
     "BCIP-CC17"
-   ]
+   ],
+   "review": {
+    "by": "Ivan Jureta",
+    "on": "2027-01-01",
+    "fingerprint": "2f030fa4e834"
+   }
   },
   {
    "id": "BCIP-P9",
@@ -1922,12 +1962,17 @@
    "rationale": [
     "BCIP-CC2"
    ],
-   "status": "checked",
+   "status": "reviewed",
    "concepts": [
     "BCIP-K01",
     "BCIP-K02"
    ],
-   "notes": "Split from BCIP-P1 on January 1, 2027. The split awaits Ivan Jureta's review. The case rests on 1 study."
+   "notes": "Split from BCIP-P1 on January 1, 2027. Ivan Jureta accepted the split on January 1, 2027. The case rests on 1 study.",
+   "review": {
+    "by": "Ivan Jureta",
+    "on": "2027-01-01",
+    "fingerprint": "ce74b7ae8827"
+   }
   }
  ],
  "concepts": [
@@ -3975,9 +4020,6 @@
  },
  "review": {
   "open_questions": [
-   "Should the 3 claims that rose from weak to moderate when DIF set a grade for quasi-experimental studies keep that grade? They are BCIP-CC12, BCIP-CC13 and BCIP-CC17. Each rests on 1 study read in passages. BCIP-CC13 and BCIP-CC17 report no measurable effect, which does not show that there is none.",
-   "Should BCIP-CC10 stay weak? Its study compares winners and losers within each kind of competition, but not open with conventional competitions in the same way. We declared it observational. Counting it as quasi-experimental would make BCIP-CC10 and BCIP-P5 moderate.",
-   "Should the split of BCIP-P1 stand? Claude split it in 2 on January 1, 2027: a higher rate for small firms (BCIP-P1), and cash refunds for firms that owe no tax (BCIP-P9). The evidence for each is different. The unsplit version is kept with the domain's files.",
    "Should 2 more patterns be added: measuring results with a comparison group, and keeping people with an interest out of funding decisions? Sources for both were opened.",
    "Every source was read through a tool that returns passages or summaries. Passages and page numbers should be checked against the originals, starting with those marked unconfirmed.",
    "Programmes not yet checked: ElevateIP, BOREALIS, the Business Development Bank of Canada's funds, the BC manufacturing investment credit, the BC Knowledge Development Fund, Ignite (closed when checked) and sector bodies such as Genome BC."
@@ -3989,6 +4031,28 @@
    "BCIP-P5",
    "BCIP-REL6",
    "BCIP-PP78"
+  ],
+  "decisions": [
+   {
+    "on": "2027-01-01",
+    "by": "Ivan Jureta",
+    "decision": "The 9 patterns are accepted as published. This includes the split of BCIP-P1 into BCIP-P1 and BCIP-P9, and the grades as shown: BCIP-CC12, BCIP-CC13 and BCIP-CC17 stay moderate and BCIP-CC10 stays weak. It was a general acceptance. No check of the passages against the original sources is recorded.",
+    "affects": [
+     "BCIP-P1",
+     "BCIP-P2",
+     "BCIP-P3",
+     "BCIP-P4",
+     "BCIP-P5",
+     "BCIP-P6",
+     "BCIP-P7",
+     "BCIP-P8",
+     "BCIP-P9",
+     "BCIP-CC10",
+     "BCIP-CC12",
+     "BCIP-CC13",
+     "BCIP-CC17"
+    ]
+   }
   ]
  },
  "citation_links": [
