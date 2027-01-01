@@ -1251,7 +1251,7 @@ def main(argv=None):
     i = sub.add_parser('init', help='create a new pattern-first domain folder')
     i.add_argument('folder')
     i.add_argument('--topic', required=True)
-    i.add_argument('--prefix', required=True, help='identifier prefix, for example CCM-')
+    i.add_argument('--prefix', required=True, help='identifier prefix, for example ABC-')
     i.set_defaults(run=cmd_init)
     f = sub.add_parser('fingerprint', help='print the fingerprint a reviewer records when marking a pattern reviewed')
     f.add_argument('file')
