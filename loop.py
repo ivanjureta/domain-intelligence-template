@@ -40,7 +40,8 @@ def dependants(d):
     for p in d['patterns']:
         pid = p['id']
         add(pid, pid)
-        add(p['problem'], pid)
+        if 'problem' in p:
+            add(p['problem'], pid)
         for i in p.get('concepts', []):
             add(i, pid)
         cl, pp = pt.support(d, p)
@@ -62,6 +63,18 @@ def dependants(d):
         for x in c['claims']:
             for pid in out.get(x['claim'], set()):
                 add(c['id'], pid)
+    for e in d.get('effects', []):
+        for pid in {e['pattern']} | out.get(e['claim'], set()):
+            add(e['id'], pid)
+            add(e['source'], pid)
+    for x in d.get('procedures', []):
+        for y in x['patterns']:
+            add(x['id'], y['pattern'])
+            for s in x['sources']:
+                add(s['source'], y['pattern'])
+    for x in d.get('instruments', []):
+        for pid in x.get('patterns', []):
+            add(x['id'], pid)
     for r in d['pattern_relationships']:
         add(r['id'], r['from'])
         add(r['id'], r['to'])
@@ -85,9 +98,10 @@ def plan(d, today=None):
     today = today or date.today()
     r, _ = pt.check(d, 4 if pt.present_stage(d) >= 2 else None)
     dep = dependants(d)
-    props = {p['id']: p for p in d['propositions']}
+    props = pt.readings(d)
     sources = {s['id']: s for s in d['sources']}
     claims = {c['id']: c for c in d['causal_claims']}
+    practice = [p for p in d['patterns'] if not pt.descriptive(p)]
     items = []
 
     def item(kind, target, action, why):
@@ -109,7 +123,13 @@ def plan(d, today=None):
     for p in d['patterns']:
         for k in pt.contradictions(d, 'patterns', p['id']):
             item('resolve-contradiction', p['id'], f'Compare {p["id"]} with case {k} and propose a ruling.',
-                 f'Actual case {k} contradicts {p["id"]}, which has lost 1 grade.')
+                 f'Actual case {k} contradicts {p["id"]}' + ('.' if pt.descriptive(p) else ', which has lost 1 grade.'))
+    for e in d.get('effects', []):
+        if pt.open_effect(d, e):
+            item('resolve-contradiction', e['id'],
+                 f"Compare {e['claim']} with what {e['source']} reports. Propose a ruling that narrows the conditions of the claim, "
+                 'adds a limiting proposition that lowers its grade, or says why the study does not bear on it.',
+                 f"{e['id']} reports a result against {e['claim']} ({e['match']} match). The grade has not changed.")
 
     stating = {}
     for c in d['causal_claims']:
@@ -125,7 +145,7 @@ def plan(d, today=None):
 
     grades = {i: pt.claim_strength(d, c) for i, c in claims.items()}
     weakest = {}
-    for p in d['patterns']:
+    for p in practice:
         g = [grades[i] for i in p['rationale'] if i in grades]
         if not g:
             continue
@@ -134,7 +154,15 @@ def plan(d, today=None):
             if grades.get(i) == low and low in ('weak', 'moderate'):
                 weakest.setdefault(i, []).append(p['id'])
     for i, ps in weakest.items():
-        want = 'observational evidence from a second independent source, or experimental evidence' \
+        # Contrary effect evidence has its own item and lowers no grade, so only what lowered this one counts here.
+        studies = {e['id'] for e in d.get('effects', [])}
+        against = [j for j in pt.against(d, claims[i]) if j not in studies]
+        if grades[i] == 'weak' and against:
+            item('strengthen-weakest', i, f"Compare the evidence that states {i} with what goes against it ({', '.join(against)}). "
+                 'Look for what differs, such as the actors or the conditions, and propose narrower conditions or separate claims.',
+                 f"{i} is weak and contested, and is the weakest claim of {', '.join(ps)}. Another observational or quasi-experimental study that states it would not raise the grade.")
+            continue
+        want = 'observational evidence from a second independent source, or quasi-experimental or experimental evidence' \
             if grades[i] == 'weak' else 'experimental evidence'
         item('strengthen-weakest', i, f'Search for {want} that states {i}.',
              f"{i} is {grades[i]} and is the weakest claim of {', '.join(ps)}.")
@@ -149,11 +177,13 @@ def plan(d, today=None):
         for i in pt.unconfirmed(d, p):
             unread.setdefault(props[i]['source'], set()).add(i)
     for sid, ps in unread.items():
+        studies = ps & {e['id'] for e in d.get('effects', [])}
+        noun = pt.plural(len(ps), 'reading') if studies else f'{len(ps)} propositions'
         access = sources[sid].get('access', 'not recorded')
-        item('confirm-reading', sid, f'Open the full text of {sid} and confirm {len(ps)} propositions: {", ".join(sorted(ps))}.',
+        item('confirm-reading', sid, f'Open the full text of {sid} and confirm {noun}: {", ".join(sorted(ps))}.',
              f'Access is {access}' + (', and some locators are unconfirmed.' if any(props[i].get('locator_checked') is False for i in ps) else '.'))
 
-    for p in d['patterns']:
+    for p in practice:
         if p['arrangement']['marker'] != 'read':
             item('document-arrangement', p['id'], f'Search for a source that describes how actors carry out the arrangement of {p["id"]}.',
                  f"The arrangement is {p['arrangement']['marker']}.")
@@ -163,7 +193,7 @@ def plan(d, today=None):
             item('find-actual-case', rel['id'], f"Search for a documented case that applies {rel['from']} and {rel['to']}.",
                  f"Only hypothetical cases apply {rel['id']}." if rel['cases'] else f"No case applies {rel['id']}.")
     scored = {x['pattern'] for c in d['cases'] if c['kind'] == 'actual' for x in c['patterns'] if x['arrangement'] in ('present', 'absent')}
-    for p in d['patterns']:
+    for p in practice:
         if p['id'] not in scored:
             item('find-actual-case', p['id'], f"Search for a documented case that reports both whether the arrangement of {p['id']} was in place and the outcome, "
                  'such as an audit report or an enforcement action.', f"No actual case records whether the arrangement of {p['id']} was present.")
@@ -184,6 +214,18 @@ def plan(d, today=None):
         elif cur['status'] == 'not yet in force' and cur.get('in_force_from') and date.fromisoformat(cur['in_force_from']) <= today:
             item('check-currency', s['id'], f"{s['id']} is now in force; check the final text against the propositions read from it.",
                  f"In force from {cur['in_force_from']}.")
+    for x in d.get('instruments', []):
+        now = today.isoformat()
+        start, end = x.get('from'), x.get('until')
+        if x['status'] == 'proposed' and start and start < now[:len(start)]:
+            why = f'It is recorded as proposed, but was due to start in {start}.'
+        elif x['status'] in ('in force', 'paused') and end and end < now[:len(end)]:
+            why = f"It is recorded as {x['status']}, but was due to end in {end}."
+        elif x['status'] != 'ended' and date.fromisoformat(x['checked_on']) <= due:
+            why = f"Last checked on {x['checked_on']}, more than {days} days ago."
+        else:
+            continue
+        item('check-currency', x['id'], f"Check the status, dates and terms of {x['id']}.", why)
     for n, q in enumerate(watch.get('searches', []), 1):
         if not q.get('last_run') or date.fromisoformat(q['last_run']) <= due:
             item('run-search', f'search {n}', f"Run the watch search \"{q['query']}\". Add new material as candidate sources and propositions.",
@@ -251,10 +293,11 @@ def rises(change):
 
 def doubt(d, ids):
     """1, plus 1 if any reading involved is unconfirmed or partial, plus 1 if it rests on 1 origin or an interested source."""
-    props = {p['id']: p for p in d['propositions']}
+    props = pt.readings(d)
     sources = {s['id']: s for s in d['sources']}
     claims = {c['id']: c for c in d['causal_claims']}
     patterns = {p['id']: p for p in d['patterns']}
+    instruments = {x['id']: x for x in d.get('instruments', [])}
     pp, cl = set(), set()
     for i in ids:
         if i in patterns:
@@ -265,11 +308,13 @@ def doubt(d, ids):
             cl.add(i)
         elif i in props:
             pp.add(i)
+        elif i in instruments:
+            pp |= set(instruments[i]['propositions'])
         elif i in sources:
-            pp |= {p['id'] for p in d['propositions'] if p.get('source') == i}
+            pp |= {k for k, p in props.items() if p.get('source') == i}
     for i in cl:
         pp |= set(claims[i]['stated_by'] + claims[i]['propositions'])
-    read = [props[i] for i in pp if props.get(i, {}).get('marker') == 'read' and props[i].get('source') in sources]
+    read = [props[i] for i in pp if i in props and props[i].get('marker', 'read') == 'read' and props[i].get('source') in sources]
     partial = any(p.get('locator_checked') is False or sources[p['source']].get('access', 'not recorded') != 'full text' for p in read)
     single = any(len({sources[props[j]['source']].get('origin', props[j]['source'])
                       for j in claims[i]['stated_by'] if props.get(j, {}).get('source') in sources}) == 1 for i in cl)
@@ -279,7 +324,8 @@ def doubt(d, ids):
 
 SECTIONS = [('patterns', 'pattern'), ('causal_claims', 'causal claim'), ('propositions', 'proposition'),
             ('sources', 'source'), ('cases', 'case'), ('concepts', 'concept'), ('problems', 'problem'),
-            ('pattern_relationships', 'pattern relationship')]
+            ('pattern_relationships', 'pattern relationship'), ('effects', 'effect evidence'), ('procedures', 'procedure'),
+            ('instruments', 'instrument')]
 
 
 def queue(d, base=None):
@@ -320,27 +366,31 @@ def queue(d, base=None):
             for i in sorted(set(old) | set(new)):
                 if i in new and old.get(i) == new[i] and i not in changes:
                     continue
+                against = section == 'effects' and 'contradicts' in (old.get(i, {}).get('bearing'), new.get(i, {}).get('bearing'))
                 if i not in new:
-                    entry(i, f'The {kind} was removed.', 3 if i in reviewed else 2, 1, f'Confirm that {i} should be removed.',
+                    entry(i, f'The {kind} was removed.' + (' It reported a result against a claim.' if against else ''), 3 if i in reviewed or against else 2, 1, f'Confirm that {i} should be removed.',
                           reach(dependants(base), i))
                     continue
                 parts, consequence = [], 1
                 if i not in old:
                     parts.append(f'New {kind}.')
-                    consequence = 2 if section in ('patterns', 'causal_claims', 'cases') else 1
+                    consequence = 2 if section in ('patterns', 'causal_claims', 'cases', 'effects', 'procedures', 'instruments') else 1
                 else:
                     fields = sorted(k for k in set(old[i]) | set(new[i]) if old[i].get(k) != new[i].get(k))
                     if fields:
                         parts.append('Changed: ' + ', '.join(fields) + '.')
-                    if section in ('causal_claims', 'cases') and fields:
+                    if section in ('causal_claims', 'cases', 'effects', 'procedures', 'instruments') and fields:
                         consequence = 2
-                    if section == 'patterns' and set(fields) & {'rationale', 'arrangement', 'requirement', 'limited_by'}:
+                    if section == 'patterns' and set(fields) & {'kind', 'rationale', 'arrangement', 'requirement', 'limited_by'}:
                         consequence = 3
                     if section == 'propositions' and any(i in c['stated_by'] for c in d['causal_claims']):
                         consequence = 2
                     if section == 'sources' and new[i].get('currency', {}).get('status') in ('superseded', 'withdrawn') \
                             and old[i].get('currency') != new[i].get('currency'):
                         consequence = 2
+                if against:
+                    parts.append(f"It {'reports' if new[i]['bearing'] == 'contradicts' else 'no longer reports'} a result against {new[i]['claim']}.")
+                    consequence = 3
                 if i in changes:
                     a, b = changes[i]
                     if a != 'new':
@@ -350,6 +400,8 @@ def queue(d, base=None):
                     consequence = 3
                 if consequence == 3 and rises(changes.get(i, ('', ''))):
                     decide = f'Approve the higher grade of {i}, or ask for the change to be reverted.'
+                elif against:
+                    decide = f"Decide what {i} means for {new[i]['claim']}: lower its grade, narrow its conditions, or leave it as it is."
                 elif consequence == 3:
                     decide = f'Approve the change to {i}.'
                 elif i not in old:
@@ -358,6 +410,14 @@ def queue(d, base=None):
                     decide = f'Note the change to {i}; it lowers confidence or adds detail, so it needs no approval to stand.' \
                         if i in changes and not rises(changes[i]) else f'Check the change to {i}.'
                 entry(i, ' '.join(parts), consequence, doubt(d, [i]), decide)
+        # Links between instruments have no identifier, so each is listed under the instrument it starts from.
+        key3 = lambda x: (x['from'], x['type'], x['to'])
+        old = {key3(x): x for x in base.get('instrument_links', [])}
+        new = {key3(x): x for x in d.get('instrument_links', [])}
+        for k in sorted(set(old) | set(new)):
+            if old.get(k) != new.get(k):
+                what = 'New link' if k not in old else 'Removed link' if k not in new else 'Changed link'
+                entry(k[0], f"{what}: {' '.join(k)}.", 2, doubt(d, (new.get(k) or old[k])['propositions']), 'Check the link between the instruments.')
         # The reasoning tool: a changed rule can change what a pass or fail concludes without changing any grade.
         old_tool, new_tool = base['reasoning_tool'], d['reasoning_tool']
         old = {x['id']: x for x in old_tool['rules']}

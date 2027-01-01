@@ -17,7 +17,7 @@
     "base_path": {"type": "string", "pattern": "^/([^/]+/)*$", "default": "/", "description": "Path the site is served under, such as /my-domain/ for a GitHub Pages site of a repository. --base-path overrides it."},
     "exclude": {
       "type": "array", "uniqueItems": true,
-      "items": {"enum": ["problems", "concepts", "claims", "propositions", "sources", "pattern-relationships", "cases", "rules", "review"]},
+      "items": {"enum": ["problems", "concepts", "claims", "effects", "propositions", "sources", "pattern-relationships", "cases", "procedures", "instruments", "rules", "review"]},
       "description": "Collections to leave out of the site. Everything else in patterns.json is published."
     },
     "releases": {

@@ -43,15 +43,20 @@ COLLECTIONS = [
     ('problems', 'Problems', 'Problem', lambda d: d['problems']),
     ('concepts', 'Concepts', 'Concept', lambda d: d['concepts']),
     ('claims', 'Causal claims', 'Causal claim', lambda d: d['causal_claims']),
+    ('effects', 'Effect evidence', 'Effect evidence', lambda d: d.get('effects', [])),
     ('propositions', 'Propositions', 'Proposition', lambda d: d['propositions']),
     ('sources', 'Sources', 'Source', lambda d: d['sources']),
     ('pattern-relationships', 'Pattern relationships', 'Pattern relationship', lambda d: d['pattern_relationships']),
     ('cases', 'Cases', 'Case', lambda d: d['cases']),
+    ('procedures', 'Procedures', 'Procedure', lambda d: d.get('procedures', [])),
+    ('instruments', 'Instruments', 'Instrument', lambda d: d.get('instruments', [])),
     ('rules', 'Rules', 'Rule', lambda d: d['reasoning_tool']['rules']),
     ('review', 'Review', 'Ruling', lambda d: d['review'].get('rulings', [])),
 ]
 LABELS = {c[0]: c[1] for c in COLLECTIONS}
 SINGULAR = {c[0]: c[2] for c in COLLECTIONS}
+# Collections a domain may leave empty. The site shows them only when the domain or a release has items in them.
+OPTIONAL = ('effects', 'procedures', 'instruments')
 
 
 def sha256(data):
@@ -73,8 +78,10 @@ def first_sentence(text):
 
 
 def title_of(coll, x):
-    if coll == 'patterns':
+    if coll in ('patterns', 'procedures', 'instruments'):
         return x['name']
+    if coll == 'effects':
+        return shorten(x['result'])
     if coll == 'concepts':
         return x['term']
     if coll == 'claims':
@@ -164,7 +171,7 @@ def cmd_release(args):
     (target / 'patterns.json').write_bytes(b)
     today = args.date or datetime.date.today().isoformat()
     manifest = {'version': args.version, 'date': today, 'summary': args.summary, 'sha256': sha256(b),
-                'dif': d.get('dif'), 'patterns': [{k: x[k] for k in ('id', 'strength', 'status')} for x in P.summary(d)]}
+                'dif': d.get('dif'), 'patterns': [{k: x[k] for k in ('id', 'strength', 'contested', 'status')} for x in P.summary(d)]}
     (target / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
     lock_path = folder / 'releases.lock.json'
     lock = json.loads(lock_path.read_text()) if lock_path.exists() else {}
@@ -184,6 +191,7 @@ class Site:
         self.prefix = d['topic']['prefix']
         self.slug = self.prefix.rstrip('-').lower()
         self.excluded = set(settings.get('exclude', []))
+        self.excluded |= {c for c, _, _, get in COLLECTIONS if c in OPTIONAL and not any(get(x) for x in [d] + [r[2] for r in releases])}
         self.items = {}   # id -> (collection, item)
         for coll, _, _, get in COLLECTIONS:
             if coll in self.excluded:
@@ -193,6 +201,8 @@ class Site:
         self.claims = {c['id']: c for c in d['causal_claims']}
         self.grade = {c['id']: P.claim_strength(d, c) for c in d['causal_claims']}
         self.pgrade = {p['id']: P.pattern_strength(d, p) for p in d['patterns']}
+        # What readers see: the grade, and whether the claim or pattern is contested.
+        self.shown = {x['id']: P.strength_text(d, x) for x in d['causal_claims'] + d['patterns']}
         self.steps = P.source_steps(d)
         self.depth = P.depths(d)
         known = sorted(self.items, key=len, reverse=True)
@@ -308,7 +318,7 @@ class Site:
         if x['unfollowed']:
             def line(u, ids, name):
                 a, b = (ids(u['from']), name) if u['direction'] == 'cites' else (name, ids(u['from']))
-                return f'{a} cites {b}' + (f" ({ids(u['note'])})" if u.get('note') else '')
+                return f'{a} cites {b}' + (f" ({ids(u['note'])})" if u.get('note') else '') + (' (from a source on the way, so it may concern another question)' if u.get('on_the_way') else '')
             safe = lambda u: re.match(r'^https?://', u.get('url', ''))
             out += '<ul>' + ''.join('<li>' + line(u, self.html_text, f'<a href="{html.escape(u["url"])}">{html.escape(u["work"])}</a>'
                                                   if safe(u) else html.escape(u['work'])) + '</li>' for u in x['unfollowed']) + '</ul>'
@@ -327,8 +337,12 @@ class Site:
         n = []
         if coll == 'patterns':
             g = self.pgrade[x['id']]
-            weakest = min((i for i in x['rationale'] if i in self.grade), key=lambda i: P.GRADES.index(self.grade[i]), default=None)
-            n.append(f"Evidence strength: {g}" + (f", set by its weakest claim, {weakest} ({self.grade[weakest]})." if weakest else '.'))
+            plain = P.descriptive(x)
+            weakest = min((i for i in x.get('rationale', []) if i in self.grade), key=lambda i: P.GRADES.index(self.grade[i]), default=None)
+            n.append('Descriptive pattern: it states a distinction that records must show, not what actors do about a problem. '
+                     'It makes no causal claim, so it has no evidence grade.' if plain else
+                     f"Evidence strength: {g}" + (f", set by its weakest claim, {weakest} ({self.grade[weakest]})." if weakest else '.'))
+            n += [P.contested_text(self.d, x)] if P.against(self.d, x) else []
             if x['status'] != 'reviewed':
                 n.append(f"Status: {x['status']}. The domain owner has not reviewed this pattern." +
                          (' Checked means only that the domain file passes the structure, link and stage checks.' if x['status'] == 'checked' else ''))
@@ -346,14 +360,31 @@ class Site:
             hyp = [q['id'] for q in x['competency_questions'] if any(props.get(i, {}).get('marker') == 'inferred' for i in q['propositions'])]
             if hyp:
                 n.append('The expected answers to ' + ', '.join(hyp) + ' rest in part on inferred propositions, not on readings of sources.')
-            if x['arrangement']['marker'] != 'read':
+            if not plain and x['arrangement']['marker'] != 'read':
                 n.append(f"The arrangement is {x['arrangement']['marker']}: no source describes all of it.")
             if x.get('hypotheses'):
                 n.append('Hypotheses beside the rationale, not part of it: ' + ', '.join(x['hypotheses']) + '.')
+            n += self.against(x['id'])
         elif coll == 'claims':
             g = self.grade[x['id']]
             n.append('This claim is a hypothesis: no read proposition states it, so no pattern rests on it.' if g == 'hypothesis'
                      else f'Evidence strength: {g}.')
+            n += [P.contested_text(self.d, x)] if P.against(self.d, x) else []
+            n += self.against(x['id'])
+        elif coll == 'effects':
+            n.append('What 1 study reports. It does not change the evidence strength of the claim or the pattern.')
+            if x['match'] != 'full':
+                n.append({'partial': 'Partial match: the study covers part of what the pattern requires.',
+                          'analogue': 'Analogue: the study covers a similar arrangement, not the one the pattern describes.'}[x['match']])
+            if P.open_effect(self.d, x):
+                n.append(f"The result goes against {x['claim']}. A reviewer has not decided what it means for the claim.")
+            if x.get('locator_checked') is False:
+                n.append('The passage for this locator could not be confirmed.')
+        elif coll == 'procedures':
+            n.append('A published procedure, read as a combination of patterns. What it ensures follows from its steps. '
+                     'It is not a finding that the procedure leads to good outcomes.')
+        elif coll == 'instruments':
+            n.append(f"Status on {x['checked_on']}: {P.instrument_status(x).rstrip('.')}. This record says what is in place. It does not say whether it works.")
         elif coll == 'propositions':
             if x['marker'] == 'inferred':
                 n.append('Inferred: an interpretation built from other propositions, not a reading of a source.')
@@ -380,18 +411,30 @@ class Site:
                 n.append(f"Status: {x['status']}.")
         return n
 
+    def against(self, i):
+        es = [e['id'] for e in P.effects_on(self.d, i) if P.open_effect(self.d, e)]
+        if not es or 'effects' in self.excluded:
+            return []
+        return [f"Studies report results against it: {', '.join(es)}. A reviewer has not decided what they mean, and the grade does not reflect them."]
+
+    def effect_rows(self, i):
+        es = [] if 'effects' in self.excluded else P.effects_on(self.d, i)
+        return [('Effect evidence', [f"{e['id']} ({e['bearing']} {e['claim']}, {e['match']} match): {e['result']}" for e in es])] if es else []
+
     def rows(self, coll, x):
         """(label, value) pairs; a value is text or a list of texts."""
         d = self.d
         if coll == 'patterns':
             qs = [f"{q['id']}. {q['question']} Expected answer: {q['expected']}" +
                   (f" ({', '.join(q['propositions'])})" if q['propositions'] else '') for q in x['competency_questions']]
-            pr = next((y for y in d['problems'] if y['id'] == x['problem']), None)
-            r = [('Problem', f"{x['problem']}: {pr['statement']}" if pr else x['problem']), ('Scenario', x['scenario']),
+            pr = next((y for y in d['problems'] if y['id'] == x.get('problem')), None)
+            r = [('Kind', 'Descriptive'), ('Scenario', x['scenario']), ('Requirement', x['requirement']), ('Competency questions', qs)] if P.descriptive(x) else [
+                 ('Problem', f"{x['problem']}: {pr['statement']}" if pr else x['problem']), ('Scenario', x['scenario']),
                  ('Arrangement', f"{x['arrangement']['text']} ({x['arrangement']['marker']}; {', '.join(x['arrangement']['propositions'])})"),
                  ('Requirement', x['requirement']), ('Forces', x['forces']), ('Competency questions', qs),
-                 ('Rationale', [f"{i} ({self.grade.get(i, '?')}): {self.claims[i]['cause']}. Effect: {self.claims[i]['effect']}"
+                 ('Rationale', [f"{i} ({self.shown.get(i, '?')}): {self.claims[i]['cause']}. Effect: {self.claims[i]['effect']}"
                                 for i in x['rationale'] if i in self.claims])]
+            r += self.effect_rows(x['id'])
             if x.get('hypotheses'):
                 r.append(('Hypotheses outside the rationale', [f"{i}: {self.claims[i]['cause']}" for i in x['hypotheses'] if i in self.claims]))
             if x.get('limited_by'):
@@ -404,6 +447,12 @@ class Site:
             cases = [f"{c['id']} ({c['kind']}): arrangement {p['arrangement']}, {p['score']}" for c in d['cases'] for p in c['patterns'] if p['pattern'] == x['id']]
             if cases:
                 r.append(('Cases', cases))
+            procs = [] if 'procedures' in self.excluded else [f"{y['id']} ({y['name']}): {z['role']}" for y in d.get('procedures', []) for z in y['patterns'] if z['pattern'] == x['id']]
+            if procs:
+                r.append(('Procedures that use it', procs))
+            shown = [] if 'instruments' in self.excluded else [f"{y['id']} ({y['name']}): {y['status']}" for y in d.get('instruments', []) if x['id'] in y.get('patterns', [])]
+            if shown:
+                r.append(('Instruments that show it', shown))
             rules = [t['id'] for t in d['reasoning_tool']['rules'] if t['pattern'] == x['id']]
             excl = [e['reason'] for e in d['reasoning_tool']['excluded'] if e['pattern'] == x['id']]
             r.append(('Rule', ', '.join(rules) if rules else 'None: ' + ' '.join(excl) if excl else 'None'))
@@ -413,7 +462,7 @@ class Site:
                  ('Sources', [f"{s['source']}, {s.get('locator', '')}" for s in x['sources']])]
             if x.get('recurs_because'):
                 r.append(('Why it recurs', x['recurs_because']))
-            pats = [p['id'] for p in d['patterns'] if p['problem'] == x['id']]
+            pats = [p['id'] for p in d['patterns'] if p.get('problem') == x['id']]
             r += [('Pattern', ', '.join(pats) or 'None'), ('Status', x['status'])]
             return r
         if coll == 'concepts':
@@ -428,9 +477,34 @@ class Site:
             r = [('Cause', x['cause']), ('Effect', x['effect']), ('Mechanism', x['mechanism']),
                  ('Conditions', x['conditions']), ('Evidence types', ', '.join(x['evidence_types'])),
                  ('Stated by', ', '.join(x['stated_by']) or 'None: this claim is a hypothesis'),
-                 ('Other support', ', '.join(x['propositions']) or 'None')]
+                 ('Other support', ', '.join(x['propositions']) or 'None')] + self.effect_rows(x['id'])
             if x.get('limited_by'):
                 r.append(('Limited by', ', '.join(x['limited_by'])))
+            if x.get('notes'):
+                r.append(('Notes', x['notes']))
+            return r
+        if coll == 'effects':
+            r = [('Source and locator', f"{x['source']}, {x['locator']}"), ('Pattern', x['pattern']), ('Causal claim', x['claim']),
+                 ('Match with the pattern', x['match'] + (f". {x['match_note']}" if x.get('match_note') else '')),
+                 ('Comparison', x['comparison']), ('Reported result', x['result']),
+                 ('What it means for the claim', x['bearing'] + (f", resolved by {x['resolved_by']}" if x.get('resolved_by') else '')),
+                 ('Conditions', x['conditions'])]
+            for k, label in (('evidence_type', 'Evidence type'), ('notes', 'Notes')):
+                if x.get(k):
+                    r.append((label, x[k]))
+            return r
+        if coll == 'procedures':
+            return P.procedure_fields(x)
+        if coll == 'instruments':
+            r = [('Kind', x['kind']), ('Issued by', x['issued_by']), ('Status', P.instrument_status(x)), ('Dates', P.instrument_dates(x)), ('Checked on', x['checked_on'])]
+            if x.get('terms'):
+                r.append(('Terms', x['terms']))
+            r.append(('Read in', ', '.join(x['propositions'])))
+            links = P.instrument_links(d, x['id'])
+            if links:
+                r.append(('Links with other instruments', links))
+            if x.get('patterns'):
+                r.append(('Patterns it carries out', ', '.join(x['patterns'])))
             if x.get('notes'):
                 r.append(('Notes', x['notes']))
             return r
@@ -450,6 +524,8 @@ class Site:
             if x.get('url'):
                 r.append(('Address', x['url']))
             r += [('Opened on', x['opened_on']), ('Evidence type', x.get('evidence_type', 'none recorded'))]
+            if x.get('design'):
+                r.append(('What makes the compared groups similar', x['design']))
             if x['interest']['interested']:
                 r.append(("Author's interest", x['interest'].get('note', 'interested')))
             for k, label in (('origin', 'Origin'), ('access', 'Read')):
@@ -463,11 +539,15 @@ class Site:
             if x.get('found_by') or x['id'] in self.steps:
                 r.append(('How it was found', x.get('found_by', 'not recorded') + (f", step {self.steps[x['id']]}" if x['id'] in self.steps else '')))
             links = [y for y in d.get('citation_links', []) if y['from'] == x['id']]
-            if links or x.get('links_checked'):
+            if links or x.get('links_checked') or x.get('links_partly_checked'):
                 r.append(('Citation links found', [('cites ' if y['direction'] == 'cites' else 'is cited by ') + y['work'] +
                                                    (f" (followed: {y['source']})" if y.get('source') else ' (not followed)') for y in links]))
             read = [p['id'] for p in d['propositions'] if p.get('source') == x['id']]
             r.append(('Propositions read from it', ', '.join(read) or 'None'))
+            for k, label in (('effects', 'Effect evidence read from it'), ('procedures', 'Procedures it describes')):
+                ids = [] if k in self.excluded else [y['id'] for y in d.get(k, []) if x['id'] in [y.get('source')] + [s['source'] for s in y.get('sources', [])]]
+                if ids:
+                    r.append((label, ', '.join(ids)))
             return r
         if coll == 'pattern-relationships':
             r = [('From', x['from']), ('Type', x['type']), ('To', x['to'])]
@@ -558,9 +638,9 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                              'json': self.url(self.item_path(x['id']).rstrip('/') + '.json'), 'permanent': self.url(f"id/{x['id']}/")},
                'notes': self.status_notes(coll, x), 'record': x}
         if coll == 'patterns':
-            rec['computed'] = {'strength': self.pgrade[x['id']], 'claims': {i: self.grade[i] for i in x['rationale'] + x.get('hypotheses', []) if i in self.grade}}
+            rec['computed'] = {'strength': self.pgrade[x['id']], 'contested_by': P.against(self.d, x), 'claims': {i: self.grade[i] for i in x.get('rationale', []) + x.get('hypotheses', []) if i in self.grade}}
         if coll == 'claims':
-            rec['computed'] = {'strength': self.grade[x['id']]}
+            rec['computed'] = {'strength': self.grade[x['id']], 'contested_by': P.against(self.d, x)}
         if x['id'] in self.depth:
             rec['research_depth'] = {'summary': P.depth_text(self.depth[x['id']]), **self.depth[x['id']]}
         return rec
@@ -586,8 +666,8 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                 rel = self.release_note(coll, x)
                 side = (f'<dl><dt>Kind</dt><dd>{singular}</dd>'
                         + (f'<dt>Status</dt><dd>{html.escape(x.get("status", ""))}</dd>' if x.get('status') else '')
-                        + (f'<dt>Evidence strength</dt><dd>{self.pgrade[i]}</dd>' if coll == 'patterns' else '')
-                        + (f'<dt>Evidence strength</dt><dd>{self.grade[i]}</dd>' if coll == 'claims' else '')
+                        + (f'<dt>Evidence strength</dt><dd>{self.shown[i]}</dd>' if coll == 'patterns' else '')
+                        + (f'<dt>Evidence strength</dt><dd>{self.shown[i]}</dd>' if coll == 'claims' else '')
                         + (f'<dt>Research depth</dt><dd>{P.depth_short(self.depth[i])}</dd>' if i in self.depth else '')
                         + f'<dt>Release</dt><dd>{html.escape(rel)}</dd>'
                         + f'<dt>Permanent address</dt><dd><a href="{self.url("id/" + i + "/")}">{self.url("id/" + i + "/")}</a></dd>'
@@ -647,17 +727,33 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
             head = ['Id', singular, 'Status']
             if coll == 'patterns':
                 head = ['Id', 'Pattern', 'Evidence strength', 'Research depth', 'Arrangement', 'Status']
+                if any(P.descriptive(x) for x in items):
+                    head.insert(2, 'Kind')
+            if coll == 'effects':
+                head = ['Id', 'Reported result', 'Pattern', 'Causal claim', 'Match', 'Bearing on the claim']
+            if coll == 'procedures':
+                head = ['Id', 'Procedure', 'Patterns combined']
             if coll == 'claims':
                 head = ['Id', 'Effect', 'Evidence strength', 'Research depth', 'Evidence types']
+            if coll == 'instruments':
+                head = ['Id', 'Instrument', 'Kind', 'Issued by', 'Status']
             if coll in ('concepts', 'pattern-relationships'):
                 head = ['Id', singular, 'Research depth', 'Status']
             rows = []
             for x in items:
                 link = f'<a href="{self.url(self.item_path(x["id"]))}">{x["id"]}</a>'
                 if coll == 'patterns':
-                    rows.append([link, html.escape(x['name']), self.pgrade[x['id']], self.depth_cell(self.depth[x['id']]), x['arrangement']['marker'], x['status']])
+                    rows.append([link, html.escape(x['name']), self.shown[x['id']], self.depth_cell(self.depth[x['id']]), P.marker(x), x['status']])
+                    if 'Kind' in head:
+                        rows[-1].insert(2, x.get('kind', 'practice'))
+                elif coll == 'effects':
+                    rows.append([link, self.html_text(title_of(coll, x)), self.html_text(x['pattern']), self.html_text(x['claim']), x['match'], x['bearing']])
+                elif coll == 'procedures':
+                    rows.append([link, html.escape(x['name']), self.html_text(', '.join(dict.fromkeys(y['pattern'] for y in x['patterns'])))])
+                elif coll == 'instruments':
+                    rows.append([link] + [html.escape(x[k]) for k in ('name', 'kind', 'issued_by', 'status')])
                 elif coll == 'claims':
-                    rows.append([link, html.escape(shorten(x['effect'])), self.grade[x['id']], self.depth_cell(self.depth[x['id']]), ', '.join(x['evidence_types'])])
+                    rows.append([link, html.escape(shorten(x['effect'])), self.shown[x['id']], self.depth_cell(self.depth[x['id']]), ', '.join(x['evidence_types'])])
                 elif coll == 'sources':
                     st = ', '.join(v for v in (x.get('status', 'used'), x.get('currency', {}).get('status'),
                                                f"read: {x['access']}" if x.get('access') else None) if v)
@@ -674,6 +770,9 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                 'problems': 'Recurring situations that 2 or more sources describe.',
                 'concepts': 'Terms the patterns need, with near misses and the source of each definition.',
                 'claims': 'Why each arrangement works: cause, effect, mechanism and conditions, with the propositions that state them.',
+                'effects': 'What studies report about the effect of a pattern, how closely each study matches the pattern, and what the result means for a causal claim. It does not change a grade.',
+                'procedures': 'Published procedures, described as combinations of patterns, with what each combination ensures and the parts no pattern describes.',
+                'instruments': 'The policies, programmes, rules and standards that exist in this setting, with their status on the day they were checked. A record says what is in place. It does not say whether it works.',
                 'propositions': 'Readings of sources, marked read, and interpretations built from them, marked inferred.',
                 'sources': 'The research and other evidence that was opened, including sources that were dropped.',
                 'pattern-relationships': 'How patterns interact, derived from the effects of their causal claims.',
@@ -681,6 +780,8 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                 'rules': 'Rules derived from pattern requirements, to check records against the patterns.',
                 'review': 'Open questions for the reviewer, review decisions and rulings.',
             }[coll]
+            if coll == 'patterns' and 'Kind' in head:
+                intro += ' A descriptive pattern states a distinction that records must show. It has no arrangement and no grade.'
             if 'Research depth' in head:
                 intro += ' Research depth says how far the research on an item went, not how strong its evidence is.'
             main = f'<p>{intro}</p>' + table_html(head, rows)
@@ -693,6 +794,12 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                 main += f'<h2>Relationships between concepts</h2><p>{about}</p>' + table_html(rhead, rel)
                 md += ['', '## Relationships between concepts', '', about, '',
                        P.table(rhead, [[y['from'], y['type'], y['to'], P.depth_short(of(y))] for y in d['relationships']])]
+            if coll == 'instruments' and d.get('instrument_links'):
+                about = 'How 1 instrument changes, limits or replaces another. A link marked inferred is an interpretation. No source states it.'
+                lhead = ['From', 'Link', 'To', 'How', 'Marker']
+                lrows = [[x[k] for k in ('from', 'type', 'to', 'explanation', 'marker')] for x in d['instrument_links']]
+                main += f'<h2>Links between instruments</h2><p>{about}</p>' + table_html(lhead, [[self.html_text(c) for c in r] for r in lrows])
+                md += ['', '## Links between instruments', '', about, '', P.table(lhead, lrows)]
             if coll == 'rules':
                 tool = d['reasoning_tool']
                 if tool['excluded']:
@@ -712,7 +819,7 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
 
     def home(self):
         t = self.d['topic']
-        rows = [[f'<a href="{self.url(self.item_path(p["id"]))}">{p["id"]}</a>', html.escape(p['name']), self.pgrade[p['id']], p['status']]
+        rows = [[f'<a href="{self.url(self.item_path(p["id"]))}">{p["id"]}</a>', html.escape(p['name']), self.shown[p['id']], p['status']]
                 for p in self.d['patterns']]
         counts = ''.join(f'<li><a href="{self.url(c + "/")}">{LABELS[c]}</a>: {len(get(self.d))}</li>'
                          for c, _, _, get in COLLECTIONS if c not in self.excluded)
@@ -730,7 +837,7 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
         md = [f"# {t['name']}", '', '## Scope', '', '**In scope:**', ''] + [f'- {x}' for x in t['in_scope']] + \
              ['', '**Out of scope:**', ''] + [f'- {x}' for x in t['out_of_scope']] + \
              ['', '## Patterns', '', P.table(['Id', 'Pattern', 'Evidence strength', 'Status'],
-                                            [[f"[{p['id']}]({self.url(self.item_path(p['id']))})", p['name'], self.pgrade[p['id']], p['status']] for p in self.d['patterns']])]
+                                            [[f"[{p['id']}]({self.url(self.item_path(p['id']))})", p['name'], self.shown[p['id']], p['status']] for p in self.d['patterns']])]
         self.write('index.md', '\n'.join(md) + '\n')
 
     def fixed_pages(self):
@@ -742,13 +849,20 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
 <h2>Evidence strength</h2>
 <p>Each causal claim is graded from the kind of evidence that states it, not from how many sources mention it. A pattern is as strong as its weakest claim. A claim or case that limits or contradicts a pattern lowers its grade.</p>
 <ul><li><strong>Strong:</strong> experimental evidence, or a type that counts as experimental.</li>
-<li><strong>Moderate:</strong> observational evidence from 2 or more independent sources.</li>
-<li><strong>Weak:</strong> anything else, such as 1 source or guidance only.</li></ul>
+<li><strong>Moderate:</strong> quasi-experimental evidence, which compares similar groups without random assignment, or observational evidence from 2 or more independent sources.</li>
+<li><strong>Weak:</strong> anything else, such as 1 observational source or guidance only.</li></ul>
+<p><strong>Contested</strong> beside a grade means that the domain records evidence that limits or contradicts the claim. Weak alone means little evidence. Weak and contested means that the evidence conflicts or holds only in part.</p>
+<h2>Descriptive patterns, effect evidence and procedures</h2>
+<ul><li><strong>Descriptive pattern:</strong> a distinction that records must show, such as unknown versus not recorded. It makes no causal claim, so it is not graded.</li>
+<li><strong>Effect evidence:</strong> what 1 study reports about the effect of a pattern. It does not change a grade. A result against a claim stays marked until a reviewer decides what it means.</li>
+<li><strong>Procedure:</strong> published steps, read as a combination of patterns. What it ensures follows from the steps and is not a finding about outcomes.</li></ul>
+<h2>Instruments</h2>
+<p>An instrument is a policy, programme, rule or standard that exists in the setting the domain describes. Its record gives its status on the day it was checked and its links with others. It does not say whether the instrument works.</p>
 <h2>Research depth</h2>
 <p>Research depth says how far the research behind an item went. It does not change the evidence strength: deep research can still find weak evidence.</p>
 <ul><li><strong>Sources:</strong> how many sources the item rests on, and how many were read in full.</li>
 <li><strong>Steps:</strong> how many citation links away from the search results the research went. Sources found by a search, or supplied, are step 0.</li>
-<li><strong>Links followed:</strong> how many of the citation links found were followed. It counts only the links the research found and logged, not all the literature.</li>
+<li><strong>Links followed:</strong> how many of the citation links found in the item's own sources were followed, and how many of those led to a new source. It counts only the links the research found and logged, not all the literature.</li>
 <li><strong>Not recorded:</strong> the research did not log this. It does not mean 0.</li></ul>
 <h2>Status</h2>
 <ul><li><strong>Candidate:</strong> written, not yet through every check.</li>
@@ -804,27 +918,32 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
         for p in d['patterns']:
             def claim(i):
                 c = self.claims[i]
-                return {'id': i, 'strength': self.grade[i], 'cause': c['cause'], 'effect': c['effect'], 'mechanism': c['mechanism'],
+                return {'id': i, 'strength': self.grade[i], 'contested_by': P.against(d, c), 'cause': c['cause'], 'effect': c['effect'], 'mechanism': c['mechanism'],
                         'conditions': c['conditions'],
                         'stated_by': [{'id': j, 'statement': props[j]['statement'], 'source': props[j].get('source'),
                                        'citation': sources.get(props[j].get('source'), {}).get('citation'), 'locator': props[j].get('locator')}
                                       for j in c['stated_by'] if j in props]}
             out[p['id']] = {
-                'id': p['id'], 'name': p['name'], 'strength': self.pgrade[p['id']], 'status': p['status'],
+                'id': p['id'], 'name': p['name'], 'kind': p.get('kind', 'practice'), 'strength': self.pgrade[p['id']], 'contested_by': P.against(d, p), 'status': p['status'],
                 'research_depth': {'summary': P.depth_text(self.depth[p['id']]), **self.depth[p['id']]},
-                'problem': problems.get(p['problem'], {}).get('statement'), 'scenario': p['scenario'],
-                'arrangement': p['arrangement'], 'requirement': p['requirement'], 'forces': p['forces'],
-                'rationale': [claim(i) for i in p['rationale'] if i in self.claims],
+                'problem': problems.get(p.get('problem'), {}).get('statement'), 'scenario': p['scenario'],
+                'arrangement': p.get('arrangement'), 'requirement': p['requirement'], 'forces': p.get('forces', []),
+                'rationale': [claim(i) for i in p.get('rationale', []) if i in self.claims],
                 'hypotheses': [claim(i) for i in p.get('hypotheses', []) if i in self.claims],
                 'limited_by': [claim(i) for i in p.get('limited_by', []) if i in self.claims],
                 'cases': [{'id': c['id'], 'kind': c['kind'], **x} for c in d['cases'] for x in c['patterns'] if x['pattern'] == p['id']],
                 'contradicting_cases': [c['id'] for c in d['cases'] if c['kind'] == 'actual' and
-                                        any(x['claim'] in p['rationale'] and x['result'] in P.CONTRADICTS for x in c['claims'])],
+                                        any(x['claim'] in p.get('rationale', []) and x['result'] in P.CONTRADICTS for x in c['claims'])],
+                'effects': [] if 'effects' in self.excluded else P.effects_on(d, p['id']),
+                'procedures': [] if 'procedures' in self.excluded else
+                              [{'id': y['id'], 'name': y['name'], 'role': z['role']} for y in d.get('procedures', []) for z in y['patterns'] if z['pattern'] == p['id']],
+                'instruments': [] if 'instruments' in self.excluded else
+                               [{k: y.get(k) for k in ('id', 'name', 'kind', 'issued_by', 'status', 'checked_on', 'terms')} for y in d.get('instruments', []) if p['id'] in y.get('patterns', [])],
                 'rules': [t for t in d['reasoning_tool']['rules'] if t['pattern'] == p['id']],
                 'relationships': [r for r in d['pattern_relationships'] if p['id'] in (r['from'], r['to'])],
                 'notes': self.status_notes('patterns', p),
                 'address': self.url(self.item_path(p['id'])),
-                'words': sorted(words(' '.join([p['name'], p['scenario'], problems.get(p['problem'], {}).get('statement', ''), p['requirement']]))),
+                'words': sorted(words(' '.join([p['name'], p['scenario'], problems.get(p.get('problem'), {}).get('statement', ''), p['requirement']]))),
             }
         return out
 
@@ -847,21 +966,36 @@ Built with the <a href="https://domainintelligence.ivanjureta.com/">Domain Intel
                  f"- [Releases]({self.abs('data/releases/index.json')})" + (f', latest {latest}' if latest else ', none yet'),
                  '', '## Collections', '']
         lines += [f"- [{LABELS[c]}]({self.abs(c + '/index.md')}): {len(get(d))} items" for c, _, _, get in COLLECTIONS if c not in self.excluded]
-        lines += ['', '## Patterns', ''] + [f"- [{p['id']}]({self.abs(self.item_path(p['id']).rstrip('/') + '.md')}): {p['name']} (evidence {self.pgrade[p['id']]}, {p['status']}; research depth {P.depth_short(self.depth[p['id']])})" for p in d['patterns']]
+        lines += ['', '## Patterns', ''] + [f"- [{p['id']}]({self.abs(self.item_path(p['id']).rstrip('/') + '.md')}): {p['name']} ({'descriptive, ' if P.descriptive(p) else 'evidence '}{self.shown[p['id']]}, {p['status']}; research depth {P.depth_short(self.depth[p['id']])})" for p in d['patterns']]
         self.write('llms.txt', '\n'.join(lines) + '\n')
         full = [f"# {t['name']}", '', f'Terms: {self.s["terms"]}', '']
         for p in d['patterns']:
             e = explain[p['id']]
-            full += [f"## {p['id']}: {p['name']}", '', f"Evidence strength: {e['strength']}. Status: {e['status']}.", '',
-                     f"Problem: {e['problem']}", '', f"Scenario: {p['scenario']}", '', f"Arrangement ({p['arrangement']['marker']}): {p['arrangement']['text']}", '',
-                     f"Requirement: {p['requirement']}", '', 'Forces:'] + [f'- {x}' for x in p['forces']] + ['', 'Rationale:']
-            full += [f"- {c['id']} ({c['strength']}): {c['cause']}. Effect: {c['effect']}. Mechanism: {c['mechanism']}. Conditions: {c['conditions']}." for c in e['rationale']]
+            full += [f"## {p['id']}: {p['name']}", '', f"Evidence strength: {self.shown[p['id']]}. Status: {e['status']}.", '',
+                     *(['Kind: descriptive.', ''] if P.descriptive(p) else [f"Problem: {e['problem']}", '']), f"Scenario: {p['scenario']}", '',
+                     *([] if P.descriptive(p) else [f"Arrangement ({p['arrangement']['marker']}): {p['arrangement']['text']}", '']),
+                     f"Requirement: {p['requirement']}"]
+            if not P.descriptive(p):
+                full += ['', 'Forces:'] + [f'- {x}' for x in p['forces']] + ['', 'Rationale:']
+            full += [f"- {c['id']} ({self.shown[c['id']]}): {c['cause']}. Effect: {c['effect']}. Mechanism: {c['mechanism']}. Conditions: {c['conditions']}." for c in e['rationale']]
             if e['hypotheses']:
                 full += ['', 'Hypotheses, outside the rationale:'] + [f"- {c['id']}: {c['cause']}. Effect: {c['effect']}." for c in e['hypotheses']]
+            if e['effects']:
+                full += ['', 'Effect evidence:'] + [f"- {x['id']} ({x['bearing']} {x['claim']}, {x['match']} match): {x['result']} Conditions: {x['conditions']}" for x in e['effects']]
             full += ['', 'Competency questions:'] + [f"- {q['id']}. {q['question']} Expected answer: {q['expected']}" +
                                                      (f" ({', '.join(q['propositions'])})" if q['propositions'] else '') for q in p['competency_questions']]
             if e['notes']:
                 full += ['', 'Notes:'] + [f'- {n}' for n in e['notes']]
+            full += ['']
+        if 'procedures' not in self.excluded and d.get('procedures'):
+            full += ['## Procedures', '']
+            for x in d['procedures']:
+                full += [f"### {x['id']}: {x['name']}", ''] + [f'{k}: {v}' for k, v in P.procedure_rows(x)] + ['']
+        if 'instruments' not in self.excluded and d.get('instruments'):
+            full += ['## Instruments', '', 'What is in place in this setting. It does not say whether it works.', '']
+            full += [f"- {x['id']} {x['name']} ({x['kind']}, {x['issued_by']}). Status on {x['checked_on']}: {P.instrument_status(x).rstrip('.')}." + (f" Terms: {x['terms']}" if x.get('terms') else '') for x in d['instruments']]
+            if d.get('instrument_links'):
+                full += ['', 'Links between instruments:'] + [f"- {x['from']} {x['type']} {x['to']} ({x['marker']}): {x['explanation']}" for x in d['instrument_links']]
             full += ['']
         if 'concepts' not in self.excluded:
             full += ['## Concepts', ''] + [f"- {c['id']} {c['term']}: {c['definition']}" for c in d['concepts']]
@@ -920,11 +1054,12 @@ When a question falls within the domain's scope:
 
 1. Find the patterns whose scenario and problem fit the situation. `domain/explain.json` gives each pattern with its rationale traced to claims, propositions and sources.
 2. Answer with the pattern's arrangement, requirement and forces. Cite identifiers such as {self.d['patterns'][0]['id'] if self.d['patterns'] else self.prefix + 'P1'}{f", with their permanent addresses under {self.s['base_url'].rstrip('/')}{self.url('id/')}" if self.s.get('base_url') else ''}.
-3. Give the reasons: the causal claims in the rationale, their evidence strength, and the propositions and sources that state them.
-4. Say what limits the pattern, which hypotheses sit beside it, and which actual cases contradict it.
+3. Give the reasons: the causal claims in the rationale, their evidence strength, what contests them (`contested_by`), and the propositions and sources that state them.
+4. Say what limits the pattern, which hypotheses sit beside it, and which actual cases or studies contradict it. Effect evidence (`effects`) does not change a grade, so report it separately. A descriptive pattern has no causal claims and no grade: use its requirement and concepts.
 5. When the user asks which items need more research, use `research_depth` in `domain/explain.json`: sources, steps and citation links not followed. Keep it apart from evidence strength. "Not recorded" does not mean 0.
-6. When the user has records, apply the rules of the reasoning tool by hand, and say what a pass does not show.
-7. Never present a candidate or checked pattern as reviewed, an inferred proposition as read, a hypothesis as a claim, or a hypothetical case as an actual one.
+6. When the user asks what policies, programmes or rules exist, use `instruments` and `instrument_links` in the domain file. Give each status with the date it was checked. An instrument in force is not evidence that it works.
+7. When the user has records, apply the rules of the reasoning tool by hand, and say what a pass does not show.
+8. Never present a candidate or checked pattern as reviewed, an inferred proposition as read, a hypothesis as a claim, or a hypothetical case as an actual one.
 
 If the question falls outside the scope, say so. The scope is in the domain file under `topic`.
 '''
