@@ -1,0 +1,4282 @@
+{
+ "dif": "0.2.0-draft",
+ "topic": {
+  "name": "Federal and provincial policies to stimulate innovation, applicable in British Columbia",
+  "in_scope": [
+   "Federal and BC policies that a firm, researcher or organization in British Columbia can use or is subject to",
+   "Tax credits, grants and contributions, advisory services, procurement, clusters, and support for research and its commercialization",
+   "How these policies affect each other",
+   "Research on whether such policies work, from Canada and elsewhere"
+  ],
+  "out_of_scope": [
+   "Policies of other provinces",
+   "General education, immigration and competition policy, except where they change how the policies in scope work",
+   "Measures aimed at a single technology or at clean energy, except where they show how an instrument works"
+  ],
+  "prefix": "BCIP-",
+  "period": "Policies in force or proposed on January 1, 2027; research from 2000 to 2026",
+  "notes": "Scope, readers and sources were confirmed by Ivan Jureta on January 1, 2027. Readers: policy designers and advisors, then firms that want support. The policies in place and their links are in instruments and instrument_links.",
+  "watch": {
+   "interval_days": 90,
+   "note": "Programme terms and intakes change often.",
+   "searches": [
+    {
+     "query": "Bill C-43 SR&ED commercialization expenses status",
+     "purpose": "Watch BCIP-S06"
+    },
+    {
+     "query": "Canada Innovation Corporation IRAP transfer",
+     "purpose": "Watch BCIP-S07"
+    },
+    {
+     "query": "BC Budget 2027 innovation tax credits Innovate BC",
+     "purpose": "Watch BCIP-S04, S14, S15 and S16"
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "BCIP-S01",
+   "citation": "Canada Revenue Agency 2026a",
+   "reference": "Canada Revenue Agency. 2026. SR&ED news and updates.",
+   "type": "Official page",
+   "url": "https://www.canada.ca/en/revenue-agency/services/scientific-research-experimental-development-tax-incentive-program/sred-updates.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural",
+   "currency": {
+    "checked_on": "2027-01-01",
+    "status": "current"
+   }
+  },
+  {
+   "id": "BCIP-S02",
+   "citation": "Canada Revenue Agency 2026b",
+   "reference": "Canada Revenue Agency. 2026. SR&ED Investment Tax Credit Policy.",
+   "type": "Official policy",
+   "url": "https://www.canada.ca/en/revenue-agency/services/scientific-research-experimental-development-tax-incentive-program/investment-tax-credit-policy.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural",
+   "currency": {
+    "checked_on": "2027-01-01",
+    "status": "current"
+   }
+  },
+  {
+   "id": "BCIP-S03",
+   "citation": "Canada Revenue Agency n.d.",
+   "reference": "Canada Revenue Agency. n.d. Assistance and Contract Payments Policy.",
+   "type": "Official policy",
+   "url": "https://www.canada.ca/en/revenue-agency/services/scientific-research-experimental-development-tax-incentive-program/assistance-contract-payments-policy.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural",
+   "currency": {
+    "checked_on": "2027-01-01",
+    "status": "current"
+   }
+  },
+  {
+   "id": "BCIP-S04",
+   "citation": "Province of British Columbia 2026a",
+   "reference": "Province of British Columbia. 2026. Scientific research and experimental development tax credit. Last updated April 20, 2026.",
+   "type": "Official page",
+   "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/corporate/credits/scientific-research-development",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural",
+   "currency": {
+    "checked_on": "2027-01-01",
+    "status": "current"
+   }
+  },
+  {
+   "id": "BCIP-S05",
+   "citation": "Province of British Columbia n.d.-a",
+   "reference": "Province of British Columbia. n.d.-a Scientific research and experimental development tax credit frequently asked questions.",
+   "type": "Official page",
+   "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/corporate/credits/scientific-research-development/faqs",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural"
+  },
+  {
+   "id": "BCIP-S06",
+   "citation": "Department of Finance Canada 2026",
+   "reference": "Department of Finance Canada. 2026. Budget 2026, Chapter 1: Canada's Investment Supercycle. Tabled November 5, 2026.",
+   "type": "Government budget",
+   "url": "https://budget.canada.ca/2026/report-rapport/chap1-en.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "guidance",
+   "currency": {
+    "checked_on": "2027-01-01",
+    "status": "not yet in force",
+    "note": "The SR&ED measure is a proposal. Bill C-43, the first budget implementation bill, was at committee in the House of Commons when checked. We did not confirm whether that bill contains the SR&ED measure."
+   }
+  },
+  {
+   "id": "BCIP-S07",
+   "citation": "National Research Council Canada n.d.",
+   "reference": "National Research Council Canada. n.d. Support for technology innovation.",
+   "type": "Official page",
+   "url": "https://nrc.canada.ca/en/support-technology-innovation",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "guidance"
+  },
+  {
+   "id": "BCIP-S08",
+   "citation": "National Research Council Canada 2023",
+   "reference": "National Research Council Canada. 2023. NRC IRAP support for intellectual property.",
+   "type": "Official page",
+   "url": "https://nrc.canada.ca/en/support-technology-innovation/nrc-irap-support-intellectual-property",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "guidance"
+  },
+  {
+   "id": "BCIP-S09",
+   "citation": "PacifiCan n.d.",
+   "reference": "Pacific Economic Development Canada. n.d. Business Scale-up and Productivity: funding overview.",
+   "type": "Official page",
+   "url": "https://www.canada.ca/en/pacific-economic-development/services/funding/business-scale-up-productivity/bsp-funding-overview.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural",
+   "currency": {
+    "checked_on": "2027-01-01",
+    "status": "current",
+    "note": "Not accepting applications when checked."
+   }
+  },
+  {
+   "id": "BCIP-S10",
+   "citation": "Innovation, Science and Economic Development Canada 2025",
+   "reference": "Innovation, Science and Economic Development Canada. 2025. Strategic Response Fund: frequently asked questions.",
+   "type": "Official page",
+   "url": "https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/strategic-response-fund/frequently-asked-questions",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural"
+  },
+  {
+   "id": "BCIP-S11",
+   "citation": "Public Services and Procurement Canada 2026",
+   "reference": "Public Services and Procurement Canada. 2026. Simplifying federal procurement for Canadian small businesses. July 6, 2026.",
+   "type": "Official backgrounder",
+   "url": "https://www.canada.ca/en/public-services-procurement/news/2026/07/simplifying-federal-procurement-for-canadian-small-businesses.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "guidance"
+  },
+  {
+   "id": "BCIP-S12",
+   "citation": "Innovative Solutions Canada 2022",
+   "reference": "Innovative Solutions Canada. 2022. Annual Report 2021–22.",
+   "type": "Programme annual report",
+   "url": "https://ised-isde.canada.ca/site/innovative-solutions-canada/en/innovative-solutions-canada-annual-report-2021-22",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S13",
+   "citation": "Innovate BC 2026a",
+   "reference": "Innovate BC. 2026. Integrated Marketplace: Early-Stage Demonstration Call.",
+   "type": "Official page",
+   "url": "https://www.innovatebc.ca/integrated-marketplace-early-stage-demonstration-call",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "guidance",
+   "currency": {
+    "checked_on": "2027-01-01",
+    "status": "current",
+    "note": "The intake closed on October 30, 2026."
+   }
+  },
+  {
+   "id": "BCIP-S14",
+   "citation": "Innovate BC 2026b",
+   "reference": "Innovate BC. 2026. 2026/27 – 2028/29 Service Plan.",
+   "type": "Service plan",
+   "url": "https://www.bcbudget.gov.bc.ca/2026/sp/pdf/agency/ibc.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "guidance"
+  },
+  {
+   "id": "BCIP-S15",
+   "citation": "Province of British Columbia 2026b",
+   "reference": "Province of British Columbia. 2026. Eligible business corporation: tax credits. Last updated November 23, 2026.",
+   "type": "Official page",
+   "url": "https://www2.gov.bc.ca/gov/content/employment-business/investment-capital/venture-capital-programs/eligible-business-corporation/tax-credits",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural",
+   "currency": {
+    "checked_on": "2027-01-01",
+    "status": "current"
+   }
+  },
+  {
+   "id": "BCIP-S16",
+   "citation": "Province of British Columbia 2026c",
+   "reference": "Province of British Columbia. 2026. Venture capital programs.",
+   "type": "Official page",
+   "url": "https://www2.gov.bc.ca/gov/content/employment-business/investment-capital/venture-capital-programs",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural",
+   "currency": {
+    "checked_on": "2027-01-01",
+    "status": "current"
+   }
+  },
+  {
+   "id": "BCIP-S17",
+   "citation": "NSERC 2026",
+   "reference": "Natural Sciences and Engineering Research Council of Canada. 2026. Alliance Advantage.",
+   "type": "Official page",
+   "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/alliance-advantage",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural",
+   "currency": {
+    "checked_on": "2027-01-01",
+    "status": "current"
+   }
+  },
+  {
+   "id": "BCIP-S18",
+   "citation": "Mitacs n.d.",
+   "reference": "Mitacs. n.d. Accelerate.",
+   "type": "Official page",
+   "url": "https://www.mitacs.ca/our-programs/accelerate/",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "guidance"
+  },
+  {
+   "id": "BCIP-S19",
+   "citation": "Canada Foundation for Innovation 2026",
+   "reference": "Canada Foundation for Innovation. 2026. Policy and program guide 2026.",
+   "type": "Programme guide",
+   "url": "https://www.innovation.ca/sites/default/files/2026-02/CFI-PPG_2026_0.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural"
+  },
+  {
+   "id": "BCIP-S20",
+   "citation": "Digital Supercluster 2026",
+   "reference": "Canada's Digital Technology Supercluster (DIGITAL). 2026. Corporate Plan 2026–2027.",
+   "type": "Corporate plan",
+   "url": "https://digitalsupercluster.ca/wp-content/uploads/2026/08/DIGITAL-CORP-PLAN-2026-2027-EN.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "guidance"
+  },
+  {
+   "id": "BCIP-S21",
+   "citation": "Province of British Columbia 2026d",
+   "reference": "Province of British Columbia. 2026. Interactive digital media tax credit. Last updated August 21, 2026.",
+   "type": "Official page",
+   "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/corporate/credits/interactive-digital-media",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "regulatory-structural",
+   "currency": {
+    "checked_on": "2027-01-01",
+    "status": "current"
+   }
+  },
+  {
+   "id": "BCIP-S22",
+   "citation": "Province of British Columbia n.d.-b",
+   "reference": "Province of British Columbia. n.d.-b InBC Investment Corp.",
+   "type": "Official page",
+   "url": "https://www2.gov.bc.ca/gov/content/governments/organizational-structure/ministries-organizations/crown-corporations/inbc-investment-corp",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "guidance"
+  },
+  {
+   "id": "BCIP-S23",
+   "citation": "Mitacs 2025",
+   "reference": "Mitacs. 2025. $8M partnership connects researchers and industry to advance B.C.'s life sciences sector. October 1, 2025.",
+   "type": "News release",
+   "url": "https://www.mitacs.ca/news/8m-partnership-connects-researchers-and-industry-to-advance-bcs-life-sciences-sector/",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "guidance"
+  },
+  {
+   "id": "BCIP-S24",
+   "citation": "Agrawal, Rosell and Simcoe 2014",
+   "reference": "Agrawal, A., C. Rosell and T. Simcoe. 2014. Tax Credits and Small Firm R&D Spending. NBER Working Paper 20615. Published 2020 in American Economic Journal: Economic Policy 12(2): 1–21.",
+   "type": "Research article",
+   "url": "https://www.nber.org/papers/w20615.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "quasi-experimental",
+   "links_checked": [
+    "cites",
+    "cited by"
+   ],
+   "notes": "Page numbers refer to the working paper.",
+   "design": "Difference-in-differences. A 2004 rule change gave more small firms, by their prior-year taxable income, the 35% refundable credit on a larger amount of R&D. They are compared with firms whose eligibility did not change. The authors find no significant trend before the change (pp. 2, 10 and 22)."
+  },
+  {
+   "id": "BCIP-S25",
+   "citation": "Dechezleprêtre et al. 2016",
+   "reference": "Dechezleprêtre, A., E. Einiö, R. Martin, K.-T. Nguyen and J. Van Reenen. 2016. Do Tax Incentives for Research Increase Firm Innovation? An RD Design for R&D. NBER Working Paper 22405.",
+   "type": "Research article",
+   "url": "https://www.nber.org/papers/w22405.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "quasi-experimental",
+   "links_checked": [
+    "cited by"
+   ],
+   "design": "Regression discontinuity. Firms just below and just above an asset limit of €86 million are compared. Assets are from 2007, before the limit was announced, so firms could not adjust them to qualify (pp. 7, 8 and 12)."
+  },
+  {
+   "id": "BCIP-S26",
+   "citation": "Lester 2024",
+   "reference": "Lester, J. 2024. Spurring R&D: Canada Needs Focused Reforms to SR&ED and an IP Box. C.D. Howe Institute e-Brief, May 29, 2024.",
+   "type": "Policy research brief",
+   "url": "https://cdhowe.org/sites/default/files/2024-05/E-Brief_353_0.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "theoretical",
+   "links_checked": [
+    "cites"
+   ],
+   "origin": "Kim and Lester spillover estimates",
+   "notes": "Evidence type: a benefit-cost model built on other studies' estimates."
+  },
+  {
+   "id": "BCIP-S27",
+   "citation": "Lester 2025",
+   "reference": "Lester, J. 2025. An Evaluation of the Industrial Research Assistance Program. School of Public Policy, University of Calgary.",
+   "type": "Policy research paper",
+   "url": "https://spp.ucalgary.ca/sites/default/files/teams/1/Publications/FP-10-IndResearch-Final.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "theoretical",
+   "links_checked": [
+    "cites"
+   ],
+   "notes": "Evidence type: a benefit-cost model built on other studies' estimates."
+  },
+  {
+   "id": "BCIP-S28",
+   "citation": "Hemmadi 2018",
+   "reference": "Hemmadi, M. 2018. Ottawa didn't track a third of its $1.7-billion annual innovation funding programs. The Logic, September 26, 2018.",
+   "type": "News report of a government review",
+   "url": "https://thelogic.co/news/exclusive/ottawa-didnt-track-a-third-of-its-1-7-billion-annual-innovation-funding-programs/",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational",
+   "notes": "Reports an internal Treasury Board review we could not open. Used at second hand."
+  },
+  {
+   "id": "BCIP-S29",
+   "citation": "Nikzad and Demers 2024",
+   "reference": "Nikzad, R. and F. Demers. 2024. Direct and Indirect Support for Innovation in Canada. Statistics Canada, Reports on Special Business Projects, May 17, 2024.",
+   "type": "Statistical report",
+   "url": "https://www150.statcan.gc.ca/n1/pub/18-001-x/18-001-x2024003-eng.htm",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S30",
+   "citation": "Pless 2021",
+   "reference": "Pless, J. 2021. Are \"Complementary Policies\" Substitutes? Evidence from R&D Subsidies in the UK. MIT CEEPR Working Paper 2021-006. Published 2026 in American Economic Journal: Economic Policy 18(1): 92–126.",
+   "type": "Research article",
+   "url": "https://ceepr.mit.edu/wp-content/uploads/2021/09/2021-006.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "quasi-experimental",
+   "links_checked": [
+    "cites"
+   ],
+   "design": "Small firms: firms just below and just above 50 employees, where grant rates change, before and after tax credit rates rose. Larger firms: the effect of grants just below and just above 500 employees, where credit rates change (pp. 8 to 14)."
+  },
+  {
+   "id": "BCIP-S31",
+   "citation": "Bérubé and Mohnen 2009",
+   "reference": "Bérubé, C. and P. Mohnen. 2009. Are Firms That Receive R&D Subsidies More Innovative? Canadian Journal of Economics 42(1): 206–225. Read as CIRANO working paper 2007s-13.",
+   "type": "Research article",
+   "url": "https://depot.erudit.org/dspace/bitstream/002825dd/1/2007s-13.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational",
+   "links_checked": [
+    "cites",
+    "cited by"
+   ]
+  },
+  {
+   "id": "BCIP-S32",
+   "citation": "Howell 2017",
+   "reference": "Howell, S. T. 2017. Financing Innovation: Evidence from R&D Grants. American Economic Review 107(4): 1136–1164.",
+   "type": "Research article",
+   "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:107:y:2017:i:4:p:1136-64",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "search",
+   "evidence_type": "quasi-experimental",
+   "design": "Regression discontinuity. Applicants to the same US Department of Energy competition, ranked just above and just below the award cutoff, are compared. Officials rank applicants without knowing the cutoff, and the author tests that the groups are similar around it. Read in the 2014 working paper (pp. 7 and 10), not in the published article."
+  },
+  {
+   "id": "BCIP-S33",
+   "citation": "National Research Council Canada 2022",
+   "reference": "National Research Council Canada. 2022. Evaluation of the NRC's Industrial Research Assistance Program.",
+   "type": "Programme evaluation",
+   "url": "https://nrc.canada.ca/en/corporate/planning-reporting/evaluation-nrcs-industrial-research-assistance-program",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The evaluation was done by the council's own evaluation office."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S34",
+   "citation": "Innovation, Science and Economic Development Canada 2023",
+   "reference": "Innovation, Science and Economic Development Canada. 2023. Evaluation of the National Intellectual Property Strategy.",
+   "type": "Programme evaluation",
+   "url": "https://ised-isde.canada.ca/site/audits-evaluations/en/evaluation/evaluation-national-intellectual-property-strategy",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The evaluation was done by the department that runs the strategy."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S35",
+   "citation": "Gallini and Hollis 2019",
+   "reference": "Gallini, N. and A. Hollis. 2019. To Sell or Scale Up: Canada's Patent Strategy in a Knowledge Economy. IRPP Study.",
+   "type": "Policy research paper",
+   "url": "https://irpp.org/research-studies/to-sell-or-scale-up-canadas-patent-strategy-in-a-knowledge-economy/",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S36",
+   "citation": "Nunez-Chaim, Overman and Riom 2024",
+   "reference": "Nunez-Chaim, G., H. G. Overman and C. Riom. 2024. Does Subsidising Business Advice Improve Firm Performance? Evidence from a Large RCT. CEP Discussion Paper 1977.",
+   "type": "Research article",
+   "url": "https://ideas.repec.org/p/cep/cepdps/dp1977.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "search",
+   "evidence_type": "experimental"
+  },
+  {
+   "id": "BCIP-S37",
+   "citation": "Howell et al. 2021",
+   "reference": "Howell, S. T., J. Rathje, J. Van Reenen and J. Wong. 2021. Opening up Military Innovation: Causal Effects of Reforms to U.S. Defense Research. NBER Working Paper 28700.",
+   "type": "Research article",
+   "url": "https://www.nber.org/system/files/working_papers/w28700/w28700.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "quasi-experimental",
+   "links_checked": [
+    "cites"
+   ],
+   "design": "Regression discontinuity within each kind of competition: applicants ranked just above and just below the award cutoff (pp. 13 to 15). The cutoff decides who wins an award. It does not decide who faces an open topic, so the comparison of open and conventional topics does not rest on it."
+  },
+  {
+   "id": "BCIP-S38",
+   "citation": "Innovative Solutions Canada 2019",
+   "reference": "Innovative Solutions Canada. 2019. Annual Report 2018–19.",
+   "type": "Programme annual report",
+   "url": "https://www.ised-isde.canada.ca/site/innovative-solutions-canada/sites/default/files/attachments/2022/00130_en.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S39",
+   "citation": "Hemmadi 2024",
+   "reference": "Hemmadi, M. 2024. Ottawa guts Innovative Solutions Canada amid spending review. The Logic, February 29, 2024.",
+   "type": "News report",
+   "url": "https://thelogic.co/news/ottawa-guts-innovative-solutions-canada-amid-spending-review/",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S40",
+   "citation": "Hellmann and Schure 2010",
+   "reference": "Hellmann, T. and P. Schure. 2010. An Evaluation of the Venture Capital Program in British Columbia.",
+   "type": "Programme evaluation",
+   "url": "https://dspace.library.uvic.ca/bitstreams/b85b0a45-5dd2-4f2d-8cf6-766b5e415901/download",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The provincial ministry that ran the programme funded the study."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S41",
+   "citation": "Denes et al. 2020",
+   "reference": "Denes, M. R., S. T. Howell, F. Mezzanotti, X. Wang and T. Xu. 2020. Investor Tax Credits and Entrepreneurship: Evidence from U.S. States. NBER Working Paper 27751. Published 2023 in Journal of Finance 78(5): 2621–2671.",
+   "type": "Research article",
+   "url": "https://www.nber.org/papers/w27751.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "quasi-experimental",
+   "design": "Difference-in-differences. 36 tax credit programmes started and ended at different times in 31 US states, from 1988 to 2018. States with a programme are compared with states without one at the time. Trends before the start are tested (pp. 12 and 13)."
+  },
+  {
+   "id": "BCIP-S42",
+   "citation": "Brander, Egan and Hellmann 2010",
+   "reference": "Brander, J. A., E. Egan and T. F. Hellmann. 2010. Government Sponsored versus Private Venture Capital: Canadian Evidence. In International Differences in Entrepreneurship, J. Lerner and A. Schoar (eds.).",
+   "type": "Research chapter",
+   "url": "https://www.nber.org/system/files/chapters/c8226/c8226.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational",
+   "links_checked": [
+    "cites"
+   ]
+  },
+  {
+   "id": "BCIP-S43",
+   "citation": "Cumming and MacIntosh 2006",
+   "reference": "Cumming, D. and J. MacIntosh. 2006. Crowding out Private Equity: Canadian Evidence. Journal of Business Venturing 21(5): 569–609.",
+   "type": "Research article",
+   "url": "https://researchwith.stevens.edu/en/publications/crowding-out-private-equity-canadian-evidence/",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S44",
+   "citation": "Rais and Nievas 2024",
+   "reference": "Rais, F. and K. Nievas. 2024. Mitacs impact analysis with Statistics Canada data. Mitacs.",
+   "type": "Programme impact study",
+   "url": "https://mitacs.ca/wp-content/uploads/2024/10/Statistics-Canada-Report_EN.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "Mitacs commissioned and wrote the study. Statistics Canada did the analysis."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational",
+   "notes": "Title described by us; the fetch did not return the printed title. The year is taken from the file's address."
+  },
+  {
+   "id": "BCIP-S45",
+   "citation": "Webster et al. 2024",
+   "reference": "Webster, E., A. Palangkaraya, P. H. Jensen and R. Thomson. 2024. The Effects of University-Industry Collaboration Subsidies on Firm Performance. Melbourne Institute Working Paper 14/24.",
+   "type": "Research article",
+   "url": "https://ideas.repec.org/p/iae/iaewps/wp2024n14.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "quasi-experimental",
+   "design": "Staggered difference-in-differences. Funded applicants to an Australian grant programme are matched with similar unfunded applicants, and the authors find no significant difference in trend before the grant (pp. 14, 15 and 22). Page numbers are approximate. In a separate comparison of applicants with firms that did not apply, employment trends did differ before the grant (p. 26)."
+  },
+  {
+   "id": "BCIP-S46",
+   "citation": "Scandura 2016",
+   "reference": "Scandura, A. 2016. University–Industry Collaboration and Firms' R&D Effort. Research Policy 45(9): 1907–1922.",
+   "type": "Research article",
+   "url": "https://econpapers.repec.org/RePEc:eee:respol:v:45:y:2016:i:9:p:1907-1922",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S47",
+   "citation": "Innovation, Science and Economic Development Canada 2017",
+   "reference": "Innovation, Science and Economic Development Canada. 2017. Evaluation of ISED's contribution to Mitacs.",
+   "type": "Programme evaluation",
+   "url": "https://ised-isde.canada.ca/site/audits-evaluations/sites/default/files/attachments/Mitacs-Final-Report-eng.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The evaluation was done by the department that funds the programme."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S48",
+   "citation": "Innovation, Science and Economic Development Canada 2022",
+   "reference": "Innovation, Science and Economic Development Canada. 2022. Evaluation of the Innovation Superclusters Initiative.",
+   "type": "Programme evaluation",
+   "url": "https://ised-isde.canada.ca/site/audits-evaluations/sites/default/files/documents/2022-07/ISI_Evaluation_Report-2022-EN.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The evaluation was done by the department that runs the programme."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S49",
+   "citation": "Parliamentary Budget Officer 2020",
+   "reference": "Office of the Parliamentary Budget Officer. 2020. The Innovation Superclusters Initiative. October 6, 2020.",
+   "type": "Independent fiscal analysis",
+   "url": "https://distribution-a617274656661637473.pbo-dpb.ca/9c165aec3e43981cb5818d0a86629b0fcfddb079e95d4bdec268c2bc9512e2ac",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S50",
+   "citation": "Falck, Heblich and Kipar 2010",
+   "reference": "Falck, O., S. Heblich and S. Kipar. 2010. Industrial Innovation: Direct Evidence from a Cluster-Oriented Policy. Regional Science and Urban Economics 40(6): 574–582.",
+   "type": "Research article",
+   "url": "https://econpapers.repec.org/RePEc:eee:regeco:v:40:y:2010:i:6:p:574-582",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "search",
+   "evidence_type": "observational",
+   "notes": "Typed observational. The 2008 working paper compares firms in the industries that Bavaria targeted with firms in other industries and states, before and after 1999. We found no test there of whether the groups were similar or had the same trend before the policy (pp. 9 to 13). Its estimates also differ from those in the published abstract."
+  },
+  {
+   "id": "BCIP-S51",
+   "citation": "Poghosyan et al. 2026",
+   "reference": "Poghosyan, K., M. Kalthaus, N. Riedel, M. Rothgang and A.-M. Scholz. 2026. Firm-level Evidence on Direct and Indirect Effects of Cluster Policy. DIW Discussion Paper 2181.",
+   "type": "Research article",
+   "url": "https://www.diw.de/documents/publikationen/73/diw_01.c.1020037.de/dp2181.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "quasi-experimental",
+   "links_checked": [
+    "cites"
+   ],
+   "design": "Direct effects: cluster firms matched with other firms of similar age, size and industry, with clusters starting in 2008, 2010 and 2012. Effects on neighbours: other firms within 10 km of a cluster firm compared with firms further away, not matched. Data on rejected applicants were not available (pp. 12 to 16)."
+  },
+  {
+   "id": "BCIP-S52",
+   "citation": "Gaessler, Hall and Harhoff 2018",
+   "reference": "Gaessler, F., B. H. Hall and D. Harhoff. 2018. Should There Be Lower Taxes on Patent Income? NBER Working Paper 24843. Published 2021 in Research Policy 50(1).",
+   "type": "Research article",
+   "url": "https://nber.org/papers/w24843",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S53",
+   "citation": "Bloom, Van Reenen and Williams 2019",
+   "reference": "Bloom, N., J. Van Reenen and H. Williams. 2019. A Toolkit of Policies to Promote Innovation. Journal of Economic Perspectives 33(3): 163–184. Read as CEP Discussion Paper 1634.",
+   "type": "Research review",
+   "url": "https://cep.lse.ac.uk/pubs/download/dp1634.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "theoretical",
+   "links_checked": [
+    "cites"
+   ],
+   "notes": "A review. Its statements summarize other studies, so they do not count as new observations."
+  },
+  {
+   "id": "BCIP-S54",
+   "citation": "Dachis and Lester 2015",
+   "reference": "Dachis, B. and J. Lester. 2015. Barriers to Growth? Rethinking Small Business Tax Breaks. C.D. Howe Institute, May 20, 2015.",
+   "type": "Policy research paper",
+   "url": "https://cdhowe.org/?p=103018",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S55",
+   "citation": "Lesica 2025",
+   "reference": "Lesica, J. 2025. Investment Responses to a Corporate Tax Kink: Evidence from Small Businesses in Canada. Statistics Canada, Analytical Studies Branch Research Paper Series, September 19, 2025.",
+   "type": "Research article",
+   "url": "https://www150.statcan.gc.ca/n1/pub/11f0019m/11f0019m2025007-eng.htm",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "observational",
+   "links_checked": [
+    "cites"
+   ]
+  },
+  {
+   "id": "BCIP-S56",
+   "citation": "National Research Council Canada 2026",
+   "reference": "National Research Council Canada. 2026. 2026–27 Departmental Plan.",
+   "type": "Departmental plan",
+   "url": "https://nrc.canada.ca/en/corporate/planning-reporting/national-research-council-canadas-2026-27-departmental-plan",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": true,
+    "note": "The author runs the programme it describes."
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "guidance"
+  },
+  {
+   "id": "BCIP-S57",
+   "citation": "Tavakoli 2024",
+   "reference": "Tavakoli, A. 2024. R&D Expenditures, Productivity, and Rent-Sharing: Evidence from R&D Tax Credits. Job market paper, November 2, 2024.",
+   "type": "Working paper",
+   "url": "https://amirhosseintavakoli.github.io/assets/pdfs/tavakoli_jmp.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "status": "dropped",
+   "dropped_reason": "An unpublished job market paper. The sources rule asks for peer-reviewed studies, and the working papers we kept have a journal version or a research institute behind them. Worth opening again once published: it studies the SR&ED expenditure limit."
+  },
+  {
+   "id": "BCIP-S58",
+   "citation": "Office of the Auditor General of Canada 2024",
+   "reference": "Office of the Auditor General of Canada. 2024. Report 6: Sustainable Development Technology Canada.",
+   "type": "Audit report",
+   "url": "https://www.canada.ca/en/auditor-general/our-work/audit-reports/parl-oag-202406-06-e.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "status": "dropped",
+   "dropped_reason": "Bears on conflicts of interest in funding decisions, which is outside the instruments agreed for the first map. Raised as an open question."
+  },
+  {
+   "id": "BCIP-S59",
+   "citation": "Office of the Auditor General of British Columbia 2024",
+   "reference": "Office of the Auditor General of British Columbia. 2024. Examination of MNP and CleanBC programs: final report. August 28, 2024.",
+   "type": "Audit report",
+   "url": "https://oag.bc.ca/app/uploads/sites/963/2024/09/OAGBC-20240828-CleanBCMNP-Final-RPT.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "status": "dropped",
+   "dropped_reason": "Same reason as the federal audit: conflict of interest, outside the first map."
+  },
+  {
+   "id": "BCIP-S60",
+   "citation": "EY 2024",
+   "reference": "EY. 2024. Global Innovation Clusters: Economic analysis. Prepared for ISED, December 2024.",
+   "type": "Consultant report",
+   "url": "https://ised-isde.canada.ca/site/global-innovation-clusters/en/global-innovation-clusters-economic-analysis",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "status": "dropped",
+   "dropped_reason": "An input-output model that the authors say should not be read as causal. A consultant's report, so used only to find other sources."
+  },
+  {
+   "id": "BCIP-S61",
+   "citation": "Rosa et al. 2024",
+   "reference": "Rosa, J., R. Nikzad, F. Demers and T. Poghosyan. 2024. Impact Assessment of Business Innovation and Growth Support Programs on Firm Performance in Canada Using the CDM Model. Statistics Canada, April 25, 2024.",
+   "type": "Statistical report",
+   "url": "https://www150.statcan.gc.ca/n1/pub/18-001-x/18-001-x2024002-eng.htm",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "status": "dropped",
+   "dropped_reason": "Pools all federal support streams and leaves out advisory services, so it supports no single instrument here."
+  },
+  {
+   "id": "BCIP-S62",
+   "citation": "Dumont 2017",
+   "reference": "Dumont, M. 2017. Assessing the Policy Mix of Public Support to Business R&D. Research Policy 46(10): 1851–1862.",
+   "type": "Research article",
+   "url": "https://econpapers.repec.org/RePEc:eee:respol:v:46:y:2017:i:10:p:1851-1862",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "search",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S63",
+   "citation": "Petrin and Radicic 2023",
+   "reference": "Petrin, T. and D. Radicic. 2023. Instrument Policy Mix and Firm Size: Is There Complementarity Between R&D Subsidies and R&D Tax Credits? Journal of Technology Transfer 48(1): 181–215.",
+   "type": "Research article",
+   "url": "https://ideas.repec.org/a/kap/jtecht/v48y2023i1d10.1007_s10961-021-09908-8.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "citation",
+   "evidence_type": "observational",
+   "links_checked": [
+    "cites"
+   ]
+  },
+  {
+   "id": "BCIP-S64",
+   "citation": "Neicu, Teirlinck and Kelchtermans 2016",
+   "reference": "Neicu, D., P. Teirlinck and S. Kelchtermans. 2016. Dipping in the Policy Mix: Do R&D Subsidies Foster Behavioral Additionality Effects of R&D Tax Credits? Economics of Innovation and New Technology 25(3): 218–239.",
+   "type": "Research article",
+   "url": "https://ideas.repec.org/a/taf/ecinnt/v25y2016i3p218-239.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "citation",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S65",
+   "citation": "Angelino, Czarnitzki and Hovdan 2024",
+   "reference": "Angelino, P., D. Czarnitzki and B. Hovdan. 2024. R&D Grants and R&D Tax Credits in Belgium: Evidence on the Policy Mix. ZEW Discussion Paper 24-074.",
+   "type": "Research article",
+   "url": "https://ideas.repec.org/p/zbw/zewdip/312192.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "citation",
+   "status": "dropped",
+   "dropped_reason": "The abstract reports separate effects for grants and credits but not what happens when they are combined. The full text should be read for that."
+  },
+  {
+   "id": "BCIP-S66",
+   "citation": "Dimos et al. 2022",
+   "reference": "Dimos, C., G. Pugh, M. Hisarciklilar, E. Talam and I. Jackson. 2022. The Relative Effectiveness of R&D Tax Credits and R&D Subsidies: A Comparative Meta-Regression Analysis. Technovation 115.",
+   "type": "Meta-analysis",
+   "url": "https://ideas.repec.org/a/eee/techno/v115y2022ics0166497221002315.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "citation",
+   "evidence_type": "theoretical",
+   "links_checked": [
+    "cites",
+    "cited by"
+   ],
+   "notes": "A meta-analysis of other studies, so it does not count as new observations. The abstract alone was read."
+  },
+  {
+   "id": "BCIP-S67",
+   "citation": "Appelt et al. 2025",
+   "reference": "Appelt, S., M. Bajgar, C. Criscuolo and F. Galindo-Rueda. 2025. How Effective Are R&D Tax Incentives? Reconciling the Micro and Macro Evidence. CEP Discussion Paper 2071. Published 2026 in American Economic Journal: Economic Policy 18(4): 383–422.",
+   "type": "Research article",
+   "url": "https://cep.lse.ac.uk/pubs/download/dp2071.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "citation",
+   "evidence_type": "quasi-experimental",
+   "links_checked": [
+    "cites"
+   ],
+   "design": "Changes over time in each country's R&D tax rules, compared across firms of the same size class and industry. The measure of the incentive is built only from rule changes, so that a firm's own R&D does not affect it (pp. 3, 23 and 24)."
+  },
+  {
+   "id": "BCIP-S68",
+   "citation": "Baghana and Mohnen 2009",
+   "reference": "Baghana, R. and P. Mohnen. 2009. Effectiveness of R&D Tax Incentives in Small and Large Enterprises in Québec. Small Business Economics 33(1): 91–107. Read as UNU-MERIT Working Paper 2009-001.",
+   "type": "Research article",
+   "url": "https://merit.unu.edu/publications/working-papers/abstract/?id=3583",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "citation",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S69",
+   "citation": "Sterlacchini and Venturini 2019",
+   "reference": "Sterlacchini, A. and F. Venturini. 2019. R&D Tax Incentives in EU Countries: Does the Impact Vary with Firm Size? Small Business Economics 53(3): 687–708.",
+   "type": "Research article",
+   "url": "https://ideas.repec.org/a/kap/sbusec/v53y2019i3d10.1007_s11187-018-0074-9.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "citation",
+   "evidence_type": "observational"
+  },
+  {
+   "id": "BCIP-S70",
+   "citation": "Kim and Lester 2019",
+   "reference": "Kim, M. and J. Lester. 2019. R&D Spillovers in Canadian Industry: Results from a New Micro Database. CSLS Research Report 2019-02.",
+   "type": "Research report",
+   "url": "https://csls.ca/research/rd-spillovers-in-canadian-industry-results-from-a-new-micro-database.md",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "citation",
+   "evidence_type": "observational",
+   "origin": "Kim and Lester spillover estimates"
+  },
+  {
+   "id": "BCIP-S71",
+   "citation": "Lester 2021",
+   "reference": "Lester, J. 2021. Benefit-Cost Analysis of Federal and Provincial SR&ED Investment Tax Credits. SPP Research Paper 14(1), University of Calgary.",
+   "type": "Policy research paper",
+   "url": "https://distantreader.org/stacks/journals/sppp/sppp-70039.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "citation",
+   "evidence_type": "theoretical",
+   "links_checked": [
+    "cites"
+   ],
+   "origin": "Kim and Lester spillover estimates",
+   "notes": "A benefit-cost model. Its spillover rates come from Kim and Lester 2019, so the 2 count as 1 source."
+  },
+  {
+   "id": "BCIP-S72",
+   "citation": "Rao and Simcoe 2025",
+   "reference": "Rao, N. L. and T. Simcoe. 2025. Tax Incentives for Research and Development: Policy Design and Evidence. In Entrepreneurship and Innovation Policy and the Economy, volume 5, NBER: 77–95.",
+   "type": "Research review",
+   "url": "https://www.nber.org/system/files/chapters/c15156/c15156.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "citation",
+   "evidence_type": "theoretical",
+   "notes": "A review, so it does not count as new observations."
+  },
+  {
+   "id": "BCIP-S73",
+   "citation": "Acheson and Malone 2020",
+   "reference": "Acheson, J. and R. Malone. 2020. Respect Your Elders: Evidence from Ireland's R&D Tax Credit Reform. Economic and Social Review 51(1): 105–131.",
+   "type": "Research article",
+   "url": "https://ojs.tchpc.tcd.ie/index.php/esr/article/view/1388/272",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "evidence_type": "quasi-experimental",
+   "design": "Difference-in-differences around the 2009 reform. Firms with no tax to pay in 2007 or 2008, which began to gain from the refund, are compared with other R&D firms. The groups differ in profit, and the authors say that equal trends cannot be tested directly (pp. 113, 114 and 126)."
+  },
+  {
+   "id": "BCIP-S74",
+   "citation": "Blandinieres and Steinbrenner 2021",
+   "reference": "Blandinieres, F. and D. Steinbrenner. 2021. How Does the Evolution of R&D Tax Incentives Schemes Impact Their Effectiveness? Evidence from a Meta-Analysis. ZEW Discussion Paper 21-020.",
+   "type": "Meta-analysis",
+   "url": "https://ideas.repec.org/p/zbw/zewdip/21020.html",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "abstract",
+   "found_by": "citation",
+   "evidence_type": "theoretical",
+   "notes": "A meta-analysis of other studies, so it does not count as new observations."
+  },
+  {
+   "id": "BCIP-S75",
+   "citation": "Pecoraro et al. 2026",
+   "reference": "Pecoraro, B., N. Hoffman, M. Lopez-Daneri, E. Derby, R. Moore and S. Sledz. 2026. Estimating the Present Value of R&D Tax Benefits in the United States.",
+   "type": "Research chapter",
+   "url": "https://www.nber.org/system/files/chapters/c15434/c15434.pdf",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "status": "dropped",
+   "dropped_reason": "Estimates what the US credit is worth to firms, not whether a refund changes their R&D."
+  },
+  {
+   "id": "BCIP-S76",
+   "citation": "Chen et al. 2026",
+   "reference": "Chen, M., S. Li, X. Li and R. Matousek. 2026. The Effects of R&D Tax Credit and Market Competition Policies on Firms' Zero-Leverage Behaviour. Review of Quantitative Finance and Accounting.",
+   "type": "Research article",
+   "url": "https://kar.kent.ac.uk/id/document/3513548",
+   "opened_on": "2027-01-01",
+   "interest": {
+    "interested": false
+   },
+   "access": "passages",
+   "found_by": "search",
+   "status": "dropped",
+   "dropped_reason": "Studies how credits change borrowing by listed US firms, not small firms' R&D or refunds."
+  }
+ ],
+ "problems": [
+  {
+   "id": "BCIP-PR1",
+   "statement": "Firms invest less in R&D than would benefit society, because other firms gain from what they learn. Small firms also find it hard to pay for R&D before they earn income.",
+   "faced_by": [
+    "policy designers",
+    "small firms"
+   ],
+   "sources": [
+    {
+     "source": "BCIP-S26",
+     "locator": "p. 3"
+    },
+    {
+     "source": "BCIP-S53",
+     "locator": "p. 4"
+    },
+    {
+     "source": "BCIP-S25",
+     "locator": "p. 19"
+    }
+   ],
+   "status": "active",
+   "recurs_because": "A firm cannot charge others for most of the knowledge that spills over."
+  },
+  {
+   "id": "BCIP-PR2",
+   "statement": "Firms can draw on several federal and provincial programmes for the same project, and the programmes overlap. The total subsidy and its effect then differ from what each programme was designed for.",
+   "faced_by": [
+    "policy designers",
+    "programme managers",
+    "firms applying for support"
+   ],
+   "sources": [
+    {
+     "source": "BCIP-S28",
+     "locator": "Review findings as reported"
+    },
+    {
+     "source": "BCIP-S29",
+     "locator": "Table 1"
+    },
+    {
+     "source": "BCIP-S27",
+     "locator": "pp. 9-10"
+    }
+   ],
+   "status": "active",
+   "recurs_because": "Each government and department sets up its own programmes, and firms can combine them."
+  },
+  {
+   "id": "BCIP-PR3",
+   "statement": "Young technology firms struggle to pay for the work between a research result and a prototype that investors or customers can judge.",
+   "faced_by": [
+    "small technology firms",
+    "policy designers"
+   ],
+   "sources": [
+    {
+     "source": "BCIP-S32",
+     "locator": "Abstract"
+    },
+    {
+     "source": "BCIP-S33",
+     "locator": "Growth and commercialization findings"
+    },
+    {
+     "source": "BCIP-S13",
+     "locator": "Call page"
+    }
+   ],
+   "status": "active",
+   "recurs_because": "The outcome is uncertain and the firm has little income or collateral."
+  },
+  {
+   "id": "BCIP-PR4",
+   "statement": "Small firms often lack the knowledge to plan R&D and to protect and use their intellectual property.",
+   "faced_by": [
+    "small firms",
+    "policy designers"
+   ],
+   "sources": [
+    {
+     "source": "BCIP-S34",
+     "locator": "SME findings"
+    },
+    {
+     "source": "BCIP-S35",
+     "locator": "Summary"
+    },
+    {
+     "source": "BCIP-S33",
+     "locator": "Advisory services findings"
+    }
+   ],
+   "status": "active",
+   "recurs_because": "Specialist staff are a fixed cost that a small firm can rarely carry."
+  },
+  {
+   "id": "BCIP-PR5",
+   "statement": "Public buyers rarely act as the first customer for a new product, even when a policy tells them to.",
+   "faced_by": [
+    "small technology firms",
+    "government departments"
+   ],
+   "sources": [
+    {
+     "source": "BCIP-S38",
+     "locator": "pp. 3 and 9"
+    },
+    {
+     "source": "BCIP-S39",
+     "locator": "Article"
+    },
+    {
+     "source": "BCIP-S12",
+     "locator": "Annex A"
+    }
+   ],
+   "status": "active",
+   "recurs_because": "Buyers must describe a need without a known solution, and the risk falls on them."
+  },
+  {
+   "id": "BCIP-PR6",
+   "statement": "Small businesses find it hard to raise equity from investors outside the firm.",
+   "faced_by": [
+    "small firms",
+    "investors",
+    "policy designers"
+   ],
+   "sources": [
+    {
+     "source": "BCIP-S16",
+     "locator": "Programme overview"
+    },
+    {
+     "source": "BCIP-S40",
+     "locator": "p. 4"
+    }
+   ],
+   "status": "active",
+   "recurs_because": "Outside investors know less about the firm than its founders do."
+  },
+  {
+   "id": "BCIP-PR7",
+   "statement": "Firms and universities that could gain from working together often do not start, because each side bears costs before it knows the benefit.",
+   "faced_by": [
+    "firms",
+    "university researchers",
+    "policy designers"
+   ],
+   "sources": [
+    {
+     "source": "BCIP-S47",
+     "locator": "pp. 11 and 14-15"
+    },
+    {
+     "source": "BCIP-S46",
+     "locator": "Abstract"
+    }
+   ],
+   "status": "active"
+  },
+  {
+   "id": "BCIP-PR8",
+   "statement": "Firms, universities and public bodies in a field innovate separately, although joint projects could share cost and knowledge.",
+   "faced_by": [
+    "firms in a sector",
+    "policy designers"
+   ],
+   "sources": [
+    {
+     "source": "BCIP-S48",
+     "locator": "Finding 2, p. 20"
+    },
+    {
+     "source": "BCIP-S50",
+     "locator": "Abstract"
+    }
+   ],
+   "status": "active"
+  },
+  {
+   "id": "BCIP-PR9",
+   "statement": "Firms stay small to keep the higher SR&ED rate.",
+   "faced_by": [
+    "policy designers"
+   ],
+   "sources": [
+    {
+     "source": "BCIP-S54",
+     "locator": "Release"
+    },
+    {
+     "source": "BCIP-S55",
+     "locator": "s. 1"
+    }
+   ],
+   "status": "dropped",
+   "dropped_reason": "The sources do not support it for SR&ED. Dachis and Lester find its thresholds have a negligible effect on investment decisions. Lesica finds bunching at the small business tax threshold, which is a different measure. The SR&ED phase-out range was also widened in 2026."
+  }
+ ],
+ "patterns": [
+  {
+   "id": "BCIP-P1",
+   "name": "Pay small firms a higher R&D tax credit rate",
+   "problem": "BCIP-PR1",
+   "scenario": "A government wants firms to do more R&D without choosing the projects, and expects small firms to respond more than large ones.",
+   "arrangement": {
+    "text": "Small firms get a higher credit rate, up to a yearly expenditure limit that falls as the firm grows. Larger firms get a lower rate. British Columbia adds its own credit with the same limit.",
+    "marker": "read",
+    "propositions": [
+     "BCIP-PP01",
+     "BCIP-PP02",
+     "BCIP-PP05",
+     "BCIP-PP06"
+    ]
+   },
+   "requirement": "The law sets a higher rate for firms below a size threshold and lowers the limit gradually above the threshold.",
+   "forces": [
+    "A higher rate for small firms reaches the firms that respond most, but their R&D brings smaller spillovers.",
+    "A credit leaves the choice of project to the firm, so it is simple to give and cannot be aimed."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "What should a designer not conclude from these studies?",
+     "expected": "That large firms would respond as strongly. The effects come from smaller firms.",
+     "propositions": [
+      "BCIP-PP29"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "Does the higher small-firm rate pay for itself in Canada?",
+     "expected": "Not in the benefit-cost model we found. It gives a net loss of $185 million for the federal small-firm credit, and says provincial credits add to the loss.",
+     "propositions": [
+      "BCIP-PP93",
+      "BCIP-PP95"
+     ]
+    },
+    {
+     "id": "Q3",
+     "question": "What would change if Budget 2026 passes as proposed?",
+     "expected": "Some commercialization expenses, such as regulatory approvals, would also earn the credit.",
+     "propositions": [
+      "BCIP-PP07"
+     ]
+    }
+   ],
+   "rationale": [
+    "BCIP-CC1",
+    "BCIP-CC18"
+   ],
+   "status": "checked",
+   "limited_by": [
+    "BCIP-CC3",
+    "BCIP-CC19"
+   ],
+   "concepts": [
+    "BCIP-K02",
+    "BCIP-K06"
+   ],
+   "notes": "Research followed 1 citation step on January 1, 2027. The studies agree that credits raise small firms' R&D. They disagree on whether a much higher rate for small firms is worth its cost. Split from BCIP-P9 on the same day. The split awaits Ivan Jureta's review."
+  },
+  {
+   "id": "BCIP-P2",
+   "name": "Limit total support for a project, and combine grants and credits for small firms only",
+   "problem": "BCIP-PR2",
+   "scenario": "A firm can claim a federal credit, a provincial credit and 1 or more grants for the same project.",
+   "arrangement": {
+    "text": "Each programme counts the support a project gets elsewhere, including tax credits, and sets a limit on the total. Designers let small, constrained firms combine a grant with a credit, and avoid paying larger firms both.",
+    "marker": "partly inferred",
+    "propositions": [
+     "BCIP-PP03",
+     "BCIP-PP04",
+     "BCIP-PP10",
+     "BCIP-PP15",
+     "BCIP-PP38"
+    ]
+   },
+   "requirement": "Each programme's rules say which other support counts, how it lowers the contribution or the credit, and the highest combined share. The rules treat small and larger firms differently.",
+   "forces": [
+    "Combining support can help a constrained small firm start a project. For a larger firm it can pay for work that would happen anyway.",
+    "A limit protects public money, but counting every source makes applying harder and the final amount hard to predict."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "What does a BC firm's provincial R&D credit do to its federal claim?",
+     "expected": "It counts as government assistance, so it lowers the expenditures that earn the federal credit.",
+     "propositions": [
+      "BCIP-PP03",
+      "BCIP-PP04"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "For which firms do the 2 instruments weaken each other?",
+     "expected": "Larger firms. In the UK, higher credits cut the effect of grants on them roughly in half.",
+     "propositions": [
+      "BCIP-PP36",
+      "BCIP-PP37"
+     ]
+    },
+    {
+     "id": "Q3",
+     "question": "How many enterprises used both kinds of federal support in 2019?",
+     "expected": "6,275.",
+     "propositions": [
+      "BCIP-PP34"
+     ]
+    }
+   ],
+   "rationale": [
+    "BCIP-CC4",
+    "BCIP-CC5"
+   ],
+   "status": "checked",
+   "concepts": [
+    "BCIP-K03",
+    "BCIP-K04"
+   ],
+   "notes": "Partly inferred: the limits are read from programme rules. Different treatment by firm size is a researcher's recommendation. We found no Canadian rule that does it."
+  },
+  {
+   "id": "BCIP-P3",
+   "name": "Fund prototypes with small, early awards",
+   "problem": "BCIP-PR3",
+   "scenario": "A young firm has a research result and needs money to show that it works, before investors or customers will commit.",
+   "arrangement": {
+    "text": "A programme gives a small award to prove feasibility, then a larger one for a prototype to firms that succeed. NRC IRAP and the Innovative Solutions Canada Challenge Stream fund work at this stage.",
+    "marker": "read",
+    "propositions": [
+     "BCIP-PP08",
+     "BCIP-PP13",
+     "BCIP-PP44"
+    ]
+   },
+   "requirement": "Awards are made in stages, the first is small, and only firms that show feasibility get the next.",
+   "forces": [
+    "Small awards spread risk over many firms, but each one costs money to run.",
+    "Money that isn't repaid reaches firms without income, but the public shares little of any success."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "By what route do the awards work?",
+     "expected": "They pay for a prototype that investors can judge. They don't work mainly as a mark of quality.",
+     "propositions": [
+      "BCIP-PP41"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "What is the main case against IRAP in its present form?",
+     "expected": "A benefit-cost model finds social costs almost $100 million above benefits, partly because firms already get tax credits.",
+     "propositions": [
+      "BCIP-PP35",
+      "BCIP-PP42"
+     ]
+    }
+   ],
+   "rationale": [
+    "BCIP-CC6"
+   ],
+   "status": "checked",
+   "limited_by": [
+    "BCIP-CC7"
+   ],
+   "notes": "NRC IRAP's own funding stages were not read in detail."
+  },
+  {
+   "id": "BCIP-P4",
+   "name": "Advise small firms before paying for their next step",
+   "problem": "BCIP-PR4",
+   "scenario": "A small firm is about to start R&D or to file, license or sell intellectual property, and has no specialist.",
+   "arrangement": {
+    "text": "An advisor or outside expert first helps the firm understand its position, then helps it write a strategy. Funding for actions follows the strategy. NRC IRAP's advisors and IP Assist work this way.",
+    "marker": "read",
+    "propositions": [
+     "BCIP-PP08",
+     "BCIP-PP09",
+     "BCIP-PP47"
+    ]
+   },
+   "requirement": "The firm has had advice, and holds a written strategy, before money is paid for the actions in it.",
+   "forces": [
+    "Advice helps firms use money well, but it depends on a few skilled advisors.",
+    "Free advice reaches firms that could not buy it, but may displace paid advisors or unsupported competitors."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "How does the intellectual property practice of small firms differ from that of large ones?",
+     "expected": "8% of small firms hold a formal strategy, compared with 42% of large ones.",
+     "propositions": [
+      "BCIP-PP45"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "How long did the gain from subsidized advice last in a randomized trial?",
+     "expected": "Only in the short term: turnover rose 8.2% and the effect did not last.",
+     "propositions": [
+      "BCIP-PP49"
+     ]
+    },
+    {
+     "id": "Q3",
+     "question": "Does research support a lower tax on patent income as an alternative?",
+     "expected": "Not as a way to get more invention. It has a small effect on where patents are held.",
+     "propositions": [
+      "BCIP-PP52"
+     ]
+    }
+   ],
+   "rationale": [
+    "BCIP-CC8"
+   ],
+   "status": "checked",
+   "hypotheses": [
+    "BCIP-CC9"
+   ],
+   "concepts": [
+    "BCIP-K08"
+   ]
+  },
+  {
+   "id": "BCIP-P5",
+   "name": "Let public buyers test new products in open competitions",
+   "problem": "BCIP-PR5",
+   "scenario": "A public body could use a product that isn't on the market yet, and small firms have prototypes.",
+   "arrangement": {
+    "text": "Public bodies set money aside, ask firms to propose solutions rather than meet a specification, test the prototypes in use and can then buy without a new competition.",
+    "marker": "partly inferred",
+    "propositions": [
+     "BCIP-PP13",
+     "BCIP-PP15",
+     "BCIP-PP53",
+     "BCIP-PP55"
+    ]
+   },
+   "requirement": "The call leaves the choice of technology to the applicant, a named public or private user tests the product, and a route to purchase is set before the test.",
+   "forces": [
+    "An open call brings in new firms and ideas, but proposals are harder to compare.",
+    "A spending target gives departments a reason to start, but without a consequence they can miss it."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "What happened to firms that won narrowly specified awards?",
+     "expected": "No measurable effect on adoption or venture capital, but a better chance of winning again.",
+     "propositions": [
+      "BCIP-PP53",
+      "BCIP-PP54"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "How far did federal departments meet their target?",
+     "expected": "In 2020–21 they spent 29.6% of the mandated amount.",
+     "propositions": [
+      "BCIP-PP56"
+     ]
+    }
+   ],
+   "rationale": [
+    "BCIP-CC10"
+   ],
+   "status": "checked",
+   "hypotheses": [
+    "BCIP-CC11"
+   ],
+   "concepts": [
+    "BCIP-K07"
+   ],
+   "notes": "Partly inferred: the Canadian streams define challenges or buy prototypes. Fully open topics are read from the US study."
+  },
+  {
+   "id": "BCIP-P6",
+   "name": "Give investors a tax credit for buying shares in small firms",
+   "problem": "BCIP-PR6",
+   "scenario": "A small firm needs equity and local investors need a reason to take the risk.",
+   "arrangement": {
+    "text": "The province gives investors a refundable credit for shares in registered small businesses, up to a yearly maximum for each person and for the programme.",
+    "marker": "read",
+    "propositions": [
+     "BCIP-PP17",
+     "BCIP-PP18"
+    ]
+   },
+   "requirement": "The firm is registered and authorized before it raises the money, and credits stay within the yearly budget.",
+   "forces": [
+    "A credit leaves the choice of firm to investors, but it also pays those who would have invested anyway.",
+    "A yearly budget limits the cost, but credits can run out before the best deals come."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "What did US states gain from similar credits?",
+     "expected": "About 18% more angel investments, but no measurable rise in start-up activity.",
+     "propositions": [
+      "BCIP-PP60",
+      "BCIP-PP61"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "Does the 2010 BC evaluation show that the programme caused the investment?",
+     "expected": "No. Its authors call it mainly descriptive.",
+     "propositions": [
+      "BCIP-PP58",
+      "BCIP-PP59"
+     ]
+    }
+   ],
+   "rationale": [
+    "BCIP-CC12"
+   ],
+   "status": "checked",
+   "limited_by": [
+    "BCIP-CC13",
+    "BCIP-CC14"
+   ],
+   "concepts": [
+    "BCIP-K05"
+   ]
+  },
+  {
+   "id": "BCIP-P7",
+   "name": "Share the cost of joint projects between firms and universities",
+   "problem": "BCIP-PR7",
+   "scenario": "A firm has a problem that university researchers could work on, and neither side will pay for the first project alone.",
+   "arrangement": {
+    "text": "A programme pays part of the cost of a joint project or internship if the firm pays the rest in cash. Provincial bodies add to some of them.",
+    "marker": "read",
+    "propositions": [
+     "BCIP-PP19",
+     "BCIP-PP20",
+     "BCIP-PP25"
+    ]
+   },
+   "requirement": "The firm pays a stated share in cash, and money from other public funders does not count as the firm's share.",
+   "forces": [
+    "A cash share shows that the firm wants the result, but keeps out firms with little cash.",
+    "A programme that is easy to join reaches new firms, but may pay for work already planned."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "Which result for Mitacs should be read with care, and why?",
+     "expected": "The gap with matched firms. The matching method can overstate effects.",
+     "propositions": [
+      "BCIP-PP65",
+      "BCIP-PP50",
+      "BCIP-PP69"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "What did the Australian study find after 5 years?",
+     "expected": "Employment 12% higher in funded firms.",
+     "propositions": [
+      "BCIP-PP66"
+     ]
+    }
+   ],
+   "rationale": [
+    "BCIP-CC15"
+   ],
+   "status": "checked"
+  },
+  {
+   "id": "BCIP-P8",
+   "name": "Fund clusters through matched joint projects",
+   "problem": "BCIP-PR8",
+   "scenario": "A field has strong firms and institutes in a region, and government wants them to work on shared projects.",
+   "arrangement": {
+    "text": "A member-led organization receives public money, selects joint projects and requires partners to match it. DIGITAL, a federal cluster that British Columbia also funds, works this way.",
+    "marker": "read",
+    "propositions": [
+     "BCIP-PP22",
+     "BCIP-PP70"
+    ]
+   },
+   "requirement": "Each project has more than 1 organization, partners match the public money, and results are measured for members and for similar firms outside.",
+   "forces": [
+    "Member-led selection uses industry knowledge, but favours those already inside.",
+    "Broad aims win support, but make results hard to measure."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "What could the Parliamentary Budget Officer conclude about faster innovation?",
+     "expected": "Nothing either way: the information was not there.",
+     "propositions": [
+      "BCIP-PP71"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "Did firms near the German clusters gain?",
+     "expected": "No measurable gain for firms that were not members.",
+     "propositions": [
+      "BCIP-PP74"
+     ]
+    },
+    {
+     "id": "Q3",
+     "question": "What happened to collaboration on inventions in the 2026 German study?",
+     "expected": "It fell, although funded firms grew and patented more.",
+     "propositions": [
+      "BCIP-PP73"
+     ]
+    }
+   ],
+   "rationale": [
+    "BCIP-CC16"
+   ],
+   "status": "checked",
+   "limited_by": [
+    "BCIP-CC17"
+   ]
+  },
+  {
+   "id": "BCIP-P9",
+   "name": "Pay the R&D tax credit in cash to firms that owe no tax",
+   "problem": "BCIP-PR1",
+   "scenario": "A government uses a tax credit to raise R&D, and many of the firms owe too little tax to use it.",
+   "arrangement": {
+    "text": "When the credit is more than the tax a small firm owes, the government pays the difference in cash, up to the yearly expenditure limit. British Columbia does the same for its own credit, with the same limit.",
+    "marker": "read",
+    "propositions": [
+     "BCIP-PP02",
+     "BCIP-PP05",
+     "BCIP-PP06"
+    ]
+   },
+   "requirement": "The law makes the credit refundable, states which firms and expenditures qualify for a refund, and sets a yearly limit.",
+   "forces": [
+    "Cash reaches firms that have no income yet, but government pays now instead of giving up tax later.",
+    "A refund helps firms that are short of cash, but it also goes to firms that would have done the R&D anyway."
+   ],
+   "competency_questions": [
+    {
+     "id": "Q1",
+     "question": "Which small firms raised R&D most after the 2004 SR&ED change?",
+     "expected": "Those that got the credit as a refund because they owed no tax.",
+     "propositions": [
+      "BCIP-PP27"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "Does the Canadian study show that cash works better than a credit carried forward?",
+     "expected": "No. It could not test this, because most of the firms studied got refunds.",
+     "propositions": [
+      "BCIP-PP91"
+     ]
+    },
+    {
+     "id": "Q3",
+     "question": "Did young firms in Ireland do more R&D after the credit became refundable?",
+     "expected": "The study found no evidence of it. The gain came from older firms.",
+     "propositions": [
+      "BCIP-PP89",
+      "BCIP-PP90"
+     ]
+    }
+   ],
+   "rationale": [
+    "BCIP-CC2"
+   ],
+   "status": "checked",
+   "concepts": [
+    "BCIP-K01",
+    "BCIP-K02"
+   ],
+   "notes": "Split from BCIP-P1 on January 1, 2027. The split awaits Ivan Jureta's review. The case rests on 1 study."
+  }
+ ],
+ "concepts": [
+  {
+   "id": "BCIP-K01",
+   "term": "Refundable credit",
+   "definition": "A tax credit paid in cash when it is more than the tax the firm owes.",
+   "near_misses": [
+    "Non-refundable credit: only lowers tax owed, now or in another year"
+   ],
+   "source": "BCIP-S02",
+   "locator": "s. 4.1",
+   "wording": "source"
+  },
+  {
+   "id": "BCIP-K02",
+   "term": "Expenditure limit",
+   "definition": "The yearly amount of qualified SR&ED expenditures that earns the enhanced rate.",
+   "near_misses": [
+    "Taxable capital threshold: the firm size at which the limit starts to fall"
+   ],
+   "source": "BCIP-S02",
+   "locator": "s. 3.0",
+   "wording": "source"
+  },
+  {
+   "id": "BCIP-K03",
+   "term": "Government assistance",
+   "definition": "Assistance from a government, municipality or other public authority, whether as a grant, subsidy or forgivable loan. It includes a provincial R&D tax credit.",
+   "near_misses": [
+    "Contract payment: paid for R&D done on behalf of someone else"
+   ],
+   "source": "BCIP-S03",
+   "locator": "ss. 4.1.1 and 4.5",
+   "wording": "source"
+  },
+  {
+   "id": "BCIP-K04",
+   "term": "Complements and substitutes",
+   "definition": "Two policies are complements when each makes the other more effective, and substitutes when each makes the other less effective.",
+   "near_misses": [
+    "Overlap: 2 programmes with similar mandates, which may be either"
+   ],
+   "source": "BCIP-S30",
+   "locator": "p. 1",
+   "wording": "source"
+  },
+  {
+   "id": "BCIP-K05",
+   "term": "Crowding out",
+   "definition": "Publicly supported finance takes the place of private finance that would have been there without it.",
+   "near_misses": [
+    "Leverage: private money raised beside public money, which does not show what would have happened without it"
+   ],
+   "source": "BCIP-S42",
+   "locator": "pp. 281-284",
+   "wording": "source"
+  },
+  {
+   "id": "BCIP-K06",
+   "term": "Spillovers",
+   "definition": "Benefits of a firm's R&D that go to others, because they can use the knowledge it creates.",
+   "near_misses": [
+    "Private return: the benefit the firm itself keeps"
+   ],
+   "source": "BCIP-S26",
+   "locator": "p. 3",
+   "wording": "source"
+  },
+  {
+   "id": "BCIP-K07",
+   "term": "Open topic",
+   "definition": "A competition that gives no direction on the technology an applicant may propose.",
+   "near_misses": [
+    "Conventional topic: a highly specific description of what is wanted"
+   ],
+   "source": "BCIP-S37",
+   "locator": "p. 9",
+   "wording": "source"
+  },
+  {
+   "id": "BCIP-K08",
+   "term": "Industrial technology advisor",
+   "definition": "A National Research Council employee who holds the relationship with a client firm, and gives it business and technical advice and referrals.",
+   "near_misses": [
+    "Innovation intermediary: a wider term for any organization that connects innovators"
+   ],
+   "source": "BCIP-S33",
+   "locator": "Advisory services findings",
+   "wording": "source"
+  }
+ ],
+ "relationships": [
+  {
+   "from": "BCIP-K02",
+   "type": "constrains",
+   "to": "BCIP-K01",
+   "note": "Expenditures above the limit earn the lower rate."
+  },
+  {
+   "from": "BCIP-K03",
+   "type": "constrains",
+   "to": "BCIP-K01",
+   "note": "Assistance lowers the expenditures that earn a credit."
+  }
+ ],
+ "propositions": [
+  {
+   "id": "BCIP-PP01",
+   "statement": "The annual expenditure limit for the enhanced 35% SR&ED credit \"has increased from $3 million to $6 million\". Bill C-15 received royal assent on March 26, 2026, and the change applies to tax years that begin after December 15, 2024.",
+   "marker": "read",
+   "source": "BCIP-S01",
+   "locator": "Spring 2026 newsletter, May 25, 2026",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP02",
+   "statement": "Canadian-controlled private corporations and eligible Canadian public corporations earn a 35% credit up to the limit and 15% above it. The credit on current expenditures at the enhanced rate is fully refundable. The limit starts to fall at $15 million of taxable capital and reaches nil at $75 million.",
+   "marker": "read",
+   "source": "BCIP-S02",
+   "locator": "ss. 2.2.2, 3.1.1 and 4.1",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP03",
+   "statement": "SR&ED expenditures \"are reduced by any amounts of government or non-government assistance and contract payments\". Assistance includes a grant, subsidy or forgivable loan from a public authority.",
+   "marker": "read",
+   "source": "BCIP-S03",
+   "locator": "ss. 4.1.1 and 4.3.2",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP04",
+   "statement": "\"A provincial or territorial R&D (research and development) tax credit is government assistance.\"",
+   "marker": "read",
+   "source": "BCIP-S03",
+   "locator": "s. 4.5",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP05",
+   "statement": "British Columbia pays a 10% SR&ED credit. It is refundable up to an expenditure limit of $6 million, and Budget 2026 \"made the scientific research and experimental development (SR&ED) tax credit permanent\".",
+   "marker": "read",
+   "source": "BCIP-S04",
+   "locator": "Rates, limits and recent changes",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP06",
+   "statement": "\"The expenditure limit for calculating the refundable credit is the federal expenditure limit.\"",
+   "marker": "read",
+   "source": "BCIP-S05",
+   "locator": "Expenditure limit answer",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP07",
+   "statement": "Federal Budget 2026 proposes to extend SR&ED to certain commercialization expenses, such as regulatory approvals and intellectual property protection, at an estimated $930 million over 5 years.",
+   "marker": "read",
+   "source": "BCIP-S06",
+   "locator": "Chapter 1, SR&ED section",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP08",
+   "statement": "NRC IRAP offers small and medium-sized businesses \"advice, connections, and funding\". It \"will remain with the NRC until\" the Canada Innovation Corporation is fully implemented, \"no later than 2026-27\".",
+   "marker": "read",
+   "source": "BCIP-S07",
+   "locator": "NRC IRAP section",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP09",
+   "statement": "IP Assist has 3 levels: awareness, strategy, and action. The third \"provides funding to help your business execute the actions prioritized in your IP strategy\".",
+   "marker": "read",
+   "source": "BCIP-S08",
+   "locator": "Levels of support",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP10",
+   "statement": "PacifiCan's scale-up programme gives interest-free repayable contributions of $200,000 to $5 million and pays up to 50% of eligible costs. Other assistance may reduce its funding \"to keep total government support at no more than 50%\", and SR&ED and other tax credits count as assistance.",
+   "marker": "read",
+   "source": "BCIP-S09",
+   "locator": "Funding overview",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP11",
+   "statement": "\"The SRF replaces the Strategic Innovation Fund (SIF).\" It focuses on projects larger than $20 million, with contributions of $10 million and above.",
+   "marker": "read",
+   "source": "BCIP-S10",
+   "locator": "FAQ",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP12",
+   "statement": "The federal government has assigned $79.9 million over 5 years, from 2026–27, to Innovative Solutions Canada as the innovation stream of its Small Business Procurement Program.",
+   "marker": "read",
+   "source": "BCIP-S11",
+   "locator": "Innovation stream",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP13",
+   "statement": "In the Challenge Stream, small firms can get up to $150,000 to prove feasibility and up to $1 million for a prototype. In the Testing Stream, departments buy and test prototypes. Firms that succeed can then get contracts of up to $8 million from any federal organization without competition.",
+   "marker": "read",
+   "source": "BCIP-S12",
+   "locator": "Challenge, Testing and Pathway sections",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP14",
+   "statement": "In 2021–22, 21 departments had a combined set-aside of $113.8 million and spent about $40.1 million.",
+   "marker": "read",
+   "source": "BCIP-S12",
+   "locator": "Annex A",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP15",
+   "statement": "The Integrated Marketplace call \"aims to bridge the gap between prototype and market adoption\". It pays up to 40% of eligible costs, to a maximum of $500,000. At least 25% of total costs must come from non-government sources, and a BC early adopter, end user or pilot partner must take part.",
+   "marker": "read",
+   "source": "BCIP-S13",
+   "locator": "Call page",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP16",
+   "statement": "PacifiCan gave $4.1 million to the Integrated Marketplace in 2025/26, beside provincial funding of $9.2 million a year. Innovate BC says it is uncertain whether federal funding for Elevate IP, IP Assist and the Integrated Marketplace will continue.",
+   "marker": "read",
+   "source": "BCIP-S14",
+   "locator": "pp. 12 and 14",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP17",
+   "statement": "Individuals get a 30% refundable credit on investments in eligible small businesses, up to $300,000 a year for investments from March 4, 2025.",
+   "marker": "read",
+   "source": "BCIP-S15",
+   "locator": "Tax credits page",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP18",
+   "statement": "British Columbia \"offers tax credits to investors to encourage them to make equity capital investments\" in small businesses. The annual budget for the credits is $53.5 million for 2025 to 2027.",
+   "marker": "read",
+   "source": "BCIP-S16",
+   "locator": "Programme overview",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP19",
+   "statement": "NSERC pays 66.7% of a project's direct costs when partners contribute the rest in cash. Cash from universities and other research funders does not count towards the partners' share.",
+   "marker": "read",
+   "source": "BCIP-S17",
+   "locator": "Cost sharing",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP20",
+   "statement": "A Mitacs Accelerate internship is worth $15,000 for 4 or 6 months. The partner contributes from $7,500 and Mitacs matches it. For-profit partners \"must provide private-sector funds\".",
+   "marker": "read",
+   "source": "BCIP-S18",
+   "locator": "Funding",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP21",
+   "statement": "The Canada Foundation for Innovation \"usually provides funding up to a maximum of 40 percent of the total eligible costs\". The rest comes from the institution or eligible partners, which include provincial governments.",
+   "marker": "read",
+   "source": "BCIP-S19",
+   "locator": "s. 4.0, p. 13",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP22",
+   "statement": "DIGITAL, 1 of the federal clusters, reports $120 million in phase II federal cluster funding, and a commitment of $6.1 million from the BC Ministry of Housing. It plans to \"secure new funding\" for its next phase.",
+   "marker": "read",
+   "source": "BCIP-S20",
+   "locator": "pp. 12, 15 and 27",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP23",
+   "statement": "The BC interactive digital media credit is 25% of eligible salary and wages incurred after August 31, 2025. \"The credit is fully refundable.\"",
+   "marker": "read",
+   "source": "BCIP-S21",
+   "locator": "Rate",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP24",
+   "statement": "InBC \"manages and invests a $500 million strategic investment fund of the Government of British Columbia\", and aims for financial, social and environmental returns.",
+   "marker": "read",
+   "source": "BCIP-S22",
+   "locator": "Mandate",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP25",
+   "statement": "In a BC life sciences partnership of more than $8 million over 2 years, Mitacs pays 50%, Health Research BC, which the province funds, pays 25%, and companies pay 25%.",
+   "marker": "read",
+   "source": "BCIP-S23",
+   "locator": "Release, October 1, 2025",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP26",
+   "statement": "After the 2004 change to SR&ED eligibility, total R&D rose about 17% among eligible small firms, in a difference-in-differences comparison.",
+   "marker": "read",
+   "source": "BCIP-S24",
+   "locator": "pp. 16-18 and abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP27",
+   "statement": "The increase was larger for firms that took the credits as refunds because they had no current tax liability.",
+   "marker": "read",
+   "source": "BCIP-S24",
+   "locator": "pp. 23-28 and abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP28",
+   "statement": "A UK regression discontinuity study finds \"statistically and economically significant effects of the tax change on both R&D and patenting\".",
+   "marker": "read",
+   "source": "BCIP-S25",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP29",
+   "statement": "The UK firms that responded were smaller and \"more likely to be credit constrained\". The large effects \"should not be generalized across the entire size distribution\".",
+   "marker": "read",
+   "source": "BCIP-S25",
+   "locator": "pp. 3, 19 and 29",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP30",
+   "statement": "\"Large firms generate 52 cents in spillovers for each dollar spent on R&D.\" Small firms generate 19 cents. Small firms respond more strongly to subsidies.",
+   "marker": "read",
+   "source": "BCIP-S26",
+   "locator": "p. 4",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP31",
+   "statement": "\"The rationale for subsidizing R&D is the existence of knowledge spillovers.\"",
+   "marker": "read",
+   "source": "BCIP-S26",
+   "locator": "p. 3",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP32",
+   "statement": "Knowledge spills over between firms, so the social return to R&D is much higher than the private return. This is the main case for government support.",
+   "marker": "read",
+   "source": "BCIP-S53",
+   "locator": "p. 4",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP33",
+   "statement": "A 2018 federal review found that 70% of 96 innovation programmes had some overlap in mandate, which confused firms deciding where to apply. 32% had no indicators that measured impact against objectives.",
+   "marker": "read",
+   "source": "BCIP-S28",
+   "locator": "Review findings as reported",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP34",
+   "statement": "In 2019, 6,275 enterprises received both direct federal innovation support and the SR&ED credit, 15,775 received direct support only and 16,865 received SR&ED only.",
+   "marker": "read",
+   "source": "BCIP-S29",
+   "locator": "Table 1",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP35",
+   "statement": "\"IRAP assistance should be assessed as incremental to the SR&ED benefits.\" Modelled as a top-up, its net loss is about 50% larger than as a programme on its own.",
+   "marker": "read",
+   "source": "BCIP-S27",
+   "locator": "pp. 9-10",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP36",
+   "statement": "\"Grants and tax credits are complements for small firms but substitutes for larger firms.\"",
+   "marker": "read",
+   "source": "BCIP-S30",
+   "locator": "p. 1",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP37",
+   "statement": "The effect of the combination is strongest for financially constrained small firms. For larger firms, higher credits cut the effect of grants roughly in half.",
+   "marker": "read",
+   "source": "BCIP-S30",
+   "locator": "pp. 3 and 31",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP38",
+   "statement": "The policy mix \"should include both support mechanisms for small firms only\".",
+   "marker": "read",
+   "source": "BCIP-S30",
+   "locator": "p. 1",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP39",
+   "statement": "Among matched Canadian manufacturing plants, 25.29% of those that used both grants and tax credits made a world-first innovation, compared with 17.24% of those that used tax credits only.",
+   "marker": "read",
+   "source": "BCIP-S31",
+   "locator": "pp. 16 and 19",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP40",
+   "statement": "\"An early-stage award approximately doubles the probability that a firm receives subsequent venture capital.\" It also raises patenting and revenue.",
+   "marker": "read",
+   "source": "BCIP-S32",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP41",
+   "statement": "The effects are stronger for financially constrained firms. The grants work mainly by paying for prototypes, not by certifying the quality of the firm.",
+   "marker": "read",
+   "source": "BCIP-S32",
+   "locator": "Abstract",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP42",
+   "statement": "For IRAP, \"total social costs are almost $100 million greater than the social benefits\". The author's model gives a net cost of about 28% of the subsidy.",
+   "marker": "read",
+   "source": "BCIP-S27",
+   "locator": "p. 9",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP43",
+   "statement": "The author recommends using IRAP as repayable support for commercialization and scale-up in Canada.",
+   "marker": "read",
+   "source": "BCIP-S27",
+   "locator": "p. 13 and publication page",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP44",
+   "statement": "\"Clients and staff perceived the program to be more geared towards supporting firms in the early stages of their R&D journey.\" The evaluation asks for stronger links \"to more efficiently bridge the gap between R&D and commercialization\".",
+   "marker": "read",
+   "source": "BCIP-S33",
+   "locator": "Growth and commercialization findings",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP45",
+   "statement": "Smaller firms are less likely than large ones to seek intellectual property information (10% versus 58%) and to hold a formal strategy (8% versus 42%).",
+   "marker": "read",
+   "source": "BCIP-S34",
+   "locator": "SME findings",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP46",
+   "statement": "Of the advisory clients asked, \"most (13/15) indicated that the advice helped them achieve their objectives\".",
+   "marker": "read",
+   "source": "BCIP-S34",
+   "locator": "IP Centre of Expertise findings",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP47",
+   "statement": "The evaluation finds that \"advisory services are as impactful as financial support\", and illustrates it with a client whose later sales followed an advisor's referrals.",
+   "marker": "read",
+   "source": "BCIP-S33",
+   "locator": "Advisory services findings",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP48",
+   "statement": "Industrial technology advisor positions are among the most understaffed in the programme.",
+   "marker": "read",
+   "source": "BCIP-S33",
+   "locator": "Human resources findings",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP49",
+   "statement": "In a large randomized trial, subsidized business advice \"increased turnover by 8.2% but only in the short-term and potentially at the expense of non-supported firms\".",
+   "marker": "read",
+   "source": "BCIP-S36",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP50",
+   "statement": "\"Propensity score matching introduces a sizeable upward bias to estimated effects on turnover and employment.\"",
+   "marker": "read",
+   "source": "BCIP-S36",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP51",
+   "statement": "Canadian inventors show \"a propensity to assign Canadian-invented IP to foreign firms rather than retain it\".",
+   "marker": "read",
+   "source": "BCIP-S35",
+   "locator": "Summary",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP52",
+   "statement": "A lower tax rate on patent income has a small effect on where patents are held, \"but … invention itself is not affected\".",
+   "marker": "read",
+   "source": "BCIP-S52",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP53",
+   "statement": "In US Air Force competitions, open topics raised military adoption by 9.8 percentage points and venture capital funding by 6 points. \"Winning a Conventional award has no measurable effects on any of these outcomes.\"",
+   "marker": "read",
+   "source": "BCIP-S37",
+   "locator": "pp. 1 and 3",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP54",
+   "statement": "Narrowly specified topics raise a firm's chance of winning again, which the authors call \"lock-in\". Nearly all open applicants were new to the programme.",
+   "marker": "read",
+   "source": "BCIP-S37",
+   "locator": "pp. 3-4 and 19-20",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP55",
+   "statement": "Departments commit \"one percent of their combined procurement and intramural research and development (R&D) expenditures\". Writing a challenge \"is a new way of thinking for public servants\".",
+   "marker": "read",
+   "source": "BCIP-S38",
+   "locator": "pp. 3 and 9",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP56",
+   "statement": "Departments have spent well below what they were required to. In 2020–21 they spent 29.6% of the mandated amount.",
+   "marker": "read",
+   "source": "BCIP-S39",
+   "locator": "Article",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP57",
+   "statement": "Innovative Solutions Canada reports that 77% of Testing Stream firms had commercialized their product 1 year after the first contract. It gives no comparison group.",
+   "marker": "read",
+   "source": "BCIP-S12",
+   "locator": "Results",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP58",
+   "statement": "Between 2001 and 2008, 517 BC companies raised tax-credit supported investment, with \"$191M provincial and $65M federal tax credits\". For each $1 raised in the programme they raised $3.76 of equity outside it.",
+   "marker": "read",
+   "source": "BCIP-S40",
+   "locator": "p. 4",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP59",
+   "statement": "The authors call the study \"mainly descriptive\" and not \"a definitive analysis of net fiscal benefits to the government\".",
+   "marker": "read",
+   "source": "BCIP-S40",
+   "locator": "pp. 8 and 14",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP60",
+   "statement": "\"Angel tax credits increase the number of angel investments by about 18%.\"",
+   "marker": "read",
+   "source": "BCIP-S41",
+   "locator": "p. 2",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP61",
+   "statement": "On start-up activity, \"we consistently find null effects that are statistically insignificant\".",
+   "marker": "read",
+   "source": "BCIP-S41",
+   "locator": "p. 3",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP62",
+   "statement": "35% of supported firms have an investor who is an executive or an executive's relative. The authors say that targeting investors who can identify and monitor high-growth start-ups is important.",
+   "marker": "read",
+   "source": "BCIP-S41",
+   "locator": "pp. 24 and 33",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP63",
+   "statement": "Canadian data for 1977 to 2001 are \"highly consistent with crowding out\" of private venture capital by tax-supported funds.",
+   "marker": "read",
+   "source": "BCIP-S43",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP64",
+   "statement": "Publicly supported venture capital in Canada displaces some private venture capital: there is \"considerable crowding out but … crowding out is not complete\".",
+   "marker": "read",
+   "source": "BCIP-S42",
+   "locator": "pp. 281-284",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP65",
+   "statement": "Firms in Mitacs projects had 9% higher revenue and 11% higher labour productivity by year 3 than matched firms. Over 7 years their R&D spending rose 37%, and that of the matched firms fell 54%.",
+   "marker": "read",
+   "source": "BCIP-S44",
+   "locator": "pp. 6-8",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP66",
+   "statement": "Among more than 5,000 Australian applications, \"grant funding led to a 12 percent increase in employment over a five-year period\".",
+   "marker": "read",
+   "source": "BCIP-S45",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP67",
+   "statement": "UK firms in subsidized university projects show \"a positive and significant impact on the share of R&D employment two years after the end of projects\".",
+   "marker": "read",
+   "source": "BCIP-S46",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP68",
+   "statement": "81% of responding Mitacs partners invested $10,000 or more in R&D because of the programme, and 90% reported a better understanding of the value of R&D. The response rate was 19%.",
+   "marker": "read",
+   "source": "BCIP-S47",
+   "locator": "pp. 11 and 14-15",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP69",
+   "statement": "The Mitacs comparison rests on propensity score matching. A trial of business advice found that this method overstates effects, so the Mitacs figures may be too high.",
+   "marker": "inferred",
+   "derived_from": [
+    "BCIP-PP65",
+    "BCIP-PP50"
+   ]
+  },
+  {
+   "id": "BCIP-PP70",
+   "statement": "The federal clusters have \"contributed to fostering collaborations\", and were on track to meet the 1:1 industry match.",
+   "marker": "read",
+   "source": "BCIP-S48",
+   "locator": "Finding 2, p. 20; Finding 12, p. 37",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP71",
+   "statement": "\"PBO cannot draw conclusions about whether the ISI is, or will be, succeeding in accelerating innovation.\"",
+   "marker": "read",
+   "source": "BCIP-S49",
+   "locator": "p. 10",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP72",
+   "statement": "A Bavarian cluster policy raised the chance that a firm in a target industry became an innovator by 4.6 to 5.7 percentage points, while average R&D spending there fell 19.4%. Cooperation with public institutes increased.",
+   "marker": "read",
+   "source": "BCIP-S50",
+   "locator": "Abstract",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP73",
+   "statement": "A German cluster policy had \"a direct overall positive effect on firm size and inventive activity\", but \"a negative effect on collaboration in inventive activity\".",
+   "marker": "read",
+   "source": "BCIP-S51",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP74",
+   "statement": "\"We find no evidence that the LECC generated measurable spillover effects on noncluster firms.\"",
+   "marker": "read",
+   "source": "BCIP-S51",
+   "locator": "p. 22",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP75",
+   "statement": "\"The SR&ED thresholds are set high enough that their impact on investment decisions is negligible.\"",
+   "marker": "read",
+   "source": "BCIP-S54",
+   "locator": "Release",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP76",
+   "statement": "Small Canadian businesses bunch at the small business tax threshold \"by reporting higher business costs\".",
+   "marker": "read",
+   "source": "BCIP-S55",
+   "locator": "s. 1",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP77",
+   "statement": "In 2026–27, NRC IRAP will keep supporting small firms, will adjust contributions to some streams, and will add a Defence Industry Assist initiative. The council's planned savings rise to $190.6 million in 2028–29.",
+   "marker": "read",
+   "source": "BCIP-S56",
+   "locator": "IRAP plans and spending sections",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP78",
+   "statement": "An IRAP contribution reduces the SR&ED expenditures on which the same firm earns federal credits, because IRAP gives funding and a grant from a public authority counts as assistance.",
+   "marker": "inferred",
+   "derived_from": [
+    "BCIP-PP03",
+    "BCIP-PP08"
+   ]
+  },
+  {
+   "id": "BCIP-PP79",
+   "statement": "In Belgian data for 2003 to 2011, support for R&D becomes less effective when a firm receives several schemes at once, especially a subsidy with several tax benefits.",
+   "marker": "read",
+   "source": "BCIP-S62",
+   "locator": "Abstract",
+   "locator_checked": false
+  },
+  {
+   "id": "BCIP-PP80",
+   "statement": "For product and process innovation, results \"uniformly show evidence of no interplay between two policy instruments either in SMEs or large firms\".",
+   "marker": "read",
+   "source": "BCIP-S63",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP81",
+   "statement": "\"Companies that benefit from the 'policy mix' respond more strongly to R&D tax credits.\"",
+   "marker": "read",
+   "source": "BCIP-S64",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP82",
+   "statement": "Across 19 OECD countries, small and medium firms respond to R&D tax incentives (elasticities of -1.3 and -1.0). For large firms the estimate is -0.3, which is not statistically different from zero. Canada is not in the sample.",
+   "marker": "read",
+   "source": "BCIP-S67",
+   "locator": "pp. 5 and 29",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP83",
+   "statement": "Design features that direct more support to smaller and less R&D-intensive firms can substantially increase the effect of the incentive.",
+   "marker": "read",
+   "source": "BCIP-S67",
+   "locator": "p. 6",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP84",
+   "statement": "In Quebec manufacturing firms from 1997 to 2003, R&D rises when tax incentives lower its price, with \"slightly higher elasticities for small firms than for large firms\". The estimates are low: -0.10 in the short run and -0.14 in the long run. The credit also pays for R&D that firms would do anyway, mostly in large firms.",
+   "marker": "read",
+   "source": "BCIP-S68",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP85",
+   "statement": "In EU countries, the effect of R&D tax incentives on R&D \"is driven only by the behaviour of small firms\".",
+   "marker": "read",
+   "source": "BCIP-S69",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP86",
+   "statement": "A review reports evidence that small firms are \"almost three times more responsive than the large firms that account for the bulk of expenditures\".",
+   "marker": "read",
+   "source": "BCIP-S72",
+   "locator": "p. 9",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP87",
+   "statement": "A meta-analysis finds that tax credits \"are generally less effective for micro firms and SMEs than for large firms\".",
+   "marker": "read",
+   "source": "BCIP-S66",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP88",
+   "statement": "Another meta-analysis finds that the positive results in the literature are driven by credits with an incremental base and by \"targeted rules towards SMEs\".",
+   "marker": "read",
+   "source": "BCIP-S74",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP89",
+   "statement": "Ireland made its R&D credit refundable in 2009 and raised the rate from 20% to 25%. R&D rose, and the study does not separate the 2 changes.",
+   "marker": "read",
+   "source": "BCIP-S73",
+   "locator": "pp. 109, 114 and 121",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP90",
+   "statement": "The Irish gain came from older firms: \"we find no evidence of additionality when the sample is restricted to young firms\".",
+   "marker": "read",
+   "source": "BCIP-S73",
+   "locator": "pp. 105 and 124",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP91",
+   "statement": "The Canadian study could not test whether firms respond differently to cash and to credits carried forward, because most of the firms studied got refunds.",
+   "marker": "read",
+   "source": "BCIP-S24",
+   "locator": "p. 6",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP92",
+   "statement": "For Canada, the authors \"do not find any empirical evidence to support the current policy of subsidizing R&D at a higher rate\" for small firms.",
+   "marker": "read",
+   "source": "BCIP-S70",
+   "locator": "Abstract",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP93",
+   "statement": "In a benefit-cost model, the federal small-firm credit has a net loss of $185 million, or 18% of its cost, and the large-firm credit a net benefit of about $350 million. Small firms' spillovers are 19%, against 52% for large firms, and administration and compliance cost almost 17% of the amount claimed.",
+   "marker": "read",
+   "source": "BCIP-S71",
+   "locator": "pp. 2, 12 and 21-22",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP94",
+   "statement": "Across the 90% confidence interval for small firms' spillovers, the net loss ranges from $60 million to $310 million.",
+   "marker": "read",
+   "source": "BCIP-S71",
+   "locator": "p. 24",
+   "locator_checked": true
+  },
+  {
+   "id": "BCIP-PP95",
+   "statement": "When the study was written, the combined federal and BC rate was 41.5% for small firms. The author estimates the best combined rate at 11%, and says that \"the additional provincial subsidies add to the net loss created by the federal program\".",
+   "marker": "read",
+   "source": "BCIP-S71",
+   "locator": "pp. 6, 26 and 30",
+   "locator_checked": true
+  }
+ ],
+ "causal_claims": [
+  {
+   "id": "BCIP-CC1",
+   "cause": "A higher tax credit rate for small firms' R&D",
+   "effect": "Small firms spend more on R&D",
+   "mechanism": "The credit lowers the cost of each dollar of R&D",
+   "conditions": "Small and medium firms in Canada, the UK and other OECD countries. Large firms respond little.",
+   "evidence_types": [
+    "quasi-experimental",
+    "observational"
+   ],
+   "stated_by": [
+    "BCIP-PP26",
+    "BCIP-PP28",
+    "BCIP-PP82",
+    "BCIP-PP84",
+    "BCIP-PP85"
+   ],
+   "propositions": [
+    "BCIP-PP29",
+    "BCIP-PP88"
+   ]
+  },
+  {
+   "id": "BCIP-CC2",
+   "cause": "The credit is paid as cash to firms that owe no tax",
+   "effect": "Those firms raise R&D by more than firms that use the credit against tax",
+   "mechanism": "Cash arrives when a firm without income needs it",
+   "conditions": "Canadian-controlled private corporations with taxable income of $200,000 to $500,000, 2000 to 2007",
+   "evidence_types": [
+    "quasi-experimental"
+   ],
+   "stated_by": [
+    "BCIP-PP27"
+   ],
+   "propositions": [
+    "BCIP-PP26",
+    "BCIP-PP89"
+   ],
+   "limited_by": [
+    "BCIP-PP90",
+    "BCIP-PP91"
+   ]
+  },
+  {
+   "id": "BCIP-CC3",
+   "cause": "The R&D is done by small firms rather than large ones",
+   "effect": "Each dollar of R&D brings smaller spillovers",
+   "mechanism": "The knowledge small firms create is used less by others",
+   "conditions": "Canadian estimates used in benefit-cost models",
+   "evidence_types": [
+    "theoretical"
+   ],
+   "stated_by": [
+    "BCIP-PP30",
+    "BCIP-PP93"
+   ],
+   "propositions": [
+    "BCIP-PP31",
+    "BCIP-PP92"
+   ],
+   "notes": "The brief, the model and the estimates share 1 origin, so they count as 1 source."
+  },
+  {
+   "id": "BCIP-CC4",
+   "cause": "A small firm gets both a grant and a tax credit for R&D",
+   "effect": "It does more R&D, or innovates more, than with 1 of them",
+   "mechanism": "The grant pays fixed costs, and the credit then lowers the cost of further work",
+   "conditions": "Small, financially constrained firms. For larger firms the 2 are substitutes.",
+   "evidence_types": [
+    "quasi-experimental",
+    "observational"
+   ],
+   "stated_by": [
+    "BCIP-PP36",
+    "BCIP-PP39",
+    "BCIP-PP81"
+   ],
+   "propositions": [
+    "BCIP-PP37",
+    "BCIP-PP38"
+   ],
+   "limited_by": [
+    "BCIP-PP79",
+    "BCIP-PP80"
+   ],
+   "notes": "The Canadian study compares plants of all sizes and measures innovations. The UK study measures R&D spending and separates small from larger firms. The citation step added 2 studies that disagree, so the claim fell from moderate to weak."
+  },
+  {
+   "id": "BCIP-CC5",
+   "cause": "Programme rules count other government support, including tax credits",
+   "effect": "The combined public share of a project's cost is limited",
+   "mechanism": "A rule lowers either the credit base or the contribution by the other support received",
+   "conditions": "Programmes with such a rule. It holds only if the applicant reports the other support.",
+   "evidence_types": [
+    "regulatory-structural"
+   ],
+   "stated_by": [
+    "BCIP-PP03",
+    "BCIP-PP04",
+    "BCIP-PP10"
+   ],
+   "propositions": [
+    "BCIP-PP15",
+    "BCIP-PP78"
+   ],
+   "notes": "The rules are read directly. They do not show that the limit is the right one."
+  },
+  {
+   "id": "BCIP-CC6",
+   "cause": "A small, early-stage award pays for a prototype",
+   "effect": "The firm is more likely to raise venture capital and to patent",
+   "mechanism": "The prototype shows investors whether the technology works",
+   "conditions": "Ranked applicants to US competitive programmes, mostly small and financially constrained",
+   "evidence_types": [
+    "quasi-experimental"
+   ],
+   "stated_by": [
+    "BCIP-PP40",
+    "BCIP-PP53"
+   ],
+   "propositions": [
+    "BCIP-PP41"
+   ],
+   "notes": "The 2 studies cover different programmes but share a lead author."
+  },
+  {
+   "id": "BCIP-CC7",
+   "cause": "Grants go to many small projects, each with its own agreement, on top of a tax credit",
+   "effect": "The social cost of the programme is more than its benefit",
+   "mechanism": "Administration costs are high, and the grant adds to R&D that is already subsidized",
+   "conditions": "IRAP, in 1 author's benefit-cost model",
+   "evidence_types": [
+    "theoretical"
+   ],
+   "stated_by": [
+    "BCIP-PP42"
+   ],
+   "propositions": [
+    "BCIP-PP35",
+    "BCIP-PP43"
+   ]
+  },
+  {
+   "id": "BCIP-CC8",
+   "cause": "A small firm gets expert advice at little or no cost",
+   "effect": "It is more likely to meet its objectives and raise its sales",
+   "mechanism": "The advice supplies knowledge the firm cannot afford to employ",
+   "conditions": "Firms that sought advice, mostly as they report it themselves",
+   "evidence_types": [
+    "observational"
+   ],
+   "stated_by": [
+    "BCIP-PP46",
+    "BCIP-PP47"
+   ],
+   "propositions": [
+    "BCIP-PP45"
+   ],
+   "limited_by": [
+    "BCIP-PP49"
+   ],
+   "notes": "Both supporting findings are clients' own reports. The randomized trial of general business advice finds a short-term effect only."
+  },
+  {
+   "id": "BCIP-CC9",
+   "cause": "Advice on intellectual property reaches a small firm before it sells or files",
+   "effect": "More Canadian-invented intellectual property stays in Canadian hands",
+   "mechanism": "The firm knows what it holds and has reasons and means to keep it",
+   "conditions": "Not established",
+   "evidence_types": [
+    "theoretical"
+   ],
+   "stated_by": [],
+   "propositions": [
+    "BCIP-PP51",
+    "BCIP-PP09"
+   ],
+   "notes": "Hypothesis: no opened source states it."
+  },
+  {
+   "id": "BCIP-CC10",
+   "cause": "A public buyer lets firms propose what to develop, rather than specifying it",
+   "effect": "More of the results are adopted by the buyer, and more firms raise venture capital",
+   "mechanism": "Firms the buyer did not know about bring ideas it did not ask for",
+   "conditions": "US Air Force, 1 programme, firms near the award cutoff",
+   "evidence_types": [
+    "observational"
+   ],
+   "stated_by": [
+    "BCIP-PP53"
+   ],
+   "propositions": [
+    "BCIP-PP54"
+   ],
+   "notes": "Declared observational on January 1, 2027: the study compares winners and losers inside each kind of competition, but the comparison of open with conventional topics has no such cutoff. The 2 kinds also differ in award size."
+  },
+  {
+   "id": "BCIP-CC11",
+   "cause": "A public body tests a prototype in use",
+   "effect": "The firm makes later sales to other customers",
+   "mechanism": "A first user's result is evidence that other buyers trust",
+   "conditions": "Not established",
+   "evidence_types": [
+    "theoretical"
+   ],
+   "stated_by": [],
+   "propositions": [
+    "BCIP-PP57",
+    "BCIP-PP13"
+   ],
+   "notes": "Hypothesis: the programme reports that 77% of firms commercialized, without a comparison group."
+  },
+  {
+   "id": "BCIP-CC12",
+   "cause": "Investors get a tax credit for buying shares in small firms",
+   "effect": "More investments are made in small firms",
+   "mechanism": "The credit raises the investor's expected return",
+   "conditions": "31 US states",
+   "evidence_types": [
+    "quasi-experimental"
+   ],
+   "stated_by": [
+    "BCIP-PP60"
+   ],
+   "propositions": [
+    "BCIP-PP58"
+   ]
+  },
+  {
+   "id": "BCIP-CC13",
+   "cause": "The investor credit is open to any qualifying investor and firm",
+   "effect": "Start-up activity does not rise measurably",
+   "mechanism": "Some investors are insiders, other finance is displaced, and professional investors respond little",
+   "conditions": "31 US states",
+   "evidence_types": [
+    "quasi-experimental"
+   ],
+   "stated_by": [
+    "BCIP-PP61"
+   ],
+   "propositions": [
+    "BCIP-PP62"
+   ]
+  },
+  {
+   "id": "BCIP-CC14",
+   "cause": "Tax-supported funds compete with private funds for deals",
+   "effect": "Some private venture capital is displaced",
+   "mechanism": "Subsidized funds can accept lower returns and bid prices up",
+   "conditions": "Canada, mainly labour-sponsored funds, 1977 to the 2000s",
+   "evidence_types": [
+    "observational"
+   ],
+   "stated_by": [
+    "BCIP-PP63",
+    "BCIP-PP64"
+   ],
+   "propositions": []
+  },
+  {
+   "id": "BCIP-CC15",
+   "cause": "A subsidy shares the cost of a research project between a firm and a university",
+   "effect": "The firm employs more people, or puts more into R&D, in later years",
+   "mechanism": "The firm gains skills and knowledge it goes on using",
+   "conditions": "Firms that applied for or joined such programmes in Canada, Australia and the UK",
+   "evidence_types": [
+    "quasi-experimental",
+    "observational"
+   ],
+   "stated_by": [
+    "BCIP-PP65",
+    "BCIP-PP66",
+    "BCIP-PP67"
+   ],
+   "propositions": [
+    "BCIP-PP68",
+    "BCIP-PP69"
+   ],
+   "notes": "The Canadian result may be overstated, see BCIP-PP69. The claim keeps its grade without it, because 2 other independent studies state it."
+  },
+  {
+   "id": "BCIP-CC16",
+   "cause": "A cluster policy funds joint projects in a field or region",
+   "effect": "Funded firms are more likely to innovate and to grow",
+   "mechanism": "Shared projects give access to outside knowledge, institutes and staff",
+   "conditions": "2 German policies, in industries or regions chosen for existing strength",
+   "evidence_types": [
+    "quasi-experimental",
+    "observational"
+   ],
+   "stated_by": [
+    "BCIP-PP72",
+    "BCIP-PP73"
+   ],
+   "propositions": [
+    "BCIP-PP70"
+   ],
+   "notes": "The moderate grade rests on 1 quasi-experimental study, BCIP-S51. The Bavarian study, BCIP-S50, counts as observational."
+  },
+  {
+   "id": "BCIP-CC17",
+   "cause": "The policy funds the members of a cluster",
+   "effect": "Firms nearby that are not members show no measurable gain",
+   "mechanism": "Knowledge stays within the funded group over the period studied",
+   "conditions": "1 German policy",
+   "evidence_types": [
+    "quasi-experimental"
+   ],
+   "stated_by": [
+    "BCIP-PP74"
+   ],
+   "propositions": [
+    "BCIP-PP71"
+   ]
+  },
+  {
+   "id": "BCIP-CC18",
+   "cause": "A tax credit lowers the cost of R&D by the same share for small and large firms",
+   "effect": "Small firms raise R&D by a larger share than large firms",
+   "mechanism": "Small firms are more often short of cash, and can add staff and materials when the cost falls",
+   "conditions": "OECD and EU countries and Quebec. The size of the gap differs widely between studies.",
+   "evidence_types": [
+    "quasi-experimental",
+    "observational"
+   ],
+   "stated_by": [
+    "BCIP-PP82",
+    "BCIP-PP84",
+    "BCIP-PP85"
+   ],
+   "propositions": [
+    "BCIP-PP83",
+    "BCIP-PP86",
+    "BCIP-PP88"
+   ],
+   "limited_by": [
+    "BCIP-PP87"
+   ],
+   "notes": "This is the case for a higher rate for small firms. 1 meta-analysis finds the opposite."
+  },
+  {
+   "id": "BCIP-CC19",
+   "cause": "Small firms get a much higher credit rate than large firms",
+   "effect": "The cost of the credit to society is more than its benefit",
+   "mechanism": "Small firms' R&D has low spillovers for the rate paid, and claims cost a lot to prepare and check",
+   "conditions": "Canada, in 1 author's model, before the 2026 changes",
+   "evidence_types": [
+    "theoretical"
+   ],
+   "stated_by": [
+    "BCIP-PP93"
+   ],
+   "propositions": [
+    "BCIP-PP94",
+    "BCIP-PP95",
+    "BCIP-PP92"
+   ],
+   "notes": "The loss remains across the range of spillovers the author tests."
+  }
+ ],
+ "pattern_relationships": [
+  {
+   "id": "BCIP-REL1",
+   "from": "BCIP-P1",
+   "type": "creates the problem of",
+   "to": "BCIP-P2",
+   "derivation": "A credit that any eligible firm can claim is available beside every grant. Once many firms use both, their combined effect (BCIP-CC4) and the combined public share (BCIP-CC5) become a question of their own.",
+   "claims": [
+    "BCIP-CC4",
+    "BCIP-CC5"
+   ],
+   "cases": [
+    "BCIP-C5"
+   ],
+   "marker": "inferred"
+  },
+  {
+   "id": "BCIP-REL2",
+   "from": "BCIP-P3",
+   "type": "composes with",
+   "to": "BCIP-P1",
+   "derivation": "For small firms, a grant pays the fixed cost of starting and the credit lowers the cost of further work (BCIP-CC4). Other studies find no interaction or a weaker effect, so this may not hold in general.",
+   "claims": [
+    "BCIP-CC4",
+    "BCIP-CC6"
+   ],
+   "cases": [
+    "BCIP-C5"
+   ],
+   "marker": "read"
+  },
+  {
+   "id": "BCIP-REL3",
+   "from": "BCIP-P3",
+   "type": "composes with",
+   "to": "BCIP-P5",
+   "derivation": "An early award produces the prototype (BCIP-CC6), and a public test shows how it works in use (BCIP-CC10).",
+   "claims": [
+    "BCIP-CC6",
+    "BCIP-CC10"
+   ],
+   "cases": [
+    "BCIP-C6"
+   ],
+   "marker": "inferred"
+  },
+  {
+   "id": "BCIP-REL4",
+   "from": "BCIP-P4",
+   "type": "composes with",
+   "to": "BCIP-P3",
+   "derivation": "Advice helps the firm choose the work that the award then pays for (BCIP-CC8, BCIP-CC6). IRAP offers both.",
+   "claims": [
+    "BCIP-CC8",
+    "BCIP-CC6"
+   ],
+   "cases": [
+    "BCIP-C6"
+   ],
+   "marker": "inferred"
+  },
+  {
+   "id": "BCIP-REL5",
+   "from": "BCIP-P7",
+   "type": "composes with",
+   "to": "BCIP-P8",
+   "derivation": "Joint projects with universities build skills in the firm (BCIP-CC15), which a cluster's larger projects can use (BCIP-CC16).",
+   "claims": [
+    "BCIP-CC15",
+    "BCIP-CC16"
+   ],
+   "cases": [
+    "BCIP-C7"
+   ],
+   "marker": "inferred"
+  },
+  {
+   "id": "BCIP-REL6",
+   "from": "BCIP-P6",
+   "type": "conflicts with",
+   "to": "BCIP-P3",
+   "derivation": "Early awards raise a firm's chance of private venture capital (BCIP-CC6). Tax-supported funds can displace the private funds that would provide it (BCIP-CC14). Direct investment by individuals may do this less than the retail funds studied. No source we opened tests that.",
+   "claims": [
+    "BCIP-CC6",
+    "BCIP-CC14"
+   ],
+   "cases": [
+    "BCIP-C6"
+   ],
+   "marker": "inferred",
+   "actor": "Private venture capital funds"
+  },
+  {
+   "id": "BCIP-REL7",
+   "from": "BCIP-P9",
+   "type": "composes with",
+   "to": "BCIP-P1",
+   "derivation": "A higher rate raises the value of the credit (BCIP-CC1). A cash refund lets a firm that owes no tax use it now (BCIP-CC2). The federal and BC credits do both, so studies of them cannot fully separate the 2 effects.",
+   "claims": [
+    "BCIP-CC1",
+    "BCIP-CC2"
+   ],
+   "cases": [
+    "BCIP-C1"
+   ],
+   "marker": "inferred"
+  }
+ ],
+ "cases": [
+  {
+   "id": "BCIP-C1",
+   "kind": "actual",
+   "scenario": "In 2004 Canada raised the income threshold for the enhanced SR&ED credit, so more small firms became eligible.",
+   "patterns": [
+    {
+     "pattern": "BCIP-P1",
+     "arrangement": "present",
+     "score": "supports"
+    },
+    {
+     "pattern": "BCIP-P9",
+     "arrangement": "present",
+     "score": "supports"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "BCIP-CC1",
+     "result": "supports"
+    },
+    {
+     "claim": "BCIP-CC2",
+     "result": "supports"
+    }
+   ],
+   "expected": "Newly eligible firms raise R&D, and firms paid in cash raise it most.",
+   "propositions": [
+    "BCIP-PP26",
+    "BCIP-PP27"
+   ],
+   "observed": "R&D rose about 17% among eligible firms, more in those that got refunds."
+  },
+  {
+   "id": "BCIP-C2",
+   "kind": "actual",
+   "scenario": "British Columbia's venture capital programme, 2001 to 2008: 517 companies raised equity from investors who got tax credits.",
+   "patterns": [
+    {
+     "pattern": "BCIP-P6",
+     "arrangement": "present",
+     "score": "partial"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "BCIP-CC12",
+     "result": "partial"
+    }
+   ],
+   "expected": "Companies raise more equity than they would have without the credit.",
+   "propositions": [
+    "BCIP-PP58",
+    "BCIP-PP59"
+   ],
+   "observed": "Companies raised $3.76 outside the programme for each $1 inside it. The study is descriptive, so it doesn't show what would have happened without the credit."
+  },
+  {
+   "id": "BCIP-C3",
+   "kind": "actual",
+   "scenario": "The US Air Force ran open and conventional competitions for small firms at the same time.",
+   "patterns": [
+    {
+     "pattern": "BCIP-P5",
+     "arrangement": "unknown",
+     "score": "not scored"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "BCIP-CC10",
+     "result": "supports"
+    },
+    {
+     "claim": "BCIP-CC6",
+     "result": "supports"
+    }
+   ],
+   "expected": "Open competitions lead to more adoption and more venture capital.",
+   "propositions": [
+    "BCIP-PP53",
+    "BCIP-PP54"
+   ],
+   "observed": "Adoption rose 9.8 points and venture capital 6 points for winners of open competitions, with no measurable effect for the others.",
+   "notes": "Not scored: the study does not say whether a route to purchase was set before each test."
+  },
+  {
+   "id": "BCIP-C4",
+   "kind": "actual",
+   "scenario": "Canada's superclusters, federal programmes with a 1:1 industry match, including DIGITAL.",
+   "patterns": [
+    {
+     "pattern": "BCIP-P8",
+     "arrangement": "present",
+     "score": "partial"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "BCIP-CC16",
+     "result": "partial"
+    }
+   ],
+   "expected": "Funded firms innovate more, and the effect can be measured.",
+   "propositions": [
+    "BCIP-PP70",
+    "BCIP-PP71"
+   ],
+   "observed": "Collaboration increased and the match was on track. The Parliamentary Budget Officer could not conclude whether innovation had sped up."
+  },
+  {
+   "id": "BCIP-C5",
+   "kind": "hypothetical",
+   "scenario": "A BC software firm with 15 staff and no taxable income gets an IRAP contribution for a project, and claims the federal and BC credits on the rest of its costs. A BC firm with 600 staff does the same.",
+   "patterns": [
+    {
+     "pattern": "BCIP-P1",
+     "arrangement": "stipulated",
+     "score": "supports"
+    },
+    {
+     "pattern": "BCIP-P2",
+     "arrangement": "stipulated",
+     "score": "supports"
+    },
+    {
+     "pattern": "BCIP-P3",
+     "arrangement": "stipulated",
+     "score": "supports"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "BCIP-CC4",
+     "result": "passes"
+    },
+    {
+     "claim": "BCIP-CC5",
+     "result": "passes"
+    }
+   ],
+   "expected": "The IRAP contribution and the BC credit lower both firms' federal base. The combination is more likely to add R&D in the small firm than in the large one."
+  },
+  {
+   "id": "BCIP-C6",
+   "kind": "hypothetical",
+   "scenario": "A BC firm gets advice, then a feasibility award, and builds a prototype. A hospital tests it in an open call. The firm then raises money from individual investors who claim the BC credit.",
+   "patterns": [
+    {
+     "pattern": "BCIP-P4",
+     "arrangement": "stipulated",
+     "score": "supports"
+    },
+    {
+     "pattern": "BCIP-P3",
+     "arrangement": "stipulated",
+     "score": "supports"
+    },
+    {
+     "pattern": "BCIP-P5",
+     "arrangement": "stipulated",
+     "score": "supports"
+    },
+    {
+     "pattern": "BCIP-P6",
+     "arrangement": "stipulated",
+     "score": "partial"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "BCIP-CC6",
+     "result": "passes"
+    },
+    {
+     "claim": "BCIP-CC8",
+     "result": "passes"
+    },
+    {
+     "claim": "BCIP-CC10",
+     "result": "passes"
+    },
+    {
+     "claim": "BCIP-CC14",
+     "result": "partial"
+    }
+   ],
+   "expected": "Each step gives the next funder something to judge. The investor credit may add little if private funds were ready to invest."
+  },
+  {
+   "id": "BCIP-C7",
+   "kind": "hypothetical",
+   "scenario": "A BC firm hosts a Mitacs intern for 6 months, then joins a DIGITAL project with a university and 2 larger firms.",
+   "patterns": [
+    {
+     "pattern": "BCIP-P7",
+     "arrangement": "stipulated",
+     "score": "supports"
+    },
+    {
+     "pattern": "BCIP-P8",
+     "arrangement": "stipulated",
+     "score": "supports"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "BCIP-CC15",
+     "result": "passes"
+    },
+    {
+     "claim": "BCIP-CC16",
+     "result": "passes"
+    }
+   ],
+   "expected": "The firm enters the larger project with a researcher it knows and work already tested."
+  },
+  {
+   "id": "BCIP-C8",
+   "kind": "actual",
+   "scenario": "Belgian firms received R&D subsidies and several tax benefits at the same time, 2003 to 2011.",
+   "patterns": [
+    {
+     "pattern": "BCIP-P2",
+     "arrangement": "unknown",
+     "score": "not scored"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "BCIP-CC4",
+     "result": "partial"
+    }
+   ],
+   "expected": "Under BCIP-CC4, small firms do more with both, and larger firms do less.",
+   "propositions": [
+    "BCIP-PP79"
+   ],
+   "observed": "Support became less effective when firms combined several schemes. The abstract does not separate small from larger firms."
+  }
+ ],
+ "instruments": [
+  {
+   "id": "BCIP-POL1",
+   "name": "SR&ED investment tax credit",
+   "kind": "Tax credit",
+   "issued_by": "Federal",
+   "status": "in force",
+   "checked_on": "2027-01-01",
+   "terms": "35% refundable up to $6 million a year for smaller firms, 15% for others",
+   "propositions": [
+    "BCIP-PP01",
+    "BCIP-PP02"
+   ],
+   "patterns": [
+    "BCIP-P1",
+    "BCIP-P9",
+    "BCIP-P2"
+   ]
+  },
+  {
+   "id": "BCIP-POL2",
+   "name": "BC SR&ED tax credit",
+   "kind": "Tax credit",
+   "issued_by": "British Columbia",
+   "status": "in force",
+   "status_note": "Permanent since Budget 2026.",
+   "checked_on": "2027-01-01",
+   "terms": "10%, refundable up to the federal expenditure limit",
+   "propositions": [
+    "BCIP-PP05",
+    "BCIP-PP06"
+   ],
+   "patterns": [
+    "BCIP-P1",
+    "BCIP-P9",
+    "BCIP-P2"
+   ]
+  },
+  {
+   "id": "BCIP-POL3",
+   "name": "Interactive digital media tax credit",
+   "kind": "Tax credit",
+   "issued_by": "British Columbia",
+   "status": "in force",
+   "checked_on": "2027-01-01",
+   "terms": "25% of eligible wages, fully refundable",
+   "propositions": [
+    "BCIP-PP23"
+   ]
+  },
+  {
+   "id": "BCIP-POL4",
+   "name": "Small business venture capital tax credit",
+   "kind": "Investor tax credit",
+   "issued_by": "British Columbia",
+   "status": "in force",
+   "checked_on": "2027-01-01",
+   "terms": "30%, up to $300,000 a year for a person; $53.5 million a year for the programme, 2025 to 2027",
+   "propositions": [
+    "BCIP-PP17",
+    "BCIP-PP18"
+   ],
+   "patterns": [
+    "BCIP-P6"
+   ]
+  },
+  {
+   "id": "BCIP-POL5",
+   "name": "NRC IRAP",
+   "kind": "Advice and contributions",
+   "issued_by": "Federal",
+   "status": "in force",
+   "status_note": "Planned move to the Canada Innovation Corporation not confirmed.",
+   "checked_on": "2027-01-01",
+   "terms": "Advice, connections and funding for small and medium-sized businesses",
+   "propositions": [
+    "BCIP-PP08",
+    "BCIP-PP77"
+   ],
+   "patterns": [
+    "BCIP-P3",
+    "BCIP-P4"
+   ]
+  },
+  {
+   "id": "BCIP-POL6",
+   "name": "IP Assist",
+   "kind": "Advice and funding",
+   "issued_by": "Federal",
+   "status": "in force",
+   "status_note": "Continued federal funding described as uncertain by Innovate BC.",
+   "checked_on": "2027-01-01",
+   "terms": "3 levels: awareness, strategy and action",
+   "propositions": [
+    "BCIP-PP09",
+    "BCIP-PP16"
+   ],
+   "patterns": [
+    "BCIP-P4"
+   ]
+  },
+  {
+   "id": "BCIP-POL7",
+   "name": "Innovative Solutions Canada",
+   "kind": "Procurement and grants",
+   "issued_by": "Federal",
+   "status": "in force",
+   "status_note": "With new funding from 2026–27.",
+   "checked_on": "2027-01-01",
+   "terms": "Up to $150,000 for feasibility, up to $1 million for a prototype, then contracts of up to $8 million (2021–22 terms)",
+   "propositions": [
+    "BCIP-PP12",
+    "BCIP-PP13"
+   ],
+   "patterns": [
+    "BCIP-P3",
+    "BCIP-P5"
+   ]
+  },
+  {
+   "id": "BCIP-POL8",
+   "name": "Integrated Marketplace",
+   "kind": "Demonstration funding",
+   "issued_by": "British Columbia, with PacifiCan",
+   "status": "in force",
+   "status_note": "Last early-stage call closed October 30, 2026.",
+   "checked_on": "2027-01-01",
+   "terms": "Up to 40% of costs, to $500,000, with a BC user",
+   "propositions": [
+    "BCIP-PP15",
+    "BCIP-PP16"
+   ],
+   "patterns": [
+    "BCIP-P5"
+   ]
+  },
+  {
+   "id": "BCIP-POL9",
+   "name": "Business Scale-up and Productivity",
+   "kind": "Repayable contribution",
+   "issued_by": "Federal (PacifiCan)",
+   "status": "paused",
+   "status_note": "Not accepting applications.",
+   "checked_on": "2027-01-01",
+   "terms": "$200,000 to $5 million, up to 50% of costs, interest-free",
+   "propositions": [
+    "BCIP-PP10"
+   ],
+   "patterns": [
+    "BCIP-P2"
+   ]
+  },
+  {
+   "id": "BCIP-POL10",
+   "name": "Strategic Response Fund",
+   "kind": "Large-project contribution",
+   "issued_by": "Federal",
+   "status": "in force",
+   "status_note": "Replaced the Strategic Innovation Fund.",
+   "checked_on": "2027-01-01",
+   "terms": "Projects above $20 million",
+   "propositions": [
+    "BCIP-PP11"
+   ]
+  },
+  {
+   "id": "BCIP-POL11",
+   "name": "Global Innovation Clusters (DIGITAL)",
+   "kind": "Cluster",
+   "issued_by": "Federal",
+   "status": "in force",
+   "status_note": "DIGITAL is seeking new funding.",
+   "checked_on": "2027-01-01",
+   "terms": "Matched joint projects",
+   "propositions": [
+    "BCIP-PP22",
+    "BCIP-PP70"
+   ],
+   "patterns": [
+    "BCIP-P8"
+   ]
+  },
+  {
+   "id": "BCIP-POL12",
+   "name": "Mitacs Accelerate",
+   "kind": "Research internship",
+   "issued_by": "Federal and provincial, with partners",
+   "status": "in force",
+   "checked_on": "2027-01-01",
+   "terms": "$15,000 an internship, half from the partner",
+   "propositions": [
+    "BCIP-PP20",
+    "BCIP-PP25"
+   ],
+   "patterns": [
+    "BCIP-P7"
+   ]
+  },
+  {
+   "id": "BCIP-POL13",
+   "name": "NSERC Alliance Advantage",
+   "kind": "University–industry grant",
+   "issued_by": "Federal",
+   "status": "in force",
+   "checked_on": "2027-01-01",
+   "terms": "66.7% of direct costs, the rest in partner cash",
+   "propositions": [
+    "BCIP-PP19"
+   ],
+   "patterns": [
+    "BCIP-P7"
+   ]
+  },
+  {
+   "id": "BCIP-POL14",
+   "name": "Canada Foundation for Innovation",
+   "kind": "Research infrastructure",
+   "issued_by": "Federal",
+   "status": "in force",
+   "checked_on": "2027-01-01",
+   "terms": "Up to 40% of eligible costs",
+   "propositions": [
+    "BCIP-PP21"
+   ]
+  },
+  {
+   "id": "BCIP-POL15",
+   "name": "InBC",
+   "kind": "Public investment fund",
+   "issued_by": "British Columbia",
+   "status": "in force",
+   "checked_on": "2027-01-01",
+   "terms": "$500 million fund with financial, social and environmental aims",
+   "propositions": [
+    "BCIP-PP24"
+   ]
+  },
+  {
+   "id": "BCIP-POL16",
+   "name": "SR&ED for commercialization expenses",
+   "kind": "Tax credit change",
+   "issued_by": "Federal",
+   "status": "proposed",
+   "status_note": "Proposed in Budget 2026, not in force.",
+   "checked_on": "2027-01-01",
+   "terms": "Would cover some regulatory and intellectual property costs",
+   "propositions": [
+    "BCIP-PP07"
+   ],
+   "patterns": [
+    "BCIP-P1"
+   ]
+  }
+ ],
+ "instrument_links": [
+  {
+   "from": "BCIP-POL2",
+   "type": "changes the value of",
+   "to": "BCIP-POL1",
+   "explanation": "The BC credit counts as government assistance, which reduces the expenditures that earn the federal credit.",
+   "marker": "read",
+   "propositions": [
+    "BCIP-PP03",
+    "BCIP-PP04"
+   ]
+  },
+  {
+   "from": "BCIP-POL1",
+   "type": "sets a term of",
+   "to": "BCIP-POL2",
+   "explanation": "The BC refundable credit uses the federal expenditure limit, so a federal change to the limit carries over.",
+   "marker": "read",
+   "propositions": [
+    "BCIP-PP06"
+   ]
+  },
+  {
+   "from": "BCIP-POL5",
+   "type": "changes the value of",
+   "to": "BCIP-POL1",
+   "explanation": "An IRAP contribution is assistance from a public authority.",
+   "marker": "inferred",
+   "propositions": [
+    "BCIP-PP78"
+   ]
+  },
+  {
+   "from": "BCIP-POL1",
+   "type": "counts towards the limit of",
+   "to": "BCIP-POL9",
+   "explanation": "PacifiCan keeps total government support at 50% or less, and counts SR&ED credits.",
+   "marker": "read",
+   "propositions": [
+    "BCIP-PP10"
+   ]
+  },
+  {
+   "from": "BCIP-POL2",
+   "type": "counts towards the limit of",
+   "to": "BCIP-POL9",
+   "explanation": "PacifiCan also counts other federal or provincial tax credits.",
+   "marker": "read",
+   "propositions": [
+    "BCIP-PP10"
+   ]
+  },
+  {
+   "from": "BCIP-POL9",
+   "type": "shares a body with",
+   "to": "BCIP-POL8",
+   "explanation": "PacifiCan also pays part of the Integrated Marketplace.",
+   "marker": "read",
+   "propositions": [
+    "BCIP-PP16"
+   ]
+  },
+  {
+   "from": "BCIP-POL6",
+   "type": "shares a body with",
+   "to": "BCIP-POL8",
+   "explanation": "Innovate BC receives federal money for IP Assist and runs the Integrated Marketplace.",
+   "marker": "read",
+   "propositions": [
+    "BCIP-PP16"
+   ]
+  },
+  {
+   "from": "BCIP-POL7",
+   "type": "overlaps with",
+   "to": "BCIP-POL8",
+   "explanation": "Both pay to test a product with a first user, 1 through federal departments and 1 through BC users. We found no rule that links them.",
+   "marker": "inferred",
+   "propositions": [
+    "BCIP-PP13",
+    "BCIP-PP15"
+   ]
+  },
+  {
+   "from": "BCIP-POL3",
+   "type": "overlaps with",
+   "to": "BCIP-POL2",
+   "explanation": "Both pay for staff costs in BC. We did not find the rule on claiming both for the same wages.",
+   "marker": "inferred",
+   "propositions": [
+    "BCIP-PP05",
+    "BCIP-PP23"
+   ]
+  },
+  {
+   "from": "BCIP-POL13",
+   "type": "excludes",
+   "to": "BCIP-POL12",
+   "explanation": "NSERC does not count cash from other research funders, so Mitacs money is unlikely to serve as the partner's share. The firm needs its own cash for each.",
+   "marker": "inferred",
+   "propositions": [
+    "BCIP-PP19",
+    "BCIP-PP20"
+   ]
+  },
+  {
+   "from": "BCIP-POL16",
+   "type": "amends",
+   "to": "BCIP-POL1",
+   "explanation": "The proposal adds expense types to the existing credit.",
+   "marker": "read",
+   "propositions": [
+    "BCIP-PP07"
+   ]
+  }
+ ],
+ "reasoning_tool": {
+  "rules": [
+   {
+    "id": "BCIP-T1",
+    "pattern": "BCIP-P1",
+    "rule": "The credit law has a higher rate below a size threshold, and an expenditure limit that falls over a range rather than at 1 point. Otherwise flag.",
+    "inputs": [
+     "Tax credit legislation",
+     "Administrative policy"
+    ]
+   },
+   {
+    "id": "BCIP-T2",
+    "pattern": "BCIP-P2",
+    "rule": "For each project with more than 1 source of public support, the file lists every source including tax credits, and the combined share is at or below the lowest limit that applies. Flag a larger firm that gets a grant and a credit for the same costs.",
+    "inputs": [
+     "Application files",
+     "Contribution agreements",
+     "Tax credit claims",
+     "Firm size"
+    ]
+   },
+   {
+    "id": "BCIP-T3",
+    "pattern": "BCIP-P3",
+    "rule": "Each prototype award follows a feasibility award or equal evidence of feasibility. Otherwise flag.",
+    "inputs": [
+     "Award records",
+     "Feasibility reports"
+    ]
+   },
+   {
+    "id": "BCIP-T4",
+    "pattern": "BCIP-P4",
+    "rule": "Each payment for an action has an earlier record of advice and a dated strategy that lists the action. Otherwise flag.",
+    "inputs": [
+     "Advisor records",
+     "Strategy documents",
+     "Payment dates"
+    ]
+   },
+   {
+    "id": "BCIP-T5",
+    "pattern": "BCIP-P5",
+    "rule": "Each call states the need and not the technology, names a test user, and states how a successful product can be bought. Otherwise flag.",
+    "inputs": [
+     "Call texts",
+     "Test agreements",
+     "Purchase route"
+    ]
+   },
+   {
+    "id": "BCIP-T6",
+    "pattern": "BCIP-P6",
+    "rule": "Each credit relates to shares bought after the firm was authorized, and the year's credits are within the budget. Otherwise flag.",
+    "inputs": [
+     "Registration and authorization dates",
+     "Share purchase reports",
+     "Credit totals"
+    ]
+   },
+   {
+    "id": "BCIP-T7",
+    "pattern": "BCIP-P7",
+    "rule": "The firm's cash share is paid, and none of it comes from another public funder. Otherwise flag.",
+    "inputs": [
+     "Project budgets",
+     "Payment records",
+     "Source of partner funds"
+    ]
+   },
+   {
+    "id": "BCIP-T8",
+    "pattern": "BCIP-P8",
+    "rule": "Each project has more than 1 organization and matched money, and the cluster reports results for similar firms outside it. Otherwise flag.",
+    "inputs": [
+     "Project agreements",
+     "Matching records",
+     "Evaluation data"
+    ]
+   },
+   {
+    "id": "BCIP-T9",
+    "pattern": "BCIP-P9",
+    "rule": "The credit law pays the unused credit in cash, names the firms and expenditures that qualify, and sets a yearly limit. Otherwise flag.",
+    "inputs": [
+     "Tax credit legislation",
+     "Administrative policy"
+    ]
+   }
+  ],
+  "excluded": [],
+  "limits": "A pass shows that the records follow the pattern. It doesn't show that the policy raised innovation."
+ },
+ "review": {
+  "open_questions": [
+   "Should the 3 claims that rose from weak to moderate when DIF set a grade for quasi-experimental studies keep that grade? They are BCIP-CC12, BCIP-CC13 and BCIP-CC17. Each rests on 1 study read in passages. BCIP-CC13 and BCIP-CC17 report no measurable effect, which does not show that there is none.",
+   "Should BCIP-CC10 stay weak? Its study compares winners and losers within each kind of competition, but not open with conventional competitions in the same way. We declared it observational. Counting it as quasi-experimental would make BCIP-CC10 and BCIP-P5 moderate.",
+   "Should the split of BCIP-P1 stand? Claude split it in 2 on January 1, 2027: a higher rate for small firms (BCIP-P1), and cash refunds for firms that owe no tax (BCIP-P9). The evidence for each is different. The unsplit version is kept with the domain's files.",
+   "Should 2 more patterns be added: measuring results with a comparison group, and keeping people with an interest out of funding decisions? Sources for both were opened.",
+   "Every source was read through a tool that returns passages or summaries. Passages and page numbers should be checked against the originals, starting with those marked unconfirmed.",
+   "Programmes not yet checked: ElevateIP, BOREALIS, the Business Development Bank of Canada's funds, the BC manufacturing investment credit, the BC Knowledge Development Fund, Ignite (closed when checked) and sector bodies such as Genome BC."
+  ],
+  "least_sure": [
+   "BCIP-CC4",
+   "BCIP-CC8",
+   "BCIP-P2",
+   "BCIP-P5",
+   "BCIP-REL6",
+   "BCIP-PP78"
+  ]
+ },
+ "citation_links": [
+  {
+   "from": "BCIP-S24",
+   "direction": "cites",
+   "work": "Lokshin and Mohnen 2012, level-based R&D tax credits in the Netherlands"
+  },
+  {
+   "from": "BCIP-S24",
+   "direction": "cites",
+   "work": "Rao 2016, the US R&D tax credit in its first decade"
+  },
+  {
+   "from": "BCIP-S24",
+   "direction": "cites",
+   "work": "Hall and Van Reenen 2000, review of fiscal incentives for R&D"
+  },
+  {
+   "from": "BCIP-S24",
+   "direction": "cites",
+   "work": "Dechezleprêtre et al. 2016",
+   "source": "BCIP-S25",
+   "note": "Also found by search."
+  },
+  {
+   "from": "BCIP-S26",
+   "direction": "cites",
+   "work": "Carpentier and Suret 2014, migration of Canadian venture-backed firms"
+  },
+  {
+   "from": "BCIP-S27",
+   "direction": "cites",
+   "work": "National Research Council Canada 2022",
+   "source": "BCIP-S33",
+   "note": "Also found by search."
+  },
+  {
+   "from": "BCIP-S27",
+   "direction": "cites",
+   "work": "Bloom, Schankerman and Van Reenen 2013, spillovers and firm size"
+  },
+  {
+   "from": "BCIP-S37",
+   "direction": "cites",
+   "work": "Howell 2017",
+   "source": "BCIP-S32",
+   "note": "Also found by search."
+  },
+  {
+   "from": "BCIP-S37",
+   "direction": "cites",
+   "work": "Lerner 1999, The Government as Venture Capitalist"
+  },
+  {
+   "from": "BCIP-S37",
+   "direction": "cites",
+   "work": "Lanahan and Feldman 2018"
+  },
+  {
+   "from": "BCIP-S42",
+   "direction": "cites",
+   "work": "Cumming and MacIntosh 2006",
+   "source": "BCIP-S43",
+   "note": "Also found by search."
+  },
+  {
+   "from": "BCIP-S51",
+   "direction": "cites",
+   "work": "Falck, Heblich and Kipar 2010",
+   "source": "BCIP-S50",
+   "note": "Also found by search."
+  },
+  {
+   "from": "BCIP-S51",
+   "direction": "cites",
+   "work": "Engel et al. 2013, the BioRegio competition"
+  },
+  {
+   "from": "BCIP-S55",
+   "direction": "cites",
+   "work": "Dachis and Lester 2015",
+   "source": "BCIP-S54",
+   "note": "Also found by search."
+  },
+  {
+   "from": "BCIP-S53",
+   "direction": "cites",
+   "work": "Gaessler, Hall and Harhoff 2018",
+   "source": "BCIP-S52",
+   "note": "Also found by search."
+  },
+  {
+   "from": "BCIP-S30",
+   "direction": "cites",
+   "work": "Dechezleprêtre et al. 2016",
+   "source": "BCIP-S25",
+   "note": "Also found by search."
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cites",
+   "work": "Czarnitzki, Hanel and Rosa 2005, R&D tax credits and Canadian innovation"
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cites",
+   "work": "David, Hall and Toole 2000, public R&D as complement or substitute for private R&D"
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cited by",
+   "work": "Petrin and Radicic 2023",
+   "source": "BCIP-S63"
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cited by",
+   "work": "Neicu, Teirlinck and Kelchtermans 2016",
+   "source": "BCIP-S64"
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cited by",
+   "work": "Angelino, Czarnitzki and Hovdan 2024",
+   "source": "BCIP-S65"
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cited by",
+   "work": "Dimos et al. 2022",
+   "source": "BCIP-S66"
+  },
+  {
+   "from": "BCIP-S24",
+   "direction": "cites",
+   "work": "Baghana and Mohnen 2009",
+   "source": "BCIP-S68"
+  },
+  {
+   "from": "BCIP-S26",
+   "direction": "cites",
+   "work": "Kim and Lester 2019",
+   "source": "BCIP-S70"
+  },
+  {
+   "from": "BCIP-S26",
+   "direction": "cites",
+   "work": "Lester 2021",
+   "source": "BCIP-S71"
+  },
+  {
+   "from": "BCIP-S71",
+   "direction": "cites",
+   "work": "Kim and Lester 2019",
+   "source": "BCIP-S70"
+  },
+  {
+   "from": "BCIP-S66",
+   "direction": "cites",
+   "work": "Baghana and Mohnen 2009",
+   "source": "BCIP-S68"
+  },
+  {
+   "from": "BCIP-S66",
+   "direction": "cited by",
+   "work": "Blandinieres and Steinbrenner 2021",
+   "source": "BCIP-S74"
+  },
+  {
+   "from": "BCIP-S24",
+   "direction": "cited by",
+   "work": "Appelt et al. 2025",
+   "source": "BCIP-S67"
+  },
+  {
+   "from": "BCIP-S24",
+   "direction": "cited by",
+   "work": "Rao and Simcoe 2025",
+   "source": "BCIP-S72"
+  },
+  {
+   "from": "BCIP-S24",
+   "direction": "cited by",
+   "work": "Blandinieres and Steinbrenner 2021",
+   "source": "BCIP-S74"
+  },
+  {
+   "from": "BCIP-S25",
+   "direction": "cited by",
+   "work": "Sterlacchini and Venturini 2019",
+   "source": "BCIP-S69"
+  },
+  {
+   "from": "BCIP-S25",
+   "direction": "cited by",
+   "work": "Blandinieres and Steinbrenner 2021",
+   "source": "BCIP-S74"
+  },
+  {
+   "from": "BCIP-S24",
+   "direction": "cited by",
+   "work": "Dai, Wang and Chen 2026, R&D policy mix for small and large firms",
+   "url": "https://ideas.repec.org/a/eee/respol/v55y2026i3s0048733326000016.html",
+   "note": "Not followed in this step."
+  },
+  {
+   "from": "BCIP-S25",
+   "direction": "cited by",
+   "work": "Guceri 2018, effects of tax breaks on firm-level outcomes",
+   "url": "https://ideas.repec.org/a/kap/itaxpf/v25y2018i1d10.1007_s10797-017-9438-3.html",
+   "note": "Not followed in this step."
+  },
+  {
+   "from": "BCIP-S25",
+   "direction": "cited by",
+   "work": "Holt, Skali and Thomson 2021, additionality of R&D tax policy",
+   "url": "https://ideas.repec.org/a/eee/techno/v107y2021ics0166497221000742.html",
+   "note": "Not followed in this step."
+  },
+  {
+   "from": "BCIP-S25",
+   "direction": "cited by",
+   "work": "Lucking, Bloom and Van Reenen 2019, R&D spillovers in the 21st century",
+   "url": "https://ideas.repec.org/a/wly/fistud/v40y2019i4p561-590.html",
+   "note": "Not followed in this step."
+  },
+  {
+   "from": "BCIP-S66",
+   "direction": "cites",
+   "work": "Czarnitzki, Hanel and Rosa 2011, R&D tax credits and innovation",
+   "url": "https://ideas.repec.org/a/eee/respol/v40y2011i2p217-229.html",
+   "note": "Not followed in this step."
+  },
+  {
+   "from": "BCIP-S63",
+   "direction": "cites",
+   "work": "Dumont 2017",
+   "source": "BCIP-S62",
+   "note": "Also found by search."
+  },
+  {
+   "from": "BCIP-S63",
+   "direction": "cites",
+   "work": "Guerzoni and Raiteri 2015, demand-side and supply-side technology policies",
+   "note": "Not opened. It bears on combining procurement with subsidies."
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cited by",
+   "work": "Lenihan et al. 2024, R&D grants and tax credits to foreign-owned subsidiaries",
+   "url": "https://ideas.repec.org/a/kap/jtecht/v49y2024i2d10.1007_s10961-023-09995-9.html",
+   "note": "Not followed in this step. Its title bears on combining the 2 instruments, so follow it next."
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cited by",
+   "work": "Busom, Corchuelo and Martínez-Ros 2014, tax incentives or subsidies for business R&D",
+   "url": "https://ideas.repec.org/a/kap/sbusec/v43y2014i3p571-596.html",
+   "note": "Not followed in this step. Its title bears on combining the 2 instruments, so follow it next."
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cited by",
+   "work": "Busom, Corchuelo and Martínez-Ros 2017, participation inertia",
+   "url": "https://ideas.repec.org/a/kap/sbusec/v48y2017i1d10.1007_s11187-016-9770-5.html",
+   "note": "Not followed in this step. Its title bears on combining the 2 instruments, so follow it next."
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cited by",
+   "work": "Montmartin, Herrera and Massard 2018, the French policy mix",
+   "url": "https://ideas.repec.org/a/eee/respol/v47y2018i10p2010-2027.html",
+   "note": "Not followed in this step. Its title bears on combining the 2 instruments, so follow it next."
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cited by",
+   "work": "Montmartin and Herrera 2015, internal and external effects",
+   "url": "https://ideas.repec.org/a/eee/respol/v44y2015i5p1065-1079.html",
+   "note": "Not followed in this step. Its title bears on combining the 2 instruments, so follow it next."
+  },
+  {
+   "from": "BCIP-S31",
+   "direction": "cited by",
+   "work": "Møen 2018, direct grants and tax credit financing",
+   "url": "https://ideas.repec.org/p/hhs/nhhfms/2018_009.html",
+   "note": "Not followed in this step. Its title bears on combining the 2 instruments, so follow it next."
+  }
+ ]
+}

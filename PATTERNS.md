@@ -2,9 +2,9 @@
 
 With the Domain Intelligence Framework (DIF), you or an AI agent working for you can turn research on a topic into a connected set of patterns. A pattern says what actors do about a problem that keeps coming up. It is stated and justified with concepts, propositions and causal claims. Cases test it, and a reasoning tool checks whether records follow it.
 
-The [agent instructions](AGENTS.md) give the procedure for building a domain. The validator, [patterns.py](patterns.py), checks a domain file against the [schema](schemas/patterns.schema.json) and the rules below. For a complete domain in this format, see the [cell culture media example](examples/cell-culture-media.json) or its [reading view](examples/cell-culture-media.md). The [improvement loop](LOOP.md) describes how to keep a domain current and improve it through review.
+The [agent instructions](AGENTS.md) give the procedure for building a domain. The validator, [patterns.py](patterns.py), checks a domain file against the [schema](schemas/patterns.schema.json) and the rules below. For a complete domain in this format, see the [BC innovation policy example](examples/bc-innovation-policy.json) or its [reading view](examples/bc-innovation-policy.md). The [improvement loop](LOOP.md) describes how to keep a domain current and improve it through review.
 
-The core is a draft. It comes from 3 domains: the [Decision Governance pattern catalogue](https://decisiongovernance.ivanjureta.com/patterns/), a transfer test on the [cell culture media market](examples/cell-culture-media.md) done on December 20, 2026, and the [AI model risk example](examples/ai-model-risk.md), which an agent built from the [agent instructions](AGENTS.md) on December 20 and 21, 2026. No second reviewer has tested it, and it hasn't been compared with other methods. Descriptive patterns, [effect evidence](#14-effect-evidence) and [procedures](#15-procedures) were added on January 1, 2027. They come from the Decision Governance catalogue, and no other domain has used them yet. [Instruments](#16-instruments), the grade for quasi-experimental studies and the label "contested" were added the same day, after a test domain on innovation policy in British Columbia showed the need for them. Earlier DIF records, such as the [0.1.0 exchange contract](https://domainintelligence.ivanjureta.com/revision-layer/), are now an [optional revision layer](https://domainintelligence.ivanjureta.com/revision-layer/).
+The core is a draft. It comes from the [Decision Governance pattern catalogue](https://decisiongovernance.ivanjureta.com/patterns/) and an early transfer test on a regulated market, done on December 20, 2026, which is no longer published. An agent then built the [AI model risk example](examples/ai-model-risk.md) from the [agent instructions](AGENTS.md) on December 20 and 21, 2026. The [BC innovation policy example](examples/bc-innovation-policy.md), built on January 1, 2027, was the first domain to need [instruments](#16-instruments), the grade for quasi-experimental studies and the label "contested". They were added the same day. No second reviewer has tested the core, and it hasn't been compared with other methods. Descriptive patterns, [effect evidence](#14-effect-evidence) and [procedures](#15-procedures) were also added on January 1, 2027. They come from the Decision Governance catalogue, and no other domain has used them yet. Earlier DIF records, such as the [0.1.0 exchange contract](https://domainintelligence.ivanjureta.com/revision-layer/), are now an [optional revision layer](https://domainintelligence.ivanjureta.com/revision-layer/).
 
 ## 1. Elements
 
@@ -32,7 +32,7 @@ A domain doesn't need effect evidence, procedures or instruments. Record them wh
 
 A domain can also hold a research log: the citation links between its sources and other works. [Research depth](#13-research-depth) is computed from it.
 
-Each identifier starts with the topic prefix, such as `CCM-`, and then a short code: S (source), PR (problem), P (pattern), K (concept), PP (proposition), CC (causal claim), E (effect evidence), REL (pattern relationship), C (case), PD (procedure), IN (instrument), T (rule) and R (ruling). The validator checks only that identifiers are unique and use the prefix, so a domain may use other codes.
+Each identifier starts with the topic prefix, such as `BCIP-`, and then a short code: S (source), PR (problem), P (pattern), K (concept), PP (proposition), CC (causal claim), E (effect evidence), REL (pattern relationship), C (case), PD (procedure), IN (instrument), T (rule) and R (ruling). The validator checks only that identifiers are unique and use the prefix, so a domain may use other codes.
 
 ### The 2 kinds of pattern
 
@@ -183,7 +183,7 @@ The review section lists open questions and the items the author is least sure o
 
 ### Review rules
 
-The owner set these rules on December 20, 2026, while reviewing the cell culture media example and this core. They apply to all pattern work:
+The owner set these rules on December 20, 2026, while reviewing an early test domain and this core. They apply to all pattern work:
 
 1. An inferred causal claim stays a hypothesis until a source states it.
 2. A pattern counts when its problem is documented and its response is inferred, if the response is marked inferred.

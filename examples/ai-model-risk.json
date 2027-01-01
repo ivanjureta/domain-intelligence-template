@@ -19,7 +19,7 @@
    {
     "name": "regulatory-structural",
     "counts_as": "experimental",
-    "definition": "The cause is a rule itself, for example that a waiver of a required practice must be signed by a named official. The rule is read directly, so the claim does not depend on observing behaviour. Follows the cell culture media example."
+    "definition": "The cause is a rule itself, for example that a waiver of a required practice must be signed by a named official. The rule is read directly, so the claim does not depend on observing behaviour."
    },
    {
     "name": "legal-ruling",

@@ -15,7 +15,7 @@ The framework files are in this skill. Read each one when you need it:
 | [PATTERNS.md](PATTERNS.md) | You need the definition of an element, the evidence grades or the stage checks. |
 | [LOOP.md](LOOP.md) | You improve an existing domain or prepare a review queue. |
 | [templates/patterns.json](templates/patterns.json) and [schemas/patterns.schema.json](schemas/patterns.schema.json) | You write the domain file by hand. |
-| [examples/cell-culture-media.md](examples/cell-culture-media.md) | You want to see a finished domain. Its data is in [the matching JSON file](examples/cell-culture-media.json). The [AI model risk example](examples/ai-model-risk.md) is larger and has been through 1 cycle of the loop. |
+| [examples/bc-innovation-policy.md](examples/bc-innovation-policy.md) | You want to see a finished domain, with instruments and a research log. Its data is in [the matching JSON file](examples/bc-innovation-policy.json). The [AI model risk example](examples/ai-model-risk.md) has been through 1 cycle of the loop. |
 
 Some links in these files point to framework documents that are not in this skill, such as the roadmap or research reports. You don't need them to build a domain.
 
