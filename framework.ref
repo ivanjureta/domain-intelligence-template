@@ -1,6 +1,6 @@
 {
   "repository": "Domain Intelligence Framework",
-  "commit": "c72262feb35cfb1424068aabfa586d4a85b5c473",
+  "commit": "00fd1735f6078bce1612277d6512da8a718b5b20",
   "dirty": false,
   "note": "DIF files in this template and their SHA-256. Other files belong to the domain owner.",
   "files": {
@@ -15,8 +15,8 @@
     "SKILL.md": "d4c686fd0c6217c3ca4e42464998378d9bf53cbe106d6e217d5501d54de90166",
     "examples/ai-model-risk.json": "31caa28197237e06717f0cb1f0382cd41a0fc01e924d357275929a5fbdd0f246",
     "examples/ai-model-risk.md": "90cf0144d029b5a0eddf08ef76c82e27105754ad9d2524ee064030dbe91fe4c4",
-    "examples/bc-innovation-policy.json": "0c1c1a012069c610311cd96c21ec1dfb132ecebb72105ebce00fbfd2e891430d",
-    "examples/bc-innovation-policy.md": "7fa1895fac211a9bad73f35d668781b6ad3e7945f51a9a2ed9f4aa8213a4caed",
+    "examples/bc-innovation-policy.json": "efdeb4e2a871d9b5f70519c42891c43f3d09cf3c2fcf9188ba48b3515a4d6d06",
+    "examples/bc-innovation-policy.md": "e2bb002169a8bdf2a85d40cde259800c57b28095f37f498ebd7d27f51f8f3541",
     "loop.py": "0540df1ffcc5bf6fdac57037df5bd02caa85f109a3e5e9b93ae4734f5413636a",
     "patterns.py": "ebff3d7df3899adc0b18cb7c9d49aa11ddb6e4b0f4848cb15b8b1576f3a580dc",
     "requirements.txt": "4046ca1e3a64f4ea791fb4fb3d8566242086ff1c8e2431e2c349e1052ffc6ba0",
